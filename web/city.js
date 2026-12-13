@@ -41,7 +41,7 @@ vec3 pal(float k,float s){int i=int(s*7.99);
   else{w=bx(g,vec4(.16,.84,.32,.78),e);av=.3;}
   if(kd<1.5){vec2 g2=g;float fr=bx(g2,vec4(.20,.80,.22,.80),e)*(1.-w)*step(.5,1.-far);float sill=bx(g2,vec4(.18,.82,.16,.22),e)*(1.-far);base=mix(base,vec3(.94,.93,.90),fr*.85*step(.1,av));base=mix(base,base*.72,sill*step(.1,av));}
   float corn=step(H-.55,y)*step(y,H+.01);base=mix(base,min(vec3(1.),base*1.16+.04),corn*(1.-far*.6));base*=1.-.16*step(y,.55)*(1.-far);
-  wn=mix(w,av,far)*step(y,H-1.5)*step(.4,y);lt=mix(step(.64+.12*step(1.5,kd)*step(kd,2.5),h2(floor(cc)+sd*71.)),.3,far);
+  wn=mix(w,av,far)*step(y,H-1.5)*step(.4,y);lt=mix(step(.64+.12*step(1.5,kd)*step(kd,2.5)+.18*step(kd,1.5),h2(floor(cc)+sd*71.))*(.45+.55*h2(floor(cc)+sd*13.)),mix(.3,.16,step(kd,1.5)),far);
   float shd=mix(1.,.7,(1.-far)*smoothstep(.6,.95,g.y)*w);
   base*=1.-.07*smoothstep(.94,1.,fract(y/cell.y))*(1.-far);base*=.93+.1*h2(floor(vec2(u*1.4,y*2.2)))*(1.-smoothstep(.2,.7,fwidth(u*1.4)));base*=mix(.66,1.,smoothstep(0.,4.5,y));
   vec3 gl=(kd>1.5&&kd<2.5)||(kd>11.5&&kd<12.5)?mix(vec3(.05,.11,.15),vec3(.10,.17,.19),h1(sd+.8)):vec3(.045,.06,.075);base=mix(base,gl*shd,wn);gm=(kd>1.5&&kd<2.5)||(kd>11.5&&kd<12.5)?1.:.35;
