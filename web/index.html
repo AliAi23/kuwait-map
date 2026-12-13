@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>خريطة الكويت 3D</title>
+<meta name="claude:search" content="Arabic 3D map and navigation app for all of Kuwait, built on real streets, building footprints and satellite imagery. Search places, blocks and streets, compare routes, fly over the route like a drone, then follow a simulated drive with spoken turns and a Kuwaiti companion that chats on the way. Looks and works like Google Maps or Waze.">
+<link rel="stylesheet" href="lib/font.css">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<style>
+/* VOICE a shipped everyday app   IDEA the real country as a lit model you hold
+   PICTURE the live map, edge to edge   COLOUR white surfaces, sea teal for action, turquoise route, orange only for cameras
+   TYPE IBM Plex Sans Arabic   LAYOUT phone: search on top, sheet at the bottom; unfolded: panel beside the map */
+:root{color-scheme:light;--s:#fff;--s2:#eef3f4;--ink:#12242b;--mut:#5b6f78;--line:#dce5e8;--go:#00747c;--on:#fff;--route:#12b9cc;--cam:#e8710a;--sh:0 1px 3px #0b25302e,0 4px 14px #0b253024}
+:root.night{color-scheme:dark;--s:#15222b;--s2:#22323d;--ink:#eef5f7;--mut:#a3b6bf;--line:#2f424e;--go:#3cc9d0;--on:#04262a;--sh:0 2px 12px #0008}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+body{background:#d8c6a6;color:var(--ink);font:400 16px/1.5 "IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;min-height:44px;border-radius:12px;padding:8px 14px}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h2{font-size:21px;line-height:1.3;font-weight:700}h3{font-size:16px;font-weight:600}.m{color:var(--mut);font-size:14px}.nw{white-space:nowrap}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.pri{background:var(--go);color:var(--on);font-weight:600}.sec{background:var(--s2);font-weight:500}.row{display:flex;gap:8px;align-items:center}.g{flex:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#map{position:absolute;inset:0}.maplibregl-canvas:focus{outline:0}
+#dustv{position:absolute;inset:0;background:linear-gradient(#c79a5cd9,#c79a5c8c 45%,#c79a5c4d);pointer-events:none;z-index:1}
+#load{position:absolute;inset:0;z-index:30;background:#0d5c66;color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:24px;transition:opacity .5s}
+#load h1{font-size:30px}#bar{width:220px;height:5px;border-radius:3px;background:#ffffff38;overflow:hidden}#bar i{display:block;height:100%;width:4%;background:#fff;transition:width .3s}
+#top{position:absolute;z-index:6;top:10px;inset-inline:10px;display:grid;gap:8px;pointer-events:none}#top>*{pointer-events:auto}
+#sb{display:flex;align-items:center;background:var(--s);border-radius:26px;box-shadow:var(--sh);height:52px;padding-inline:6px}
+#q{flex:1;border:0;background:none;font-size:17px;outline:0;height:100%;padding:0 4px}#sb button{padding:0;width:44px;display:grid;place-items:center}
+#chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-10px;padding:2px 10px 8px}#chips button{flex:none;background:var(--s);box-shadow:var(--sh);border-radius:20px;min-height:38px;padding:4px 14px;font-size:14px;font-weight:500;display:flex;gap:7px;align-items:center}
+#chips i,.dot{width:10px;height:10px;border-radius:50%;flex:none}
+#res{background:var(--s);border-radius:20px;box-shadow:var(--sh);max-height:min(62vh,560px);overflow:auto;padding:6px}
+.it{display:flex;width:100%;gap:12px;align-items:center;text-align:start;padding:9px 12px}.it:hover{background:var(--s2)}.it>span:nth-child(2){flex:1;display:grid}.it b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#side{position:absolute;z-index:4;inset-inline-end:12px;bottom:calc(var(--sh-h,180px) + 16px);display:grid;gap:10px}
+#side button{width:48px;height:48px;padding:0;display:grid;place-items:center;background:var(--s);box-shadow:var(--sh);border-radius:50%}#side button[aria-pressed=true]{color:var(--go)}
+.poi{display:flex;flex-direction:row-reverse;align-items:center;gap:5px;font:500 13px/1.1 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:#1d2f36;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;background:none;padding:0;min-height:0;white-space:nowrap;max-width:170px}
+.night .poi{color:#eef5f7;text-shadow:0 0 3px #000,0 0 3px #000,0 0 3px #000}.poi span{overflow:hidden;text-overflow:ellipsis;padding-block:3px}.poi i{width:14px;height:14px;border-radius:50%;border:2px solid #fff;flex:none;box-shadow:0 1px 3px #0006}
+.pin svg{width:40px;height:50px;filter:drop-shadow(0 3px 3px #0005);display:block}.cam{width:34px;height:34px;border-radius:10px;background:var(--cam);color:#fff;display:grid;place-items:center;border:2px solid #fff}.cam svg{width:20px;height:20px}
+.pk{background:#1668c9;color:#fff;font-weight:700;border-radius:8px;border:2px solid #fff;min-width:30px;height:30px;display:grid;place-items:center;padding:0 5px}
+.mepos i{display:block;width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 9px #1a73e833,0 1px 5px #0006}.maplibregl-ctrl-attrib{font-size:11px;direction:ltr}.maplibregl-ctrl-bottom-right{bottom:calc(var(--sh-h,0px) + 2px)!important;z-index:3}
+</style>
+<div id="map" aria-label="خريطة الكويت"></div><div id="dustv" hidden></div>
+<div id="top">
+ <div id="sb"><button id="menu" aria-label="الإعدادات"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث عن مكان أو قطعة أو شارع" aria-label="بحث"><button id="qx" aria-label="مسح" hidden><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="qs" aria-label="بحث"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></div>
+ <div id="chips"></div><div id="res" hidden></div>
+</div>
+<style>
+#nav{position:absolute;z-index:7;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);background:#00565ef0;color:#fff;border-radius:18px;box-shadow:var(--sh);padding:7px 14px 7px 18px;display:flex;gap:12px;align-items:center}
+#nav svg{width:38px;height:38px;stroke-width:2.3}#nav b{font-size:22px;line-height:1.15;display:block;font-weight:700}#nav span{font-size:15px;line-height:1.3;display:block;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#spd{position:absolute;z-index:4;inset-inline-start:12px;bottom:calc(var(--sh-h,0px) + 14px);display:flex;align-items:center;gap:5px}#spd div{width:52px;height:52px;border-radius:50%;background:var(--s);box-shadow:var(--sh);display:grid;place-content:center;text-align:center;line-height:1}#spd b{font-size:19px}#spd small{font-size:10px;color:var(--mut)}#spd.over div:first-child{background:#d3222a;color:#fff}#spd.over small{color:#fff}
+#lim{width:36px!important;height:36px!important;border:4px solid #d3222a;background:#fff!important;color:#111;font-weight:700;font-size:13px}
+#al{position:absolute;z-index:6;top:78px;left:50%;transform:translateX(-50%);background:var(--cam);color:#fff;border-radius:12px;padding:5px 12px;font-size:15px;font-weight:600;display:flex;gap:7px;align-items:center;box-shadow:var(--sh);white-space:nowrap}#al svg{width:20px;height:20px}
+#say{position:absolute;z-index:5;inset-inline:72px 72px;bottom:calc(var(--sh-h,120px) + 14px);background:var(--s);border-radius:18px;box-shadow:var(--sh);padding:9px 14px;font-size:15px;line-height:1.45;max-width:440px;max-height:31vh;overflow:auto}
+/* driving: only the map, the next turn and the speed. A tap brings the controls back for a few seconds */
+.drive #side,.drive .maplibregl-control-container,.drive:not(.ctl) #sheet{display:none}.drive:not(.ctl):not(.silent) #say{display:none}.drive #say{inset-inline-start:118px;inset-inline-end:12px}
+#dm{display:none;position:absolute;z-index:4;inset-inline-end:12px;bottom:14px;width:52px;height:52px;border-radius:50%;padding:0;background:var(--s);box-shadow:var(--sh);place-items:center}.drive:not(.ctl) #dm{display:grid}#dm.listening{background:#d3222a;color:#fff}#dm.speaking,#dm.thinking{background:var(--go);color:var(--on)}#dm.thinking svg{animation:bl .9s ease-in-out infinite alternate}.drive #say{inset-inline-end:76px!important}
+#peek{position:absolute;z-index:3;left:50%;bottom:8px;opacity:0;pointer-events:none}#peek:focus-visible{opacity:1;background:var(--s)}
+.gar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gar button{background:var(--s2);font-size:14px;padding:6px 4px}.gar button[aria-pressed=true]{background:var(--go);color:var(--on);font-weight:600}#gv{width:100%;height:190px;display:block;touch-action:pan-y;border-radius:16px;background:linear-gradient(#dfe8ec,#c3cfd5)}.night #gv{background:linear-gradient(#3d4c57,#26323a)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:44px;height:44px;border-radius:50%;border:3px solid var(--s);box-shadow:0 0 0 1px var(--line);padding:0}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--go)}
+#sheet{position:absolute;z-index:8;bottom:0;inset-inline:0;background:var(--s);border-radius:22px 22px 0 0;box-shadow:0 -2px 16px #0b25302b;padding:14px 16px max(14px,env(safe-area-inset-bottom));max-height:58%;overflow:auto;display:grid;gap:12px;align-content:start}
+.quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.quick button{display:grid;justify-items:center;;gap:5px;font-size:13px;line-height:1.25;padding:8px 0;font-weight:500;align-content:start;overflow-wrap:anywhere}.quick i{width:46px;height:46px;border-radius:50%;background:var(--s2);color:var(--go);display:grid;place-items:center}
+.alt{display:flex;width:100%;gap:12px;align-items:center;text-align:start;border:1px solid var(--line);padding:10px 14px}.alt[aria-pressed=true]{border:2px solid var(--go);background:color-mix(in srgb,var(--go) 9%,var(--s))}.alt b{font-size:20px}
+.ft{display:grid;gap:0;border:1px solid var(--line);border-radius:14px}.ft button{display:flex;gap:10px;align-items:center;text-align:start;width:100%}.ft button+button{border-top:1px solid var(--line);border-radius:0 0 14px 14px}.ft span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;background:var(--s2);font-size:14px;padding:6px 10px;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--go);color:var(--on);font-weight:600}
+.scr{display:flex;gap:8px;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.scr button{flex:none;background:var(--s2);font-size:14px;padding:6px 14px}
+#log{display:flex;flex-direction:column;gap:8px;max-height:min(34vh,330px);overflow:auto}#log:empty{display:none}#log p{max-width:86%;padding:9px 14px;border-radius:18px;font-size:16px;line-height:1.6;white-space:pre-wrap}#log .me{align-self:flex-start;background:var(--go);color:var(--on);border-start-start-radius:5px}#log .she{align-self:flex-end;background:var(--s2);border-end-end-radius:5px}
+.tk{display:grid;justify-items:center;gap:6px;text-align:center}#orb{position:relative;width:76px;height:76px;border-radius:50%;background:var(--go);color:var(--on);display:grid;place-items:center;padding:0}#orb svg{width:32px;height:32px;position:relative}#orb i{position:absolute;inset:0;border-radius:50%;background:inherit;opacity:.35}#orb.listening{background:#d3222a;color:#fff}#orb.listening i{animation:pu 1.2s ease-out infinite}#orb.speaking i{animation:pu 1.8s ease-in-out infinite}#orb.thinking svg{animation:bl .9s ease-in-out infinite alternate}@keyframes pu{from{transform:scale(1);opacity:.4}to{transform:scale(1.5);opacity:0}}@keyframes bl{to{opacity:.35}}
+#ask{display:flex;gap:8px}#ask input,.f{flex:1;width:100%;border:1px solid var(--line);background:var(--s);border-radius:22px;height:44px;padding:0 16px;font-size:16px}.f{border-radius:12px}
+.st{list-style:none;margin:0;padding:0}.st li{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.st li>span:nth-child(2){flex:1}
+#bars{display:flex;align-items:flex-end;gap:3px;height:70px}#bars i{flex:1;background:var(--s2);border-radius:3px 3px 0 0}#bars i.on{background:var(--go)}
+.set{display:grid;gap:14px}.set label{display:grid;gap:4px;font-size:14px}input[type=range]{accent-color:var(--go);width:100%;height:30px}
+.cl{display:flex;justify-content:space-between;align-items:center}.cl input{position:absolute;opacity:0;width:1px}.cl label{display:inline-flex;align-items:center;background:var(--s2);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
+#toast{position:absolute;z-index:20;left:50%;top:84px;transform:translateX(-50%);background:#12242b;color:#fff;border-radius:12px;padding:10px 16px;font-size:15px;max-width:88%;text-align:center}
+@media(min-width:700px){#top,#sheet{inset-inline:12px auto;width:370px}#top{top:12px}#sheet{bottom:12px;border-radius:22px;max-height:calc(100% - 190px)}#side{bottom:34px}#say{inset-inline:396px 72px;bottom:24px}.maplibregl-ctrl-bottom-right{right:388px!important;bottom:0!important}.drive.ctl #spd{inset-inline-start:394px}}
+</style>
+<div id="nav" hidden><svg class="i" viewBox="0 0 24 24"><path id="nA" d=""/></svg><div class="g"><b id="nD" class="nw"></b><span id="nT"></span></div></div>
+<div id="al" role="status" hidden><svg class="i" viewBox="0 0 24 24"><path d="M3 7h12v9H3zM15 10l6-3v9l-6-3"/></svg><span id="aT"></span></div>
+<div id="spd" hidden><div><b id="kmh">0</b><small>كم/س</small></div><div id="lim"></div></div>
+<div id="say" aria-live="polite" hidden></div>
+<div id="side">
+ <button id="bLoc" aria-label="وين أنا" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.500"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3.500M12 18.500V22M2 12h3.500M18.500 12H22"/></svg></button>
+ <button id="bMode" aria-label="شكل الخريطة"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 16.500l9 5 9-5"/></svg></button>
+ <button id="bTilt" aria-label="ثلاثي الأبعاد" aria-pressed="true" style="font-weight:700">3D</button>
+ <button id="bN" aria-label="الشمال"><svg class="i" id="cmp" viewBox="0 0 24 24"><path d="M12 3l4 9H8z" fill="#d3222a" stroke="#d3222a"/><path d="M12 21l4-9H8z"/></svg></button>
+ <button id="bTalk" aria-label="رفيجة الدرب" style="background:var(--go);color:var(--on)"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9.500h8M8 12.500h5"/></svg></button>
+</div>
+<main id="sheet"></main>
+<button id="dm" aria-label="سولف معاها"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M6 11a6 6 0 0 0 12 0M12 17v4"/></svg></button>
+<button id="peek">أزرار المشوار</button>
+<div id="toast" role="status" hidden></div>
+<div id="load"><h1>خريطة الكويت</h1><div id="bar"><i></i></div><p id="loadT">نحمل الشوارع والمباني</p></div>
+<script src="lib/three.min.js"></script>
+<script src="lib/maplibre-gl.js"></script>
+<script src="config.js"></script><script src="native.js"></script><script src="cars.js"></script><script src="data.js"></script><script src="city.js"></script><script src="voice.js"></script><script src="app.js"></script>
+</body>
+</html>
