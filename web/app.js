@@ -17,7 +17,12 @@ const hr=()=>{const d=new Date;return d.getHours()+d.getMinutes()/60};
 const APP=window.KWApp||null;
 /* ---------- live position (Android app only) ---------- */
 let fix=null,meM=null,auto=true,geoErr='';
-const onFix=p=>{const c=p.coords,o=fix;fix={x:c.longitude,y:c.latitude,acc:c.accuracy||20,t:Date.now(),v:c.speed>=0&&c.speed!==null?c.speed:0,h:o?o.h:null};if(c.heading!==null&&c.heading===c.heading&&fix.v>1.5)fix.h=c.heading*Math.PI/180;else if(o&&K.dist(o.x,o.y,fix.x,fix.y)>12&&fix.v>1.5)fix.h=Math.atan2((fix.x-o.x)*.876,fix.y-o.y);geoErr='';if(map&&!navi){if(!meM)meM=mk('<i></i>','mepos',fix.x,fix.y);else meM.setLngLat([fix.x,fix.y]);if(!o&&view==='home'&&inKw())map.easeTo({center:[fix.x,fix.y],zoom:16,duration:still?0:1600})}if(navi&&navi.real)gps(navi)};
+const onFix=p=>{const c=p.coords,o=fix;fix={x:c.longitude,y:c.latitude,acc:c.accuracy||20,t:Date.now(),v:c.speed>=0&&c.speed!==null?c.speed:0,h:o?o.h:null};if(c.heading!==null&&c.heading===c.heading&&fix.v>1.5)fix.h=c.heading*Math.PI/180;else if(o&&K.dist(o.x,o.y,fix.x,fix.y)>12&&fix.v>1.5)fix.h=Math.atan2((fix.x-o.x)*.876,fix.y-o.y);geoErr='';if(map&&!navi){if(!meM)meM=mk('<i></i>','mepos',fix.x,fix.y);else meM.setLngLat([fix.x,fix.y]);if(!o&&view==='home'&&inKw())map.easeTo({center:[fix.x,fix.y],zoom:16,duration:still?0:1600})}if(navi&&navi.real)gps(navi);carFix()};
+/* car screen (Android Auto): only the map follows the car, with speed and the road's limit; the car's own buttons and gestures steer it */
+const CAR=/(^|[#&])car=1/.test(location.hash);let carHold=0;
+const carFix=()=>{if(!CAR||!map||!fix||navi)return;$('spd').hidden=false;$('kmh').textContent=Math.round(fix.v*3.6);const s=K.G&&K.snap(fix.x,fix.y,60,true,fix.h!==null&&fix.v>2?fix.h:null),l=s&&K.G.ms?K.G.ms[s.e]:0;$('lim').hidden=!l;$('lim').textContent=l||'';
+ if(Date.now()<carHold)return;map.easeTo({center:[fix.x,fix.y],zoom:fix.v>22?16.2:fix.v>12?16.8:17.4,pitch:62,bearing:fix.h!==null&&fix.v>2?fix.h*180/Math.PI:map.getBearing(),duration:900,easing:t=>t,essential:true})};
+window.KWCar={center(){carHold=0;carFix()},zoom(d){carHold=Date.now()+12000;map.easeTo({zoom:map.getZoom()+d,duration:300})},pan(dx,dy){carHold=Date.now()+12000;map.panBy([dx,dy],{duration:0})}};
 const inKw=()=>fix&&fix.x>46.5&&fix.x<48.5&&fix.y>28.5&&fix.y<30.12;
 const startGeo=()=>{if(!APP||!navigator.geolocation)return;navigator.geolocation.watchPosition(onFix,e=>{geoErr=e.code===1?'off':'wait';if(e.code===1&&!startGeo.t){startGeo.t=1;toast('اسمح للموقع عشان أعرف وينك')}},{enableHighAccuracy:true,maximumAge:0,timeout:20000})};
 /* place the GPS point on the route; leave the route three times in a row and it is planned again */
