@@ -237,14 +237,17 @@ const lifeStep=(z,t,camY)=>{const vis=lifeOn&&!carOn&&z>12.5;if(!life){if(!vis)r
  {const m=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),v=new T.Vector3(),sc3=new T.Vector3();let k=0;if(z>14)for(const[bx,by]of BIRDS){const X=(mx(bx)-ox)/M0,Z=(my(by)-oy)/M0;if(Math.hypot(X,Z)>2500)continue;for(let i=0;i<15&&k<60;i++){const ph=t*.35+i*.21+bx*50,r=60+25*hsh(i+bx),x=X+Math.cos(ph)*r+8*Math.sin(t+i),zz=Z+Math.sin(ph)*r,y=45+12*hsh(i)+3*Math.sin(t*.7+i),fl=.35+.65*Math.abs(Math.sin(t*9+i));v.set(x,y,zz);e.set(0,-ph,0);q.setFromEuler(e);sc3.set(1.6,1.6*fl,1.6);m.compose(v,q,sc3);life.birds.setMatrixAt(k++,m)}}life.birds.count=k;life.birds.instanceMatrix.needsUpdate=true}
  return true};
 /* live aerial imagery on roofs (owner's own Esri key; shown live, never stored) */
-let imgTpl='',imgC=null,imgX=null,imgGen=0,imgT=null;const IZ=18,IN=8;
+let imgTpl='',imgC=null,imgX=null,imgGen=0,imgT=null,IZ=18;const IN=8,RS={ask:0,ok:0,bad:0,err:''};let imgUp=0;const imgBump=()=>{if(imgUp)return;imgUp=setTimeout(()=>{imgUp=0;imgT.needsUpdate=true;map.triggerRepaint()},150)};
 S.imagery=t=>{imgTpl=t||'';imgX=null;if(map)map.triggerRepaint()};
+S.roofStat=()=>'roofs: asked '+RS.ask+' ok '+RS.ok+' failed '+RS.bad+' z'+IZ+' on '+U.imgB.value.w.toFixed(2)+(RS.err?' '+RS.err:'');
+/* fetch like MapLibre does (works where the base map works), decode to a bitmap, paint into the roof canvas */
+const imgGet=(u,g,ctx,x,y)=>{RS.ask++;fetch(u).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.blob()}).then(b=>createImageBitmap(b)).then(bm=>{RS.ok++;if(g!==imgGen)return;ctx.drawImage(bm,x,y);bm.close&&bm.close();imgBump()}).catch(e=>{RS.bad++;RS.err=String(e&&e.message||e).slice(0,60);if(IZ>17&&RS.bad>12&&RS.ok===0){IZ=17;imgX=null}})};
 const imgStep=z=>{const b=U.imgB.value;if(!imgTpl||z<14.8||carOn&&z<16){b.w=0;return}
  const c=map.getCenter(),n=2**IZ,cx=mx(c.lng)*n,cy=my(c.lat)*n;
  if(!imgX||Math.abs(cx-imgX[0]-IN/2)>IN*.28||Math.abs(cy-imgX[1]-IN/2)>IN*.28){
-  if(!imgC){imgC=document.createElement('canvas');imgC.width=imgC.height=256*IN;imgT=new T.CanvasTexture(imgC);imgT.encoding=T.sRGBEncoding;imgT.anisotropy=4;imgT.generateMipmaps=true;U.img.value=imgT}
-  const x0=Math.floor(cx-IN/2),y0=Math.floor(cy-IN/2),g=++imgGen,ctx=imgC.getContext('2d');ctx.clearRect(0,0,imgC.width,imgC.height);imgT.needsUpdate=true;imgX=[x0,y0];let up=0;
-  for(let j=0;j<IN;j++)for(let i=0;i<IN;i++){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{if(g!==imgGen)return;ctx.drawImage(im,i*256,j*256);if(!up){up=1;setTimeout(()=>{up=0;imgT.needsUpdate=true;map.triggerRepaint()},120)}};im.src=imgTpl.replace('{z}',IZ).replace('{x}',x0+i).replace('{y}',y0+j)}}
+  if(!imgC){imgC=document.createElement('canvas');imgC.width=imgC.height=256*IN;imgT=new T.CanvasTexture(imgC);imgT.encoding=T.sRGBEncoding;imgT.generateMipmaps=false;imgT.minFilter=T.LinearFilter;U.img.value=imgT}
+  const x0=Math.floor(cx-IN/2),y0=Math.floor(cy-IN/2),g=++imgGen,ctx=imgC.getContext('2d');ctx.clearRect(0,0,imgC.width,imgC.height);imgT.needsUpdate=true;imgX=[x0,y0];
+  for(let j=0;j<IN;j++)for(let i=0;i<IN;i++)imgGet(imgTpl.replace('{z}',IZ).replace('{x}',x0+i).replace('{y}',y0+j),g,ctx,i*256,j*256)}
  const n2=2**IZ;b.set((imgX[0]/n2-ox)/M0,(imgX[1]/n2-oy)/M0,IN/n2/M0,Math.min(1,(z-14.8)/.8))};
 S.render=(gl,args)=>{const c=map.getCenter(),z=map.getZoom();ox=mx(c.lng);oy=my(c.lat);const A=args.defaultProjectionData?args.defaultProjectionData.mainMatrix:args;ren.resetState();
  if(envDirty){envDirty=false;const pm=new T.PMREMGenerator(ren);if(env)env.dispose();env=pm.fromScene(envS,0,.1,100);sc.environment=env.texture;pm.dispose();ren.resetState()}
