@@ -36,7 +36,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 #side button,#chips button,.pri,.sec{transition:transform .12s ease}
 #sheet{box-shadow:0 -6px 30px #06202a2e}
 </style>
-<style id="carcss">html.car #top,html.car #side,html.car #chips,html.car #res,html.car #sheet,html.car #peek,html.car #bTalk,html.car #dm,html.car #toast,html.car .maplibregl-ctrl-bottom-right{display:none!important}html.car #spd{bottom:18px}html.car #spd div{width:76px;height:76px}html.car #spd b{font-size:28px}</style><script>if(/(^|[#&])car=1/.test(location.hash))document.documentElement.classList.add("car")</script></head>
+<style id="carcss">html.car #top,html.car #side,html.car #chips,html.car #res,html.car #sheet,html.car #peek,html.car #bTalk,html.car #dm,html.car #toast,html.car .maplibregl-ctrl-bottom-right{display:none!important}html.car #spd{bottom:18px}html.car #spd div{width:76px;height:76px}html.car #spd b{font-size:28px}#ceta{display:none}html.car #ceta{display:block;position:absolute;z-index:6;bottom:calc(var(--cb,0px) + 18px);left:50%;transform:translateX(-50%);background:#00565ef0;color:#fff;border-radius:16px;padding:8px 20px;font-size:20px;font-weight:600;box-shadow:var(--sh);white-space:nowrap}html.car #ceta[hidden]{display:none}html.car #nav{top:calc(var(--ct,0px) + 10px)}html.car #nav b{font-size:30px}html.car #nav span{font-size:19px;max-width:420px}html.car #nav svg{width:50px;height:50px}html.car #al{top:calc(var(--ct,0px) + 100px)}html.car #spd{inset-inline-start:auto;left:calc(var(--cl,0px) + 16px);right:auto;bottom:calc(var(--cb,0px) + 16px)}html.car #say{bottom:calc(var(--cb,0px) + 80px)}</style><script>if(/(^|[#&])car=1/.test(location.hash))document.documentElement.classList.add("car")</script></head>
 <body>
 <style>
 #map{position:absolute;inset:0}.maplibregl-canvas:focus{outline:0}
@@ -95,7 +95,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 <div id="nav" hidden><svg class="i" viewBox="0 0 24 24"><path id="nA" d=""/></svg><div class="g"><b id="nD" class="nw"></b><span id="nT"></span></div></div>
 <div id="al" role="status" hidden><svg class="i" viewBox="0 0 24 24"><path d="M3 7h12v9H3zM15 10l6-3v9l-6-3"/></svg><span id="aT"></span></div>
 <div id="spd" hidden><div><b id="kmh">0</b><small>كم/س</small></div><div id="lim"></div></div>
-<div id="say" aria-live="polite" hidden></div>
+<div id="say" aria-live="polite" hidden></div><div id="ceta" hidden></div>
 <div id="side">
  <button id="bLoc" aria-label="وين أنا" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.500"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3.500M12 18.500V22M2 12h3.500M18.500 12H22"/></svg></button>
  <button id="bMode" aria-label="شكل الخريطة"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 16.500l9 5 9-5"/></svg></button>
