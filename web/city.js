@@ -247,13 +247,20 @@ let imgTpl='',imgC=null,imgX=null,imgGen=0,imgT=null,IZ=18;const IN=8,RS={ask:0,
 S.imagery=t=>{imgTpl=t||'';imgX=null;if(map)map.triggerRepaint()};
 S.roofStat=()=>'roofs: asked '+RS.ask+' ok '+RS.ok+' failed '+RS.bad+' z'+IZ+' on '+U.imgB.value.w.toFixed(2)+(RS.err?' '+RS.err:'');
 /* fetch like MapLibre does (works where the base map works), decode to a bitmap, paint into the roof canvas */
-const imgGet=(u,g,ctx,x,y)=>{RS.ask++;fetch(u).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.blob()}).then(b=>createImageBitmap(b)).then(bm=>{RS.ok++;if(g!==imgGen)return;ctx.drawImage(bm,x,y);bm.close&&bm.close();imgBump()}).catch(e=>{RS.bad++;RS.err=String(e&&e.message||e).slice(0,60);if(IZ>17&&RS.bad>12&&RS.ok===0){IZ=17;imgX=null}})};
+/* at most 4 tiles in flight, nearest first; tiles for a view you have left are dropped or cancelled, and after a run of failures it waits before asking again, so the roofs never crowd out the map's own photo tiles */
+const imgQ=[],imgFly=new Set();let imgFail=0,imgWait=0;
+const imgPump=()=>{while(imgFly.size<4&&imgQ.length){if(Date.now()<imgWait){setTimeout(imgPump,imgWait-Date.now()+50);return}const j=imgQ.shift();if(j.g!==imgGen)continue;
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);j.ac=ac;imgFly.add(j);RS.ask++;
+ fetch(j.u,{signal:ac.signal}).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.blob()}).then(b=>createImageBitmap(b)).then(bm=>{RS.ok++;imgFail=0;if(j.g===imgGen){j.ctx.drawImage(bm,j.x,j.y);imgBump()}bm.close&&bm.close()})
+ .catch(e=>{if(j.g!==imgGen)return;RS.bad++;RS.err=String(e&&e.message||e).slice(0,60);if(++imgFail>=6){imgFail=0;imgWait=Date.now()+20000}if(IZ>17&&RS.bad>12&&RS.ok===0){IZ=17;imgX=null}})
+ .finally(()=>{clearTimeout(tm);imgFly.delete(j);imgPump()})}};
+const imgGet=(u,g,ctx,x,y,d)=>{imgQ.push({u,g,ctx,x,y,d});imgQ.sort((a,b)=>a.d-b.d);for(const j of imgFly)if(j.g!==imgGen)j.ac.abort();imgPump()};
 const imgStep=z=>{const b=U.imgB.value;if(!imgTpl||z<14.8||carOn&&z<16){b.w=0;return}
  const c=map.getCenter(),n=2**IZ,cx=mx(c.lng)*n,cy=my(c.lat)*n;
  if(!imgX||Math.abs(cx-imgX[0]-IN/2)>IN*.28||Math.abs(cy-imgX[1]-IN/2)>IN*.28){
   if(!imgC){imgC=document.createElement('canvas');imgC.width=imgC.height=256*IN;imgT=new T.CanvasTexture(imgC);imgT.encoding=T.sRGBEncoding;imgT.generateMipmaps=false;imgT.minFilter=T.LinearFilter;U.img.value=imgT}
   const x0=Math.floor(cx-IN/2),y0=Math.floor(cy-IN/2),g=++imgGen,ctx=imgC.getContext('2d');ctx.clearRect(0,0,imgC.width,imgC.height);imgT.needsUpdate=true;imgX=[x0,y0];
-  for(let j=0;j<IN;j++)for(let i=0;i<IN;i++)imgGet(imgTpl.replace('{z}',IZ).replace('{x}',x0+i).replace('{y}',y0+j),g,ctx,i*256,j*256)}
+  imgQ.length=0;for(let j=0;j<IN;j++)for(let i=0;i<IN;i++)imgGet(imgTpl.replace('{z}',IZ).replace('{x}',x0+i).replace('{y}',y0+j),g,ctx,i*256,j*256,Math.hypot(i+.5-(cx-x0),j+.5-(cy-y0)))}
  const n2=2**IZ;b.set((imgX[0]/n2-ox)/M0,(imgX[1]/n2-oy)/M0,IN/n2/M0,Math.min(1,(z-14.8)/.8))};
 S.render=(gl,args)=>{const c=map.getCenter(),z=map.getZoom();ox=mx(c.lng);oy=my(c.lat);const A=args.defaultProjectionData?args.defaultProjectionData.mainMatrix:args;ren.resetState();
  if(envDirty){envDirty=false;const pm=new T.PMREMGenerator(ren);if(env)env.dispose();env=pm.fromScene(envS,0,.1,100);sc.environment=env.texture;pm.dispose();ren.resetState()}
