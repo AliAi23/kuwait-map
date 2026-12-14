@@ -1,11 +1,11 @@
 {
-"v": "6.5",
+"v": "6.6",
 "minApk": 60,
 "files": {
-"app.js": "794ca411657e156285298e7fabc748932e40af30a2cf6d7fd8dfeadf89dcc84e",
+"app.js": "7ff4de4d2abe32244c3ddfefe2fd939cbc5b2b5cc58fe95381e34b5799780cfd",
 "cars.js": "e89ff165f53a3e8fc7e9425dd0cf483f81a151ecbdbd1a7969f768239bd42cb1",
 "city.js": "103d26d924d87a996c77a1bcaf02a54a749b1d7723c4c42e0e0ed7a9581aa678",
-"config.js": "a49df8c69794bc921b981bcec20092f540ea47af8dc047d4d064a17ce68b05c6",
+"config.js": "e2264091cd0c3e2e8172f650ecc204686f6b59666d61dac66918eccfca38fcbf",
 "data.js": "dfc35f4a802574492c1d59cca7756bdc543d92f5605bc74ffeca71979fb09b7c",
 "data/fonts.json": "ec5c403fe09d924601198931170a54d06c67c874bd56618cfa853a7fb378d147",
 "data/index.json": "5d8fa202afe14a540bc7f18eb7990b9fbf5b3eab8af01fa9a9af3c14b3de2060",
