@@ -1,5 +1,5 @@
 {
- "v": "7.7",
+ "v": "7.8",
  "minApk": 60,
  "files": {
   "app.js": "bf25a52a91e160a04b7bbb61e27d5c8c4edfc35ddabf56eaf645f13c2aeda3cb",
@@ -75,7 +75,7 @@
   "lib/three.min.js": "72c8a8302444fb39cb8e04be1f556b2fdca798e606a99b4b37c8cfe3e3ee3272",
   "native.js": "978643d7e19891a65514d4df0da33d06eeb9e5fc87bcdd9efd1458aedf92bc21",
   "voice.js": "65701c1de7ee46bf2ce9834df9e9ee08d14214d1a2271ce2c81e5c4ff4f50d25",
-  "data/models.json": "1bd56ab396ba833ae297c53ba8ab3df75516a6552ef9ed2d49e333165f10eb20",
+  "data/models.json": "f6f050d81c96b7d667d46338c1e5f5941b8da896b148e90f16a13198e3bfeb0c",
   "data/model-360mall.glb": "68f9be3a47fd798bcea44f672ca3f08c9a7614538d357596e1279a06452c71fb",
   "data/model-avenues.glb": "16407bed9b2586131281afe3c76f16297600e8a8b92e83ce1af89ad845b16030",
   "data/model-marina.glb": "57a08dca25429b469a01ccefe24fe64864a40e5d7ea8153b2e043819f0e2eaeb",
@@ -84,7 +84,11 @@
   "data/model-gate.glb": "fd6d3cd9715b202d6c1405d4815465ebd2719b5ff674a39f65234480a3e98124",
   "data/model-hamra.glb": "753152634d4e262f94c3e1fad8482f94f75ac777312f246f5933df6b7c43a3f6",
   "data/model-kt.glb": "ab90ee80b76a9508fd7a9fc71fd48c930a199a8059a42dc326624bff25b75915",
-  "data/model-lib.glb": "639c646d280fb70c4fc0b6bf71fec398bc0c0773ffa8881721d0dfdab3ea9ec5"
+  "data/model-lib.glb": "639c646d280fb70c4fc0b6bf71fec398bc0c0773ffa8881721d0dfdab3ea9ec5",
+  "data/model-sharq.glb": "362c22447cfc683a096bb23cae703bb3af2e2f1d8990144406ab1f8c4c440778",
+  "data/model-fanar.glb": "e5a44cbaf7453b0d71f00f46ef55bcf2f5f79f083fbc9a2467c1e97fcd5e4dbb",
+  "data/model-promenade.glb": "bf22721f8021c49a0987857cfdba25bfda7ed2789bd667d4eb4d518c9e53b7e0",
+  "data/model-warehouse.glb": "de201fd9aa785e89d6369698a8894d6eebc707325e9f5ce1b7833cc7958e4f6b"
  },
  "apk": {
   "code": 60,
