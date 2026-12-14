@@ -32,7 +32,11 @@ vec3 pal(float k,float s){int i=int(s*7.99);
   else if(kd<4.5){w=0.;av=0.;base=mix(vec3(.66,.67,.67),vec3(.70,.64,.54),step(.5,vD.w))*(1.-.1*step(.5,fract(u*1.6))*(1.-smoothstep(.2,.6,fwidth(u*1.6))));}
   else if(kd<5.5){w=0.;av=0.;base=vec3(.82,.83,.82);}
   else if(kd<6.5){w=0.;av=0.;base=vec3(.84,.85,.85);}
-  else if(kd>7.5&&kd<8.5){float band=step(H-4.2,y)*step(y,H-1.6);w=y<5.5?bx(vec2(fract(u/6.),y/5.5),vec4(.04,.96,.05,.9),vec2(fwidth(u/6.),fwidth(y/5.5))*.6+.004):bx(g,vec4(.3,.7,.35,.65),e)*step(.75,h2(floor(cc)+sd*7.));av=y<5.5?.85:.05;base=mix(base,mix(vec3(.75,.16,.14),vec3(.10,.36,.62),step(.5,h1(sd+.2))),band*(1.-far*.5));}
+  else if(kd>7.5&&kd<8.5){float ms=vD.w*255.>239.5?floor(vD.w*255.+.5)-240.:floor(h1(sd+2.3)*4.),band=step(H-4.2,y)*step(y,H-1.6),gl0=step(y,5.5);
+   if(ms<.5){base=mix(vec3(.80,.74,.62),vec3(.74,.67,.55),h1(sd));float sl=bx(vec2(fract(u/7.),y/H),vec4(.42,.58,.12,.86),vec2(fwidth(u/7.),fwidth(y/H))*.6+.004);w=max(gl0*bx(vec2(fract(u/6.),y/5.5),vec4(.04,.96,.05,.9),vec2(fwidth(u/6.),fwidth(y/5.5))*.6+.004),sl*(1.-gl0));av=gl0>.5?.85:.12;base=mix(base,vec3(.62,.16,.12),band*(1.-far*.5));}
+   else if(ms<1.5){base=vec3(.93,.93,.91);float fin=step(fract(u/1.9),.22);base*=1.-.13*fin*(1.-far)*step(5.5,y);w=gl0*bx(vec2(fract(u/6.),y/5.5),vec4(.04,.96,.05,.9),vec2(fwidth(u/6.),fwidth(y/5.5))*.6+.004)+step(H-7.,y)*step(y,H-2.)*(1.-fin)*.9;av=gl0>.5?.85:.35;base=mix(base,vec3(.10,.42,.64),band*.6*(1.-far*.5));}
+   else if(ms<2.5){base=vec3(.17,.17,.18);float gb=step(fract(y/4.5),.06)+step(fract(u/12.),.025);base=mix(base,vec3(.78,.62,.30),min(1.,gb)*(1.-far));w=bx(vec2(fract(u/3.),fract(y/4.5)),vec4(.08,.92,.12,.9),vec2(fwidth(u/3.),fwidth(y/4.5))*.6+.004)*step(.5,h2(floor(vec2(u/3.,y/4.5))+sd));av=.45;gm=1.;base=mix(base,vec3(.85,.66,.28),band*.7*(1.-far*.5));}
+   else{base=mix(vec3(.86,.79,.65),vec3(.80,.72,.58),h1(sd));vec2 ac=vec2(fract(u/5.)-.5,y);float arch=step(abs(ac.x),.32)*step(y,4.2+sqrt(max(0.,.1024-ac.x*ac.x))*3.)*step(.3,y);float arch2=step(abs(ac.x),.26)*step(5.6,y)*step(y,8.8+sqrt(max(0.,.0676-ac.x*ac.x))*2.)*step(9.,H);w=max(arch,arch2);av=.6;base=mix(base,vec3(.12,.38,.55),band*.5*(1.-far*.5));}}
   else if(kd>8.5&&kd<9.5){w=bx(vec2(g.x,fract(y/3.6)),vec4(-9.,9.,.38,.86),vec2(e.x,fwidth(y/3.6)*.6+.004));av=.48;float acc=step(fract(u/24.),.08);base=mix(base,mix(vec3(.16,.50,.62),vec3(.20,.56,.40),step(.5,h1(sd+.4))),acc*(1.-far));}
   else if(kd>9.5&&kd<10.5){w=bx(g,vec4(.3,.7,.42,.78),e);av=.18;base*=1.-.12*step(fract(y/3.5),.12)*(1.-far);}
   else if(kd>10.5&&kd<11.5){w=bx(vec2(g.x,fract(y/3.8)),vec4(.06,.94,.4,.82),vec2(e.x,fwidth(y/3.8)*.6+.004));av=.42;}
@@ -134,6 +138,14 @@ const more=()=>{
  // Sheikh Abdullah Al Salem Cultural Centre: museum halls behind white geometric screens
  {const g=mark(48.0405,29.343,.15),wm=L(0xffffff,.55,.1,{map:lattice('#cfd6d8','#fafafa',5),emissive:0xbfe0ff,emissiveMap:lattice('#000','#8fb8d8',5)});
   [[-120,-20,70,60,26],[-30,-35,80,70,30],[60,-20,70,55,24],[140,-5,60,50,22],[10,60,90,40,18]].forEach(([x,z,w,d,h],i)=>{const b=add(g,tbox(w,h,d,10),wm,x,0,z);b.rotation.y=(i%2?.12:-.1)})}
+
+ // Marina Crescent (from a photo): two-storey arcade along the water, a round drum with a lit crown, palms in front
+ {const g=mark(48.0670,29.3422,0),R0=140,R1=122,A0=Math.PI*155/180,A1=Math.PI*205/180,N=28,am=L(0xffffff,.8,0,{map:arches('#efe6d2','#3a2a18'),emissive:0xffc070,emissiveMap:arches('#000000','#ffb060'),side:T.DoubleSide}),cap=std(0xe9e1cf,.8),V2=[],I2=[],U2=[];
+  for(let i=0;i<=N;i++){const a=A0+(A1-A0)*i/N,ca=Math.cos(a),sa=Math.sin(a),u=i/N*R0*(A1-A0)/8;for(const[r,y]of[[R0,0],[R0,9],[R1,0],[R1,9]]){V2.push(r*ca,y,-r*sa);U2.push(u,y/4.5)}}
+  for(let i=0;i<N;i++){const b=i*4,c=b+4;I2.push(b,c,c+1,b,c+1,b+1, b+2,b+3,c+3,b+2,c+3,c+2, b+1,c+1,c+3,b+1,c+3,b+3)}
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(V2,3));geo.setAttribute('uv',new T.Float32BufferAttribute(U2,2));geo.setIndex(I2);geo.computeVertexNormals();am.map.repeat.set(1,1);am.emissiveMap.repeat.set(1,1);add(g,geo,am);
+  const cx2=Math.cos(Math.PI)*(R0+R1)/2;add(g,new T.CylinderGeometry(13,13,13,32),am,cx2,6.5,0);add(g,new T.CylinderGeometry(14,14,1.2,32),cap,cx2,13.6,0);add(g,new T.CylinderGeometry(10.5,12,3,32),L(0xfff2d8,.6,0,{emissive:0xffd28a}),cx2,15.7,0);add(g,lat([[9,17.2],[7,19.5],[3.5,21],[0,21.6]],24),cap,cx2,0,0);
+  const pt=std(0x7a5a3a,.9),pf=std(0x3f6b2f,.8);for(let i=0;i<=16;i++){const a=A0+(A1-A0)*i/16,r=R0+9;const x=r*Math.cos(a),z=-r*Math.sin(a);add(g,new T.CylinderGeometry(.25,.35,9,6),pt,x,4.5,z);for(let k=0;k<7;k++){const f=add(g,new T.ConeGeometry(.7,4.6,4).translate(0,2.3,0),pf,x,8.8,z);f.rotation.set(1.15,k*Math.PI*2/7,0,'YXZ')}}}
  // Jaber Al-Ahmad International Stadium: oval bowl with a white ring roof
  {const g=mark(47.91866,29.2714,0),c=L(0xd9d6cf,.8,0,{emissive:0xfff0d0}),rf=L(0xf6f6f2,.6,0,{emissive:0xe8f0ff,side:T.DoubleSide});
   const ov=(a,b,y,sc)=>{const s=new T.Shape();s.absellipse(0,0,a,b,0,Math.PI*2);const h=new T.Path();h.absellipse(0,0,a*sc,b*sc,0,Math.PI*2);s.holes.push(h);return s};
