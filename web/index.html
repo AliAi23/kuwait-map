@@ -22,6 +22,20 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .pri{background:var(--go);color:var(--on);font-weight:600}.sec{background:var(--s2);font-weight:500}.row{display:flex;gap:8px;align-items:center}.g{flex:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* 7.0 look: frosted glass over the live city */
+:root{--s:rgba(255,255,255,.84);--s2:rgba(233,240,242,.92);--go:#0a8f98;--sh:0 8px 26px #06202a30,0 1px 3px #06202a24;--glass:saturate(1.7) blur(18px)}
+:root.night{--s:rgba(14,25,33,.8);--s2:rgba(32,47,58,.88);--go:#3ad3da;--sh:0 8px 28px #000a}
+#sb,#chips button,#side button,#sheet,#res{backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
+#sb,#side button,#sheet,#chips button{border:1px solid #ffffff5c}
+:root.night #sb,:root.night #side button,:root.night #sheet,:root.night #chips button{border-color:#ffffff14}
+.pri{background:linear-gradient(135deg,#14bcc6,#00707a);box-shadow:0 8px 20px #00747c4d;letter-spacing:.2px}
+:root.night .pri{background:linear-gradient(135deg,#4fe4ea,#139ea7);color:#03262a}
+#nav{background:linear-gradient(135deg,#007780ee,#003f45ee)!important;border:1px solid #ffffff2e;backdrop-filter:blur(14px)}
+#side button:active,#chips button:active,.pri:active,.sec:active{transform:scale(.96)}
+#side button,#chips button,.pri,.sec{transition:transform .12s ease}
+#sheet{box-shadow:0 -6px 30px #06202a2e}
+</style>
 </head>
 <body>
 <style>
