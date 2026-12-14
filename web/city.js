@@ -72,11 +72,7 @@ const buildTile=(buf,tx,ty)=>{const dv=new DataView(buf.buffer,buf.byteOffset),n
    for(const[l,a,b]of E.slice(0,ar>30000?4:2)){const ex=(b.x-a.x)/l,ez=(b.y-a.y)/l,nx=ez,nz=-ex,mx2=(a.x+b.x)/2,mz=(a.y+b.y)/2,pw=Math.min(9,l*.18),ph=Math.min(h+4,Math.max(9,h*.85+3));
     quadBox(mx2+nx*2,mz+nz*2,pw,2.2,0,ph,ex,ez,[.16,.24,.29],s,K);quadBox(mx2+nx*2.4,mz+nz*2.4,pw+.6,2.4,ph-.8,ph,ex,ez,[.88,.87,.84],s,K);
     quadBox(mx2+nx*6.5,mz+nz*6.5,pw*1.25,4.6,5.2,5.6,ex,ez,[.92,.92,.9],s,K);for(const sg of[-1,1])quadBox(mx2+nx*10.6+ex*sg*pw*1.1,mz+nz*10.6+ez*sg*pw*1.1,.25,.25,0,5.2,ex,ez,[.85,.85,.83],s,K)}
-   if(ar>8000&&qual<2){let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(const p of R){const u=(p.x-cx)*co+(p.y-cz)*si,v=-(p.x-cx)*si+(p.y-cz)*co;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v)}
-    const lu=u1-u0>=v1-v0,Lg=(lu?u1-u0:v1-v0)*.62,Sh=(lu?v1-v0:u1-u0),n=Math.max(1,Math.min(4,Math.round(Sh/70))),rr=Math.min(7,Sh*.08),gc=[.52,.70,.80],seg=8;
-    for(let j=0;j<n;j++){const off=(lu?(v0+v1)/2:(u0+u1)/2)+((j+.5)/n-.5)*Sh*.6,uc0=(u0+u1)/2,vc0=(v0+v1)/2;
-     for(let k2=0;k2<seg;k2++){const a1=Math.PI*k2/seg,a2=Math.PI*(k2+1)/seg,c1=Math.cos(a1),s1=Math.sin(a1),c2=Math.cos(a2),s2=Math.sin(a2),pt=(t,c)=>{const along=t*Lg/2,across=off+c*rr;const u=lu?uc0+along:across,v=lu?across:vc0+along;return[cx+co*u-si*v,cz+si*u+co*v]},p1=pt(-1,c1),p2=pt(1,c1),p3=pt(1,c2),p4=pt(-1,c2),nxs=lu?-si*(c1+c2)/2:co*(c1+c2)/2,nzs=lu?co*(c1+c2)/2:si*(c1+c2)/2,ny=(s1+s2)/2;
-      V(p1[0],top+s1*rr,p1[1],nxs,ny,nzs,...gc,s,K,255,0);V(p2[0],top+s1*rr,p2[1],nxs,ny,nzs,...gc,s,K,255,0);V(p3[0],top+s2*rr,p3[1],nxs,ny,nzs,...gc,s,K,255,0);V(p4[0],top+s2*rr,p4[1],nxs,ny,nzs,...gc,s,K,255,0);I.push(vc,vc+1,vc+2,vc,vc+2,vc+3,vc,vc+2,vc+1,vc,vc+3,vc+2);vc+=4}}}}
+  }
   if(kd>7&&kd!==13&&ar>400){const n=Math.min(6,ar/900|0);for(let i=0;i<n;i++){const t=((s*(i+3))%97)/97-.5,u2=((s*(i+7))%89)/89-.5,L=Math.sqrt(ar)*.5;quadBox(cx+co*t*L-si*u2*L,cz+si*t*L+co*u2*L,1.6+((s>>i)&3),1.2+((s>>(i+2))&1),top,h+1.6+((s>>(i+1))&1),co,si,[.74,.75,.74],s,K)}}
   /* homes: roof annex, boundary wall with a gate, AC units and water tanks */
   if(kd===15&&ar>40){let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(const p of R){const u=(p.x-cx)*co+(p.y-cz)*si,v=-(p.x-cx)*si+(p.y-cz)*co;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v)}const ov=.45,a0=u0-ov,a1=u1+ov,b0=v0-ov,b1=v1+ov,W2=(a1-a0)/2,D2=(b1-b0)/2,ac=(a0+a1)/2,bc=(b0+b1)/2,rh=Math.min(W2,D2)*.62,yr=h+rh,alongU=W2>=D2,ins=alongU?Math.max(0,W2-D2):Math.max(0,D2-W2);
