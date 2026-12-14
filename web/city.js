@@ -51,7 +51,7 @@ vec3 pal(float k,float s){int i=int(s*7.99);
   if(uImgB.w>0.){vec2 q=(vWp-uImgB.xy)/uImgB.z;if(q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.){vec4 ic=texture2D(uImg,vec2(q.x,1.-q.y));base=mix(base,ic.rgb*1.04,ic.a*uImgB.w*.95);}}}
  else base=vU;
  diffuseColor.rgb=base;`,roughnessmap_fragment:'roughnessFactor=mix(.93,.09,wn);',metalnessmap_fragment:'metalnessFactor=mix(0.,.75,wn*gm);',
- emissivemap_fragment:'totalEmissiveRadiance+=mix(vec3(1.,.66,.34),vec3(.82,.88,1.),step(.72,h1(vD.x+.5)))*wn*lt*uNight*mix(.85,.5,gm)+vec3(.05,.07,.1)*wn*gm*uNight;totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.72,.42)*uNight*.16*smoothstep(9.,0.,vU.y)*step(vD.z,.25);'}});
+ emissivemap_fragment:'totalEmissiveRadiance+=diffuseColor.rgb*uNight*1.1*step(7.5,kd)*step(kd,8.5)*step(vU.z-4.2,vU.y)*step(vU.y,vU.z-1.6)*step(vD.z,.25);totalEmissiveRadiance+=mix(vec3(1.,.66,.34),vec3(.82,.88,1.),step(.72,h1(vD.x+.5)))*wn*lt*uNight*mix(.85,.5,gm)+vec3(.05,.07,.1)*wn*gm*uNight;totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.72,.42)*uNight*.16*smoothstep(9.,0.,vU.y)*step(vD.z,.25);'}});
 let BM;
 const buildTile=(buf,tx,ty)=>{const dv=new DataView(buf.buffer,buf.byteOffset),n=dv.getUint32(0,true),k=1/16384/8192/M0,P=[],N=[],Uv=[],D=[],I=[],box=[];let o=4,vc=0;
  const V=(x,y,z,nx,ny,nz,a,b,c,s,kd,pt,cs)=>{P.push(x,y,z);N.push(nx*127,ny*127,nz*127,0);Uv.push(a,b,c);D.push(s,kd,pt,cs)};
@@ -67,6 +67,16 @@ const buildTile=(buf,tx,ty)=>{const dv=new DataView(buf.buffer,buf.byteOffset),n
   const b0=vc;for(const p of R){V(p.x,top,p.y,0,1,0,p.x,p.y,h,s,K,128,cs);vc++}if(m===3)I.push(b0,b0+2,b0+1);else{let f;try{f=T.ShapeUtils.triangulateShape(R,[])}catch(e){f=[]}for(const t of f)I.push(b0+t[0],b0+t[2],b0+t[1])}
   const e=R[1].clone().sub(R[0]),el=e.length()||1,co=e.x/el,si=e.y/el;
   if(kd===9&&ar>1800&&h>14){const r=Math.min(11,Math.sqrt(ar)*.16),hx=cx-co*Math.sqrt(ar)*.22,hz=cz-si*Math.sqrt(ar)*.22;lathe(hx,hz,[[r,h],[r,h+.5],[0,h+.5]],20,[.30,.42,.30],s,K);lathe(hx,hz,[[r*.86,h+.52],[r*.8,h+.56],[0,h+.56]],20,[.92,.92,.88],s,K);lathe(hx,hz,[[r*.72,h+.58],[0,h+.58]],20,[.30,.42,.30],s,K);quadBox(hx+si*r*.25,hz-co*r*.25,r*.07,r*.42,h+.58,h+.62,co,si,[.95,.95,.92],s,K);quadBox(hx-si*r*.25,hz+co*r*.25,r*.07,r*.42,h+.58,h+.62,co,si,[.95,.95,.92],s,K);quadBox(hx,hz,r*.25,r*.06,h+.58,h+.62,co,si,[.95,.95,.92],s,K)}
+  /* malls: entrance portals with canopies on the longest sides, glass gallery vaults on the roof */
+  if(kd===8&&ar>2500){const E=[];for(let i=0;i<R.length;i++){const a=R[i],b=R[(i+1)%R.length],l=Math.hypot(b.x-a.x,b.y-a.y);if(l>30)E.push([l,a,b])}E.sort((p,q)=>q[0]-p[0]);
+   for(const[l,a,b]of E.slice(0,ar>30000?4:2)){const ex=(b.x-a.x)/l,ez=(b.y-a.y)/l,nx=ez,nz=-ex,mx2=(a.x+b.x)/2,mz=(a.y+b.y)/2,pw=Math.min(9,l*.18),ph=Math.min(h+4,Math.max(9,h*.85+3));
+    quadBox(mx2+nx*2,mz+nz*2,pw,2.2,0,ph,ex,ez,[.16,.24,.29],s,K);quadBox(mx2+nx*2.4,mz+nz*2.4,pw+.6,2.4,ph-.8,ph,ex,ez,[.88,.87,.84],s,K);
+    quadBox(mx2+nx*6.5,mz+nz*6.5,pw*1.25,4.6,5.2,5.6,ex,ez,[.92,.92,.9],s,K);for(const sg of[-1,1])quadBox(mx2+nx*10.6+ex*sg*pw*1.1,mz+nz*10.6+ez*sg*pw*1.1,.25,.25,0,5.2,ex,ez,[.85,.85,.83],s,K)}
+   if(ar>8000&&qual<2){let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(const p of R){const u=(p.x-cx)*co+(p.y-cz)*si,v=-(p.x-cx)*si+(p.y-cz)*co;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v)}
+    const lu=u1-u0>=v1-v0,Lg=(lu?u1-u0:v1-v0)*.62,Sh=(lu?v1-v0:u1-u0),n=Math.max(1,Math.min(4,Math.round(Sh/70))),rr=Math.min(7,Sh*.08),gc=[.52,.70,.80],seg=8;
+    for(let j=0;j<n;j++){const off=(lu?(v0+v1)/2:(u0+u1)/2)+((j+.5)/n-.5)*Sh*.6,uc0=(u0+u1)/2,vc0=(v0+v1)/2;
+     for(let k2=0;k2<seg;k2++){const a1=Math.PI*k2/seg,a2=Math.PI*(k2+1)/seg,c1=Math.cos(a1),s1=Math.sin(a1),c2=Math.cos(a2),s2=Math.sin(a2),pt=(t,c)=>{const along=t*Lg/2,across=off+c*rr;const u=lu?uc0+along:across,v=lu?across:vc0+along;return[cx+co*u-si*v,cz+si*u+co*v]},p1=pt(-1,c1),p2=pt(1,c1),p3=pt(1,c2),p4=pt(-1,c2),nxs=lu?-si*(c1+c2)/2:co*(c1+c2)/2,nzs=lu?co*(c1+c2)/2:si*(c1+c2)/2,ny=(s1+s2)/2;
+      V(p1[0],top+s1*rr,p1[1],nxs,ny,nzs,...gc,s,K,255,0);V(p2[0],top+s1*rr,p2[1],nxs,ny,nzs,...gc,s,K,255,0);V(p3[0],top+s2*rr,p3[1],nxs,ny,nzs,...gc,s,K,255,0);V(p4[0],top+s2*rr,p4[1],nxs,ny,nzs,...gc,s,K,255,0);I.push(vc,vc+1,vc+2,vc,vc+2,vc+3,vc,vc+2,vc+1,vc,vc+3,vc+2);vc+=4}}}}
   if(kd>7&&kd!==13&&ar>400){const n=Math.min(6,ar/900|0);for(let i=0;i<n;i++){const t=((s*(i+3))%97)/97-.5,u2=((s*(i+7))%89)/89-.5,L=Math.sqrt(ar)*.5;quadBox(cx+co*t*L-si*u2*L,cz+si*t*L+co*u2*L,1.6+((s>>i)&3),1.2+((s>>(i+2))&1),top,h+1.6+((s>>(i+1))&1),co,si,[.74,.75,.74],s,K)}}
   /* homes: roof annex, boundary wall with a gate, AC units and water tanks */
   if(kd===15&&ar>40){let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(const p of R){const u=(p.x-cx)*co+(p.y-cz)*si,v=-(p.x-cx)*si+(p.y-cz)*co;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v)}const ov=.45,a0=u0-ov,a1=u1+ov,b0=v0-ov,b1=v1+ov,W2=(a1-a0)/2,D2=(b1-b0)/2,ac=(a0+a1)/2,bc=(b0+b1)/2,rh=Math.min(W2,D2)*.62,yr=h+rh,alongU=W2>=D2,ins=alongU?Math.max(0,W2-D2):Math.max(0,D2-W2);
