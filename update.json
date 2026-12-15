@@ -1,8 +1,8 @@
 {
- "v": "8.4",
+ "v": "8.5",
  "minApk": 60,
  "files": {
-  "app.js": "8d0b5c310178a61b7afabc13c4b1ba42ece75da5d9026f45e7b673a423763282",
+  "app.js": "050f23e544f27deca683f2de53a6a774c9b725e77618104ed841eefbfdc77797",
   "cars.js": "e89ff165f53a3e8fc7e9425dd0cf483f81a151ecbdbd1a7969f768239bd42cb1",
   "city.js": "a2599cba20014235757161dd8ffa42552b75b385e90f2bcb668869a22d7c0305",
   "config.js": "d6b70a1b607a101d36a806c608d1b7e8413297c70aa4985e642158b333d5ea6f",
@@ -60,7 +60,7 @@
   "data/m9.json": "08efda52e80938c64b2dc77b0d66493fd48adaf90f375781e5c434cc7c10d468",
   "data/places.json": "aabd413b61c7ac116fec8bedce7b39c16831982c824c7324b640c660de8fb7c6",
   "data/roads.json": "bea2df51d141027b2878fad87f6dccd784ab868500b8be8e534b8fb5b0f20c7a",
-  "index.html": "5de54f1f08b83ab04fca8a0a5b54c34e39ff482a96360c4758e916cbcfacb3ef",
+  "index.html": "2508b338e9b5d1ce5795fbb36068a99c00fe34cd3021f17040febbb39db8ba2e",
   "lib/arabic-400.woff2": "6010e7fd0dce5d527583951750728cbe3c895efbd16aa0f809ab8c824878c9d8",
   "lib/arabic-500.woff2": "90aef64fea9794f232332e907d45810ab268d1a11721340025eba2a2cdb36d5c",
   "lib/arabic-600.woff2": "16734a5adb27b0f363e566cbbeacec480da0dc0baa19c8f0053251c2e2bc0eac",
