@@ -21,7 +21,7 @@ h1,h2,h3,p{margin:0}h2{font-size:21px;line-height:1.3;font-weight:700}h3{font-si
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
 .pri{background:var(--go);color:var(--on);font-weight:600}.sec{background:var(--s2);font-weight:500}.row{display:flex;gap:8px;align-items:center}.g{flex:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+#lanes{position:absolute;z-index:7;top:calc(max(10px,env(safe-area-inset-top)) + 74px);left:50%;transform:translateX(-50%);display:flex;gap:4px;background:#003f45ee;border-radius:12px;padding:5px 8px;box-shadow:var(--sh)}#lanes[hidden]{display:none}#lanes i{display:block;width:34px;height:34px;border-radius:7px;opacity:.38}#lanes i.on{opacity:1;background:#ffffff26}#lanes svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}html.car #lanes{display:none}#sheet .bar{height:6px;border-radius:3px;background:#8882;margin-top:8px;overflow:hidden}#sheet .bar i{display:block;height:100%;width:0;background:#1fa0ff}</style>
 <style>
 /* 7.0 look: frosted glass over the live city */
 :root{--s:rgba(255,255,255,.84);--s2:rgba(233,240,242,.92);--go:#0a8f98;--sh:0 8px 26px #06202a30,0 1px 3px #06202a24;--glass:saturate(1.7) blur(18px)}
@@ -92,7 +92,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 #toast{position:absolute;z-index:20;left:50%;top:84px;transform:translateX(-50%);background:#12242b;color:#fff;border-radius:12px;padding:10px 16px;font-size:15px;max-width:88%;text-align:center}
 @media(min-width:700px){#top,#sheet{inset-inline:12px auto;width:370px}#top{top:12px}#sheet{bottom:12px;border-radius:22px;max-height:calc(100% - 190px)}#side{bottom:34px}#say{inset-inline:396px 72px;bottom:24px}.maplibregl-ctrl-bottom-right{right:388px!important;bottom:0!important}.drive.ctl #spd{inset-inline-start:394px}}
 </style>
-<div id="nav" hidden><svg class="i" viewBox="0 0 24 24"><path id="nA" d=""/></svg><div class="g"><b id="nD" class="nw"></b><span id="nT"></span></div></div>
+<div id="lanes" hidden></div><div id="nav" hidden><svg class="i" viewBox="0 0 24 24"><path id="nA" d=""/></svg><div class="g"><b id="nD" class="nw"></b><span id="nT"></span></div></div>
 <div id="al" role="status" hidden><svg class="i" viewBox="0 0 24 24"><path d="M3 7h12v9H3zM15 10l6-3v9l-6-3"/></svg><span id="aT"></span></div>
 <div id="spd" hidden><div><b id="kmh">0</b><small>كم/س</small></div><div id="lim"></div></div>
 <div id="say" aria-live="polite" hidden></div><div id="ceta" hidden></div><div id="fuel" role="status" hidden><svg class="i" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M7 8h6M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg><span id="fT"></span></div><div id="rainv" hidden></div><div id="fogv" hidden></div>
