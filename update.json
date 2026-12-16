@@ -1,8 +1,8 @@
 {
- "v": "8.8.2",
+ "v": "8.8.3",
  "minApk": 60,
  "files": {
-  "app.js": "8c419731f208b75999dae538a1e89065a318fafc43b00365e464868a9e950017",
+  "app.js": "d4118b16463ef382ef16b70227ef4a7a3978b23212646047e4cffcc5521515fb",
   "cars.js": "29578e97677d9b90db29eb7ed2de7f7634df7d8b5d4b991d94459ab2bcb2c508",
   "city.js": "e61ad398b9cd490d2d3d7abe2c689253851954d98a7a739ade27e1fdd2322600",
   "config.js": "f9c48375a8750cdb8f77d86b4be4e04921c3bf4647826eb97dc07cae76477c8d",
@@ -97,8 +97,8 @@
   "lib/maplibre-gl.css": "ab1e70d59ec40465bae7e7030da2f3ccf28133fd502e62bd598eefbadfd7a732",
   "lib/maplibre-gl.js": "45a9b07a9189ce56054c620a947ccf41e291e58c95e9b61533b740aaa65ee5cb",
   "lib/three.min.js": "72c8a8302444fb39cb8e04be1f556b2fdca798e606a99b4b37c8cfe3e3ee3272",
-  "native.js": "f1c514e894f0fa2c048074864a8b01c2e3cb9f4f3213c86630f2a64529c374db",
-  "voice.js": "61ece06acde5922362cc360029137c9886d60e6a71a4dec3c4babebab4e532eb"
+  "native.js": "f7d5b9cd9b192624a52e7b645783ecd49c6daf3017d5e404c272bfc045f68bff",
+  "voice.js": "471e8f8f2befe80ae3e9e8e43836b6c2dd036346123dc2062cdefa2ae4ab7ad5"
  },
  "apk": {
   "code": 60,
