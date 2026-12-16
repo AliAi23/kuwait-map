@@ -25,7 +25,7 @@ K.dist=(a,b,c,d)=>Math.hypot((a-c)*97080,(b-d)*110850);
 const hit=(s,t)=>s.includes(' '+t)||(t.length>2&&(s.includes(' ال'+t)||(t.startsWith('ال')&&t.length>4&&s.includes(' '+t.slice(2)))));
 K.search=(q,at,n=20,cat=-1)=>{if(!K.ready)return[];const T=K.norm(q).split(' ').filter(Boolean),o=[];if(!T.length&&cat<0)return[];const full=T.join(' ');
  for(const p of K.P){if(cat>=0&&p.c!==cat)continue;let ok=true,own=0;for(const t of T){if(hit(p.k,t))own++;else if(!hit(p.q,t)){ok=false;break}}if(!ok||(T.length&&!own))continue;
-  const d=K.dist(p.x,p.y,at[0],at[1]);let s=p.r*9+own*14-Math.log(1+d/400)*(cat>=0?26:7)-p.k.length*.22;if(T.length&&(p.k===' '+full||p.k.startsWith(' '+full+' ')||p.k.startsWith(' ال'+full+' ')||p.k===' ال'+full))s+=40;if(p.c===0)s+=18;o.push([s,p,d])}
+  const d=K.dist(p.x,p.y,at[0],at[1]);let s=p.r*9+own*14-Math.log(1+d/400)*(cat>=0?26:7)-p.k.length*.22;if(T.length&&(p.k===' '+full||p.k.startsWith(' '+full+' ')||p.k.startsWith(' ال'+full+' ')||p.k===' ال'+full))s+=40;if(p.c===0)s+=18;if(p.c===19&&!/موقف|مواقف|park/.test(full))s-=30;o.push([s,p,d])}
  o.sort((a,b)=>b[0]-a[0]);const tops=new Set(o.slice(0,30).filter(a=>a[1].r>=10).map(a=>K.norm(a[1].n)));const u=cat>=0?o:o.filter(a=>a[1].r>=10||!tops.has(K.norm(a[1].n)));return u.slice(0,n).map(a=>({...a[1],d:a[2]}))};
 K.near=(x,y,r,f)=>{let b=null,m=r;for(const p of K.P||[]){if(Math.abs(p.x-x)>r/90000||f&&!f(p))continue;const d=K.dist(p.x,p.y,x,y);if(d<m){m=d;b=p}}return b};
 /* ---- road network ---- */
