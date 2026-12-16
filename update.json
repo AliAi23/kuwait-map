@@ -1,9 +1,9 @@
 {
- "v": "8.6.1",
+ "v": "8.7",
  "minApk": 60,
  "files": {
   "app.js": "51374560bcc1bfb5aac038b7e5a489c7241d4406a64afd138fcbcf9dcdd6a2fe",
-  "cars.js": "d9bbf3815b472b7610ee79b61340a0d28aba5a4361b668c36f7c8dc520f6db3d",
+  "cars.js": "29578e97677d9b90db29eb7ed2de7f7634df7d8b5d4b991d94459ab2bcb2c508",
   "city.js": "e61ad398b9cd490d2d3d7abe2c689253851954d98a7a739ade27e1fdd2322600",
   "config.js": "d6b70a1b607a101d36a806c608d1b7e8413297c70aa4985e642158b333d5ea6f",
   "data.js": "7637594bf8867741c1f7dae66cc3730a77c4e541fa35882731e704eb17946ceb",
