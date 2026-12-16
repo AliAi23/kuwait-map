@@ -1,5 +1,5 @@
 /* Live conversation: listen, think with Claude, speak sentence by sentence. */
-window.Voice=(()=>{const C=window.CFG,NOAI='ما أقدر أسولف معاك من هني. افتح البرنامج وانت داخل بحسابك في كلود.',ERR={not_granted:'لازم توافق على الإذن عشان أقدر أسولف معاك.',rate_limited:'وصلت حد الاستخدام الحين، جرب عقب شوي.',no_key:'حط مفتاح كلود بالإعدادات أول، عشان أقدر أسولف معاك.',bad_key:'مفتاح كلود مو صحيح. شيك عليه بالإعدادات.',no_credit:'رصيد حساب كلود للمطورين خالص، عبيه وارجع لي.'};
+window.Voice=(()=>{const C=window.CFG,NOAI='ما أقدر أسولف معاك من هني. افتح البرنامج وانت داخل بحسابك في كلود.',ERR={not_granted:'لازم توافق على الإذن عشان أقدر أسولف معاك.',rate_limited:'وصلنا حد السوالف المجاني الحين، جرب عقب شوي.',no_key:'حط مفتاح Gemini بالإعدادات أول، عشان أقدر أسولف معاك.',bad_key:'المفتاح مو صحيح. شيك عليه بالإعدادات.',no_credit:'رصيد حساب كلود للمطورين خالص، عبيه وارجع لي.'};
 const V={mute:false,voice:C.voice,rate:1,dev:'',chat:C.chatLevel>0,level:C.chatLevel||1,dirs:C.directions,speaking:false,hist:[],state:'idle'};let tts=null,sample=null,dict=null,ctl=null,tok=0,lang='ar-KW',buf='',hands=false;
 try{V.hist=(JSON.parse(localStorage.getItem('kwm-talk')||'[]')||[]).slice(-30)}catch(e){}
 const keep=()=>{V.hist=V.hist.slice(-40);try{localStorage.setItem('kwm-talk',JSON.stringify(V.hist))}catch(e){}V.onHist&&V.onHist()};
@@ -36,8 +36,8 @@ V.local=t=>{const n=(t||'').toLowerCase().replace(/[ً-ْ]/g,'').replace(/[أإ�
  if(/الساعه|what time/.test(n))return clockSay();
  if(/منو انت|منو انتي|شسمج|شسمك|who are you/.test(n))return 'أنا '+(V.me||C.companion)+'، أسولف معاك وانت تسوق.';
  const c=V.cmd&&V.cmd(t);if(c)return c;
- if(keyTold++)return 'هالسالفة تبيلها مفتاح كلود بالإعدادات.';
- return 'أقدر أوديك أي مكان وأدور لك أقرب بنزين أو قهوة، بس السوالف الطويلة تبيلها مفتاح كلود. تحطه من الإعدادات.'};
+ if(keyTold++)return 'هالسالفة تبيلها مفتاح Gemini بالإعدادات.';
+ return 'أقدر أوديك أي مكان وأدور لك أقرب بنزين أو قهوة، بس السوالف الطويلة تبيلها مفتاح Gemini المجاني. تحطه من الإعدادات.'};
 V.context=()=>'';V.tools=[];
 V.ask=async(text,auto)=>{if(auto&&(ctl||V.speaking||V.state!=='idle'))return;if(ctl)ctl.abort();V.hush();const my=tok,ac=ctl=new AbortController();if(!auto){V.hist.push({role:'user',content:text});keep()}set('thinking');
  if(!sample&&caps.sample&&!V.known?.sample)await Promise.race([caps.sample,new Promise(r=>setTimeout(r,9000))]);if(ac.signal.aborted)return;
