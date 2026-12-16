@@ -424,18 +424,22 @@ const signTex=(L,ex,side,blue)=>{L=L.map(fixRow);const cv=document.createElement
 /* traffic lights: where main streets cross at a plain junction (not a roundabout, not a motorway), each way in gets a pole on its right with a red, yellow and green lamp;
    the two directions take turns. The data has no signal list, so the junctions are picked by road type and shape. */
 const sigLamp={};for(const ph of['A','B'])for(const k of['r','y','g'])sigLamp[ph+k]=new T.MeshBasicMaterial({color:0x222222,toneMapped:false});
+/* a soft glow round each lit lamp, so a light reads from down the road as it does in real life */
+const sigHalo={};for(const ph of['A','B'])for(const k of['r','y','g'])sigHalo[ph+k]=new T.MeshBasicMaterial({color:0,transparent:true,opacity:.5,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false,side:T.DoubleSide});
 const SIGON={r:0xff3b2f,y:0xffc21a,g:0x33ff77},SIGOFF={r:0x3a1411,y:0x3a2f0d,g:0x0f3a1c};let sigPh='';
-const sigTick=()=>{const t=(Date.now()/1000)%70,a=t<30?'g':t<34?'y':'r',b=t<36?'r':t<66?'g':'y',k=a+b;if(k===sigPh)return;sigPh=k;for(const ph of['A','B'])for(const q of['r','y','g'])sigLamp[ph+q].color.setHex((ph==='A'?a:b)===q?SIGON[q]:SIGOFF[q])};
-const sigFind=()=>{const G=KW.G;if(!G)return null;const N=G.n,deg=new Uint8Array(N),rb=new Uint8Array(N),main=e=>G.cl[e]>=2&&G.cl[e]<=4&&!(G.fl[e]&4);
+const sigTick=()=>{const t=(Date.now()/1000)%70,a=t<30?'g':t<34?'y':'r',b=t<36?'r':t<66?'g':'y',k=a+b;if(k===sigPh)return;sigPh=k;for(const ph of['A','B'])for(const q of['r','y','g']){const on=(ph==='A'?a:b)===q;sigLamp[ph+q].color.setHex(on?SIGON[q]:SIGOFF[q]);sigHalo[ph+q].color.setHex(on?SIGON[q]:0)}};
+const sigFind=()=>{const G=KW.G;if(!G)return null;const N=G.n,deg=new Uint8Array(N),rb=new Uint8Array(N),main=e=>G.cl[e]>=1&&G.cl[e]<=4&&!(G.fl[e]&4)&&!(G.fl[e]&16);
  const px=i=>G.N[2*i]/1e6,py=i=>G.N[2*i+1]/1e6;
- for(let e=0;e<G.e;e++){const a=G.a[e],b=G.b[e];if(G.cl[e]<2||G.fl[e]&4){rb[a]=rb[b]=2;continue}if(!main(e))continue;deg[a]++;deg[b]++;const d=KW.dist(px(a),py(a),px(b),py(b));if(G.len[e]<150&&(G.fl[e]&3)!==3&&d<G.len[e]*.92){rb[a]=rb[a]||1;rb[b]=rb[b]||1}}
+ for(let e=0;e<G.e;e++){const a=G.a[e],b=G.b[e];if(G.cl[e]<1||G.fl[e]&4){rb[a]=rb[b]=2;continue}if(!main(e))continue;deg[a]++;deg[b]++;const d=KW.dist(px(a),py(a),px(b),py(b));if(G.len[e]<90&&(G.fl[e]&3)!==3&&d<G.len[e]*.8){rb[a]=rb[a]||1;rb[b]=rb[b]||1}}
  // a node on a small one-way loop is part of a roundabout: those get no lights
- const OUT=new Map();for(let e=0;e<G.e;e++){const f=G.fl[e]&3;if(f===3||f===0||G.cl[e]<2||G.len[e]>260)continue;const a=f===1?G.a[e]:G.b[e],b=f===1?G.b[e]:G.a[e];if(!OUT.has(a))OUT.set(a,[]);OUT.get(a).push([b,G.len[e]])}
- const loop=n=>{const st=[[n,0,0]];let it=0;while(st.length&&it++<400){const[q,d,L]=st.pop();for(const[m,l]of OUT.get(q)||[]){if(m===n&&L+l<900)return true;if(d<12&&L+l<900)st.push([m,d+1,L+l])}}return false};
+ const OUT=new Map();for(let e=0;e<G.e;e++){const f=G.fl[e]&3;if(f===3||f===0||G.cl[e]<2||G.len[e]>260)continue;const a=f===1?G.a[e]:G.b[e],b=f===1?G.b[e]:G.a[e];if(!OUT.has(a))OUT.set(a,[]);OUT.get(a).push([b,G.len[e],e])}
+ const round=es=>{const P=[];for(const e of es)for(const q of KW.geo(e*2))P.push(q);if(P.length<8)return false;let cx=0,cy=0;for(const q of P){cx+=q[0];cy+=q[1]}cx/=P.length;cy/=P.length;const D=P.map(q=>KW.dist(cx,cy,q[0],q[1])),mu=D.reduce((a,v)=>a+v,0)/D.length,sd=Math.sqrt(D.reduce((a,v)=>a+(v-mu)*(v-mu),0)/D.length);return mu>7&&mu<75&&sd<mu*.08};
+ /* a one-way loop counts as a roundabout only when it is round: the loops that dual carriageways make at every crossing are long and thin */
+ const loop=n=>{const st=[[n,0,0,[n],[]]];let it=0;while(st.length&&it++<600){const[q,d,L,path,es]=st.pop();for(const[m,l,e]of OUT.get(q)||[]){if(m===n&&L+l<550&&round([...es,e]))return true;if(d<12&&L+l<550&&!path.includes(m))st.push([m,d+1,L+l,[...path,m],[...es,e]])}}return false};
  for(let n=0;n<N;n++)if(deg[n]>=3&&!rb[n]&&OUT.has(n)&&loop(n))rb[n]=1;
  // also any short closed ring around a middle (one-way marks are not always in the data): a roundabout
- const ADJ=new Map();for(let e=0;e<G.e;e++){if(G.cl[e]<2||G.len[e]>140)continue;const a=G.a[e],b=G.b[e];if(!ADJ.has(a))ADJ.set(a,[]);if(!ADJ.has(b))ADJ.set(b,[]);ADJ.get(a).push([b,G.len[e]]);ADJ.get(b).push([a,G.len[e]])}
- const ring=n=>{const st=[[n,-1,0,[n]]];let it=0;while(st.length&&it++<1500){const[q,pr,L,path]=st.pop();for(const[m,l]of ADJ.get(q)||[]){if(m===pr)continue;if(m===n&&path.length>=4&&L+l<360){let cx=0,cy=0;for(const k of path){cx+=px(k);cy+=py(k)}cx/=path.length;cy/=path.length;const D=path.map(k=>KW.dist(cx,cy,px(k),py(k))),mu=D.reduce((s,v)=>s+v,0)/D.length,sd=Math.sqrt(D.reduce((s,v)=>s+(v-mu)*(v-mu),0)/D.length);if(mu>8&&mu<58&&sd<mu*.22)return true;continue}if(path.length<10&&L+l<360&&!path.includes(m))st.push([m,q,L+l,[...path,m]])}}return false};
+ const ADJ=new Map();for(let e=0;e<G.e;e++){if(G.cl[e]<2||G.len[e]>140)continue;const a=G.a[e],b=G.b[e];if(!ADJ.has(a))ADJ.set(a,[]);if(!ADJ.has(b))ADJ.set(b,[]);ADJ.get(a).push([b,G.len[e],e]);ADJ.get(b).push([a,G.len[e],e])}
+ const ring=n=>{const st=[[n,-1,0,[n],[]]];let it=0;while(st.length&&it++<1500){const[q,pr,L,path,es]=st.pop();for(const[m,l,e]of ADJ.get(q)||[]){if(m===pr)continue;if(m===n&&path.length>=3&&L+l<360){if(round([...es,e]))return true;continue}if(path.length<10&&L+l<360&&!path.includes(m))st.push([m,q,L+l,[...path,m],[...es,e]])}}return false};
  for(let n=0;n<N;n++)if(deg[n]>=3&&!rb[n]&&ring(n))rb[n]=1;
  const arms=new Map();for(let e=0;e<G.e;e++){if(!main(e))continue;for(const[n,o]of[[G.a[e],0],[G.b[e],1]])if(deg[n]>=3&&!rb[n]){if(!arms.has(n))arms.set(n,[]);arms.get(n).push([e,o])}}
  // join the nodes of one junction (dual roads cross as 2 to 4 nodes)
@@ -444,14 +448,14 @@ const sigFind=()=>{const G=KW.G;if(!G)return null;const N=G.n,deg=new Uint8Array
  const out=[];for(const C of cl){const inC=new Set(C);let cx=0,cy=0;for(const n of C){cx+=px(n);cy+=py(n)}cx/=C.length;cy/=C.length;let r=0;for(const n of C)r=Math.max(r,KW.dist(cx,cy,px(n),py(n)));
   const A=[],names=new Set();for(const n of C)for(const[e,o]of arms.get(n)){const other=o?G.a[e]:G.b[e];if(inC.has(other))continue;const into=o?(G.fl[e]&1):(G.fl[e]&2);if(!into)continue;const p=KW.geo(e*2+(o?1:0));const q=p[Math.min(p.length-1,1)],n0=p[0];
    let dx=(q[0]-n0[0])*97080,dy=(q[1]-n0[1])*110850;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;A.push([n0[0],n0[1],dx,dy,G.cl[e]]);names.add(G.nm[e])}
-  if(A.length<3||names.size<2)continue;const ax0=Math.atan2(A[0][2],A[0][3]);
+  if(A.length<3)continue;{let mk=9;for(const a of A)mk=Math.min(mk,a[4]);const b0=Math.atan2(A[0][2],A[0][3]);let cross=false;for(const a of A){const d=Math.abs(((Math.atan2(a[2],a[3])-b0)%Math.PI+Math.PI*1.5)%Math.PI-Math.PI/2);if(d>Math.PI/4)cross=true}if(!cross||(mk>3&&names.size<2))continue}const ax0=Math.atan2(A[0][2],A[0][3]);
   for(const[x0,y0,dx,dy,k]of A){const hw=k===2?7.5:k===3?6:5,b=Math.atan2(dx,dy),dd=Math.abs(((b-ax0)%Math.PI+Math.PI*1.5)%Math.PI-Math.PI/2),ph=dd>Math.PI/4?'B':'A',back=Math.max(10,r+9),rx=-dy,ry=dx;
    out.push([cx+(dx*back+rx*hw)/97080,cy+(dy*back+ry*hw)/110850,b,ph,hw])}}
  return out};
 const tlight=(grp,s,ax,ay,C)=>{const[x,y,b,ph,hw]=s,X=(mx(x)-ax)/M0,Z=(my(y)-ay)/M0,hh=S.hAt?S.hAt(x,y,null):0,fx=Math.sin(b),fz=-Math.cos(b),rx=Math.cos(b),rz=Math.sin(b),rot=-b;
  // pole, an arm reaching over the first lane, and the signal head facing the cars coming in
- box(C,X,hh,Z,.09,5.6,.09,rot,[.32,.33,.34]);const L=Math.min(4.5,hw*.6),hx=X+rx*L,hz=Z+rz*L;box(C,X+rx*L/2,hh+5.4,Z+rz*L/2,L/2+.1,.07,.07,rot,[.32,.33,.34]);box(C,hx,hh+4.3,hz,.2,1.15,.18,rot,[.08,.08,.09]);box(C,X+fx*.15,hh+2.6,Z+fz*.15,.18,1.1,.16,rot,[.08,.08,.09]);
- for(const[q,yy]of[['r',.78],['y',.42],['g',.06]])for(const[px2,pz2,y2]of[[hx,hz,hh+4.3],[X+fx*.15,Z+fz*.15,hh+2.6]]){const Lb=sigBuf[ph+q];box(Lb,px2+fx*.19,y2+.09+yy*(y2>hh+3?1:.92),pz2+fz*.19,.12,.12,.03,rot,[1,1,1])}};
+ box(C,X,hh,Z,.09,5.6,.09,rot,[.32,.33,.34]);const L=Math.min(4.5,hw*.6),hx=X+rx*L,hz=Z+rz*L;box(C,X+rx*L/2,hh+5.4,Z+rz*L/2,L/2+.1,.07,.07,rot,[.32,.33,.34]);box(C,hx,hh+4.2,hz,.24,1.35,.2,rot,[.08,.08,.09]);box(C,X+fx*.15,hh+2.5,Z+fz*.15,.22,1.3,.18,rot,[.08,.08,.09]);
+ for(const[q,yy]of[['r',.9],['y',.5],['g',.1]])for(const[px2,pz2,y2]of[[hx,hz,hh+4.2],[X+fx*.15,Z+fz*.15,hh+2.5]]){const Lb=sigBuf[ph+q],Hb=sigBuf['h'+ph+q],ly=y2+yy*(y2>hh+3?1:.96);box(Lb,px2+fx*.22,ly,pz2+fz*.22,.15,.3,.03,rot,[1,1,1]);box(Hb,px2+fx*.3,ly-.16,pz2+fz*.3,.31,.62,.002,rot,[1,1,1])}};
 const sigBuf={};
 const signMats=[];
 const gantry=(grp,s,ax,ay,C)=>{const[x,y,h,cl,side,m,xx,b]=s;const X=(mx(x)-ax)/M0,Z=(my(y)-ay)/M0,fx=Math.sin(h),fz=-Math.cos(h),rx=Math.cos(h),rz=Math.sin(h),w=RW[cl][0],hh=S.hAt(x,y,h);const half=w/2+1.4;
@@ -495,7 +499,7 @@ const rdBuild=function*(c){const G=KW.G,R=qual>1?950:1250,ax=mx(c.lng),ay=my(c.l
  for(const[e,o]of nodes){if((++yc&511)===0)yield 0;if(o.n<2)continue;nb();disc(B,(mx(o.x)-ax)/M0,(my(o.y)-ay)/M0,o.h-.02,o.r*1.02)}
  if(KW.ix&&KW.ix.park){const P=parked(c,ax,ay);if(P&&P.length)grp.add(...P)}
  if(RD.signs)for(const s of RD.signs){if(Math.abs(s[0]-c.lng)>.011||Math.abs(s[1]-c.lat)>.01)continue;gantry(grp,s,ax,ay,cc())}
- try{if(!RD.sigs&&KW.G)RD.sigs=sigFind();if(RD.sigs){for(const k in sigLamp)sigBuf[k]={P:[],N:[],C:[],I:[]};let ns=0;for(const s of RD.sigs){if(Math.abs(s[0]-c.lng)>.009||Math.abs(s[1]-c.lat)>.008)continue;tlight(grp,s,ax,ay,cc());ns++}if(ns)for(const k in sigBuf)if(sigBuf[k].P.length){const m=mesh(sigBuf[k],sigLamp[k]);m.castShadow=false;m.userData.keep=1;grp.add(m)}RD.nsig=ns}}catch(e){console.error('signals',e)}
+ try{if(!RD.sigs&&KW.G)RD.sigs=sigFind();if(RD.sigs){for(const k in sigLamp){sigBuf[k]={P:[],N:[],C:[],I:[]};sigBuf['h'+k]={P:[],N:[],C:[],I:[]}}let ns=0;for(const s of RD.sigs){if(Math.abs(s[0]-c.lng)>.009||Math.abs(s[1]-c.lat)>.008)continue;tlight(grp,s,ax,ay,cc());ns++}if(ns)for(const k in sigBuf)if(sigBuf[k].P.length){const m=mesh(sigBuf[k],k[0]==='h'?sigHalo[k.slice(1)]:sigLamp[k]);if(k[0]==='h')m.renderOrder=3;m.castShadow=false;m.userData.keep=1;grp.add(m)}RD.nsig=ns}}catch(e){console.error('signals',e)}
  RD.tri=0;for(const b of Bs){if(!b.n)continue;const road=mesh(b,roadMat);road.renderOrder=1;grp.add(road);RD.tri+=b.I.length/3}for(const c2 of Cs)if(c2.P.length){grp.add(mesh(c2,concM));RD.tri+=c2.I.length/3}RD.ne=seen.size;
  grp.mx=ax;grp.my=ay;return grp};
 const rd3=(c,z)=>{const G=KW.G;if(!G)return;if(!RD.req){RD.req=1;Promise.all([KW.gz('hts'),KW.gz('signs')].map(p=>p.then(b=>JSON.parse(new TextDecoder().decode(b))).catch(()=>null))).then(([h,s])=>{if(h){RD.hts=h.p;RD.ramp=h.ramp;RD.join=h.j||null}RD.signs=s;RD.at=null;if(RD.job)RD.again=1;S.update()})}
@@ -503,7 +507,7 @@ const rd3=(c,z)=>{const G=KW.G;if(!G)return;if(!RD.req){RD.req=1;Promise.all([KW
  if(RD.g&&RD.at&&KW.dist(RD.at[0],RD.at[1],c.lng,c.lat)<420){RD.g.visible=true;return}
  if(RD.job)return;RD.at=[c.lng,c.lat];const t0=performance.now();RD.job=rdBuild(c);let spent=0;const step=()=>{const t1=performance.now();let r;do{r=RD.job.next()}while(!r.done&&performance.now()-t1<7);spent+=performance.now()-t1;if(!r.done){setTimeout(step,12);return}RD.job=null;swap(r.value,spent)};step()};
 const swap=(g,spent)=>{if(RD.rt&&RD.rt.parent)RD.rt.parent.remove(RD.rt);if(RD.ar&&RD.ar.parent)RD.ar.parent.remove(RD.ar);if(RD.g){sc.remove(RD.g);RD.g.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)o.geometry.dispose();if(o.isInstancedMesh&&o.userData.keep&&o.dispose)o.dispose();if(o.material&&o.material!==roadMat&&o.material!==concM&&!o.userData.keep){if(o.material.map)o.material.map.dispose();o.material.dispose()}})}signMats.length=0;g.traverse(o=>{if(o.material&&o.material.map)signMats.push(o.material)});RD.g=g;sc.add(g);RD.ms=Math.round(spent);rtBuild();if(RD.again){RD.again=0;RD.at=null;setTimeout(()=>S.update(),0)}if(RD.arIn)S.arrow3d(RD.arIn);map.triggerRepaint()};
-S.sigInfo=()=>({all:RD.sigs?RD.sigs.length:-1,here:RD.nsig||0});S.roadStats=()=>({ms:RD.ms,bridges:RD.hts?Object.keys(RD.hts).length:0,signs:RD.signs?RD.signs.length:0,built:!!RD.g});
+S.sigInfo=(x,y)=>({all:RD.sigs?RD.sigs.length:-1,here:RD.nsig||0,near:x&&RD.sigs?RD.sigs.map(q=>[q[0],q[1],Math.hypot((q[0]-x)*97080,(q[1]-y)*110850)|0]).sort((a,b)=>a[2]-b[2]).slice(0,8):0});S.roadStats=()=>({ms:RD.ms,bridges:RD.hts?Object.keys(RD.hts).length:0,signs:RD.signs?RD.signs.length:0,built:!!RD.g});
 /* the route and the next turn arrow drawn on the 3D road, at the road's own height */
 const rtMat=new T.ShaderMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-40,uniforms:{col:{value:new T.Color(0x2f8cff)},prog:{value:0},t:{value:0}},
  vertexShader:'attribute vec2 ru;varying vec2 vU;void main(){vU=ru;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
