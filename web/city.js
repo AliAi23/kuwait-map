@@ -239,13 +239,29 @@ const ikeaSkin=G=>{const blue=tex(256,256,(x,w,h)=>{x.fillStyle='#123f9e';x.fill
  for(let u=c0+2;u<=c0+cl-2;u+=9){const po=new T.Mesh(new T.CylinderGeometry(.18,.18,5.4,8),pm);po.position.set(E.a[0]+E.ux*u+E.nx*(dep+.1),2.7,E.a[1]+E.uz*u+E.nz*(dep+.1));po.castShadow=true;G.add(po)}
  // small IKEA box sign on the roof edge
  {const r=new T.Mesh(new T.BoxGeometry(9,3.2,1.2),std(0x123f9e,.6,.2));r.position.set(E.a[0]+E.ux*30-E.nx*3,28.6,E.a[1]+E.uz*30-E.nz*3);r.rotation.y=Math.atan2(E.nx,E.nz);G.add(r);put({...E,a:[E.a[0]-E.nx*2.3,E.a[1]-E.nz*2.3]},30,28.6,8.4,3.3,sign(false))}};
+/* The Avenues' Grand Plaza on the north-east corner, laid out from the aerial view and the developer's photos: three gold mesh spheres and one dark glass sphere, wrapped by white wavy ribbon bands along the curved east front */
+const avenuesPlaza=G=>{const gold=tex(512,256,(x,w,h)=>{x.fillStyle='#4a3a1e';x.fillRect(0,0,w,h);for(let j=0;j<h;j+=8)for(let i=0;i<w;i+=8){const v=Math.random()*30;x.fillStyle=`rgb(${200+v|0},${165+v|0},${95+v*.6|0})`;x.fillRect(i+1,j+1,6,6)}},1,1);gold.repeat.set(6,3);
+ const Gm=std(0xffffff,.42,.75,{map:gold}),Dm=std(0x1c2a44,.12,.85,{emissive:0x0b1630}),Rm=std(0xe9ecef,.32,.55,{side:T.DoubleSide});
+ const C=new T.CatmullRomCurve3([[374,-238],[416,-243],[447,-223],[452,-186],[447,-151],[458,-112],[456,-86],[447,-51],[431,-29]].map(([x,z])=>new T.Vector3(x,0,z)));
+ const N=160,P=C.getSpacedPoints(N),L=C.getLength();
+ const sp=[[383,-206,13,Gm],[422,-213,17,Gm],[438,-164,14,Gm],[449,-99,14,Dm]],bumps=[];
+ // each sphere stands out of the front, its centre pushed out from the nearest point of the curved front
+ for(const[x,z,r,m]of sp){let bi=0,bd=1e9;P.forEach((q,i)=>{const d=Math.hypot(q.x-x,q.z-z);if(d<bd){bd=d;bi=i}});const t=C.getTangentAt(bi/N),q=P[bi];
+  const me=new T.Mesh(new T.SphereGeometry(r,48,32),m);me.position.set(q.x+t.z*r*.45,r*.86,q.z-t.x*r*.45);me.castShadow=me.receiveShadow=true;G.add(me);bumps.push([bi/N*L,r])}
+ // a white wall behind the bands
+ {const pos=[],idx=[];P.forEach((q,i)=>{const t=C.getTangentAt(Math.min(i/N,1)),nx=t.z,nz=-t.x;pos.push(q.x-nx*2,0,q.z-nz*2,q.x-nx*2,22,q.z-nz*2);if(i){const a=(i-1)*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}});
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const me=new T.Mesh(g,std(0xcfd3d6,.6,.2,{side:T.DoubleSide}));me.receiveShadow=true;G.add(me)}
+ // eight white bands; over each sphere they fan upward like eyelids, the top ones most
+ for(let k=0;k<8;k++){const pos=[],idx=[],h0=1.5+k*2.8,ph=k*.7;P.forEach((q,i)=>{const s=i/N*L,t=C.getTangentAt(Math.min(i/N,1)),nx=t.z,nz=-t.x;let y=h0+1.2*Math.sin(s/38+ph);for(const[bs,r]of bumps){const f=Math.exp(-Math.pow((s-bs)/(r*1.25),2));y+=f*Math.max(0,1.65*r+4-h0-3)*(.25+.75*k/7)}
+   const o=.8+k*.2;pos.push(q.x+nx*o,y,q.z+nz*o,q.x+nx*o,y+1.4,q.z+nz*o,q.x+nx*(o-1),y+1.4,q.z+nz*(o-1));if(i){const a=(i-1)*3;idx.push(a,a+1,a+3,a+1,a+4,a+3,a+1,a+2,a+4,a+2,a+5,a+4)}});
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const me=new T.Mesh(g,Rm);me.castShadow=true;G.add(me)}};
 let MODELS=[];
 const models=async()=>{let ix;try{const r=await fetch('data/models.json');if(!r.ok)return;ix=await r.json()}catch(e){return}
  HIDE=[];for(const h of ix.hide||[])HIDE.push([mx(h[0]),my(h[1]),h[2]||6]);for(const m of ix.models)for(const h of m.hide||[])HIDE.push([mx(h[0]),my(h[1]),h[2]||6]);MODELS=ix.models.map(m=>({...m,st:0,g:null}));
  for(const[k,t]of tiles)if(t.geometry){sc.remove(t);t.geometry.dispose()}tiles.clear();mTick();S.update&&S.update()};
 /* load a model when the map comes within 5 km of it, free it again beyond 9 km, so many places can be listed */
 const mTick=()=>{if(!map||!MODELS.length)return;const c=map.getCenter();for(const m of MODELS){const d=KW.dist?KW.dist(c.lng,c.lat,m.lon,m.lat):Math.hypot((c.lng-m.lon)*97080,(c.lat-m.lat)*110850);
- if(m.st===0&&d<5000){m.st=1;glb('data/'+m.file,m.drop,m.tint).then(g=>{if(m.st!==1){free(g);return}m.g=mark(m.lon,m.lat,m.rot||0);m.g.add(g);if(m.id==='warehouse')try{ikeaSkin(m.g)}catch(e){console.warn('ikea',e)}m.st=2;if(m.replaces)for(const q of marks)if(q.rid===m.replaces)q.off=true;map.triggerRepaint()}).catch(e=>{console.warn('model',m.file,e);m.st=0})}
+ if(m.st===0&&d<5000){m.st=1;glb('data/'+m.file,m.drop,m.tint).then(g=>{if(m.st!==1){free(g);return}m.g=mark(m.lon,m.lat,m.rot||0);m.g.add(g);if(m.id==='warehouse')try{ikeaSkin(m.g)}catch(e){console.warn('ikea',e)};if(m.id==='avenues')try{avenuesPlaza(m.g)}catch(e){console.warn('avenues',e)}m.st=2;if(m.replaces)for(const q of marks)if(q.rid===m.replaces)q.off=true;map.triggerRepaint()}).catch(e=>{console.warn('model',m.file,e);m.st=0})}
  else if(m.st===2&&d>9000){sc.remove(m.g);if(m.replaces)for(const q of marks)if(q.rid===m.replaces)q.off=false;marks.splice(marks.indexOf(m.g),1);free(m.g);m.g=null;m.st=0}else if(m.st===1&&d>9000)m.st=0}};
 const free=g=>g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){for(const k of['map','normalMap','emissiveMap'])if(o.material[k])o.material[k].dispose();const i=lit.indexOf(o.material);if(i>=0)lit.splice(i,1);o.material.dispose()}});
 S.onAdd=(m,gl)=>{map=m;ren=new T.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true});ren.autoClear=false;T.ColorManagement.enabled=true;ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;sc=new T.Scene();cam=new T.PerspectiveCamera();cam.matrixAutoUpdate=false;cam.matrixWorldAutoUpdate=false;
