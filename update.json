@@ -1,11 +1,11 @@
 {
- "v": "8.7.2",
+ "v": "8.7.3",
  "minApk": 60,
  "files": {
-  "app.js": "95d5e3003c1d03ec4bb833fb3e2e79c4e6c0f1e428fcafbdcc4a136b065148ca",
+  "app.js": "5a89e71d16f964fb9100ba0f33c4a1d3f568a7d8a0788dc37a9aa06303253852",
   "cars.js": "29578e97677d9b90db29eb7ed2de7f7634df7d8b5d4b991d94459ab2bcb2c508",
   "city.js": "e61ad398b9cd490d2d3d7abe2c689253851954d98a7a739ade27e1fdd2322600",
-  "config.js": "f392d0a6df16a9be6de7f62840a9ba1e02012ba5c1f9072a7255dc817659241c",
+  "config.js": "d03486c5f01bfe468f67a27f05bde595ed4061b1c8c7353ebfa3beb386a095ec",
   "data.js": "7637594bf8867741c1f7dae66cc3730a77c4e541fa35882731e704eb17946ceb",
   "data/fonts.json": "ec5c403fe09d924601198931170a54d06c67c874bd56618cfa853a7fb378d147",
   "data/hts.json": "01a6869f77b43da1f02b94dbca38ce679e3225f23f872a249a5c0eba5c3364a8",
@@ -97,8 +97,8 @@
   "lib/maplibre-gl.css": "ab1e70d59ec40465bae7e7030da2f3ccf28133fd502e62bd598eefbadfd7a732",
   "lib/maplibre-gl.js": "45a9b07a9189ce56054c620a947ccf41e291e58c95e9b61533b740aaa65ee5cb",
   "lib/three.min.js": "72c8a8302444fb39cb8e04be1f556b2fdca798e606a99b4b37c8cfe3e3ee3272",
-  "native.js": "978643d7e19891a65514d4df0da33d06eeb9e5fc87bcdd9efd1458aedf92bc21",
-  "voice.js": "37bc53ba34053705a887a212b46e07009850731db79ee39864e99c566947cbe5"
+  "native.js": "20aff4fdce32ee32d4cc854afe1ad4ebb14e78315813c124bcb37daf86d9935f",
+  "voice.js": "c73308aab6625a038108d4869103a352a61f246895c9b612542b55cb5a702934"
  },
  "apk": {
   "code": 60,

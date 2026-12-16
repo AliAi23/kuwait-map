@@ -8,7 +8,8 @@ window.CFG={
   hello:'هلا والله، شلونك؟',
   chatLevel:1,            /* تفتح سالفة من روحها: 0 لا، 1 شوي، 2 عادي، 3 وايد */
   directions:false,       /* تقول الاتجاهات بالصوت؟ */
-  voice:'buttery',        /* buttery airy glassy rounded */
+  voice:'buttery',
+  elevenVoice:'U0zw0ry91Dg39iP5PyJ7',   /* صوت ElevenLabs: Loona Kuwaiti */        /* buttery airy glassy rounded */
   model:'claude-sonnet-5-5',          /* داخل تطبيق الأندرويد بس */
   elevenModels:['eleven_v3_conversational','eleven_v3','eleven_flash_v2_5'],
 
