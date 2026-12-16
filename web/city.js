@@ -406,7 +406,7 @@ const disc=(B,x,z,h,r)=>{const o=B.n;B.P.push(x,h+.03,z);B.N.push(0,1,0);B.R.pus
 const box=(C,cx,cy,cz,w,h,d,rot,col)=>{const c=Math.cos(rot),s=Math.sin(rot);const corners=[[-w,-d],[w,-d],[w,d],[-w,d]].map(([a,b])=>[cx+a*c-b*s,cz+a*s+b*c]);for(let i=0;i<4;i++){const a=corners[i],b=corners[(i+1)%4],nx=b[1]-a[1],nz=-(b[0]-a[0]),l=Math.hypot(nx,nz)||1,o=C.P.length/3;C.P.push(a[0],cy,a[1],b[0],cy,b[1],b[0],cy+h,b[1],a[0],cy+h,a[1]);for(let k=0;k<4;k++){C.N.push(nx/l,0,nz/l);C.C.push(...col)}C.I.push(o,o+2,o+1,o,o+3,o+2)}const o=C.P.length/3;for(const p of corners){C.P.push(p[0],cy+h,p[1]);C.N.push(0,1,0);C.C.push(...col)}C.I.push(o,o+2,o+1,o,o+3,o+2)};
 const quad=(C,a,b,c2,d,nrm,col)=>{const o=C.P.length/3;C.P.push(...a,...b,...c2,...d);for(let k=0;k<4;k++){C.N.push(...nrm);C.C.push(...col)}C.I.push(o,o+1,o+2,o,o+2,o+3,o,o+2,o+1,o,o+3,o+2)};
 const CONC=[.42,.40,.36],DARK=[.22,.21,.2];
-const mesh=(B,mat)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(B.P,3));g.setAttribute('normal',new T.Float32BufferAttribute(B.N,3));if(B.R){g.setAttribute('rd',new T.Float32BufferAttribute(B.R,4));g.setAttribute('rk',new T.Float32BufferAttribute(B.K,2))}if(B.C)g.setAttribute('color',new T.Float32BufferAttribute(B.C,3));g.setIndex(B.I);const m=new T.Mesh(g,mat);m.receiveShadow=true;m.castShadow=!B.R;return m};
+const mesh=(B,mat)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(B.P,3));g.setAttribute('normal',new T.Float32BufferAttribute(B.N,3));if(B.R){g.setAttribute('rd',new T.Float32BufferAttribute(B.R,4));g.setAttribute('rk',new T.Float32BufferAttribute(B.K,2))}if(B.C)g.setAttribute('color',new T.Float32BufferAttribute(B.C,3));if(B.U)g.setAttribute('uv',new T.Float32BufferAttribute(B.U,2));g.setIndex(B.I);const m=new T.Mesh(g,mat);m.receiveShadow=true;m.castShadow=!B.R;return m};
 let ribN=0;
 /* signs: green panels with Arabic over English, white arrows, on a steel gantry */
 const RN=[[/غزالي|Ghazali/,60],[/جسر الشيخ جابر|Jaber.*Causeway|Subiya/,60],[/جمال عبد|Abdel Nasser|Abdul Nasser/,85],[/طريق الجهراء|Jahra R/,80],[/فحيحيل|Fahaheel Exp/,30],[/الملك فهد|King Fahd/,40]];
@@ -425,7 +425,8 @@ const signTex=(L,ex,side,blue)=>{L=L.map(fixRow);const cv=document.createElement
    the two directions take turns. The data has no signal list, so the junctions are picked by road type and shape. */
 const sigLamp={};for(const ph of['A','B'])for(const k of['r','y','g'])sigLamp[ph+k]=new T.MeshBasicMaterial({color:0x222222,toneMapped:false});
 /* a soft glow round each lit lamp, so a light reads from down the road as it does in real life */
-const sigHalo={};for(const ph of['A','B'])for(const k of['r','y','g'])sigHalo[ph+k]=new T.MeshBasicMaterial({color:0,transparent:true,opacity:.5,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false,side:T.DoubleSide});
+const haloTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
+const sigHalo={};for(const ph of['A','B'])for(const k of['r','y','g'])sigHalo[ph+k]=new T.MeshBasicMaterial({map:haloTex,color:0,transparent:true,opacity:.85,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false,side:T.DoubleSide});
 const SIGON={r:0xff3b2f,y:0xffc21a,g:0x33ff77},SIGOFF={r:0x3a1411,y:0x3a2f0d,g:0x0f3a1c};let sigPh='';
 const sigTick=()=>{const t=(Date.now()/1000)%70,a=t<30?'g':t<34?'y':'r',b=t<36?'r':t<66?'g':'y',k=a+b;if(k===sigPh)return;sigPh=k;for(const ph of['A','B'])for(const q of['r','y','g']){const on=(ph==='A'?a:b)===q;sigLamp[ph+q].color.setHex(on?SIGON[q]:SIGOFF[q]);sigHalo[ph+q].color.setHex(on?SIGON[q]:0)}};
 /* stand a pole on the kerb at the right of the cars coming in, by the stop line: start from that carriageway's own point, step out past its edge, and keep stepping while any road is still under it */
@@ -471,10 +472,32 @@ const sigFind=()=>{const G=KW.G;if(!G)return null;const N=G.n,deg=new Uint8Array
   for(const[x0,y0,dx,dy,k,ae]of A){const hw=k===2?7.5:k===3?6:5,rw=rdW(ae)/2,b=Math.atan2(dx,dy),dd=Math.abs(((b-ax0)%Math.PI+Math.PI*1.5)%Math.PI-Math.PI/2),ph=dd>Math.PI/4?'B':'A',back=Math.max(10,r+9),rx=-dy,ry=dx;
    const P=sigPole(x0,y0,dx,dy,rw,Math.max(12,Math.min(back+4,r*.6+12)),b,ph,hw);if(P)out.push(P)}}
  const keep=out.filter(q=>!SU.off.some(o=>KW.dist(o.x,o.y,q[0],q[1])<70));for(const a of SU.add)try{keep.push(...sigAt(a.x,a.y))}catch(e){}return keep};
-const tlight=(grp,s,ax,ay,C)=>{const[x,y,b,ph,hw,lf]=s,X=(mx(x)-ax)/M0,Z=(my(y)-ay)/M0,hh=S.hAt?S.hAt(x,y,null):0,fx=Math.sin(b),fz=-Math.cos(b),rx=Math.cos(b)*(lf?-1:1),rz=Math.sin(b)*(lf?-1:1),rot=-b;
- // pole, an arm reaching over the first lane, and the signal head facing the cars coming in
- box(C,X,hh,Z,.09,5.6,.09,rot,[.32,.33,.34]);const L=Math.min(4.5,hw*.6),hx=X+rx*L,hz=Z+rz*L;box(C,X+rx*L/2,hh+5.4,Z+rz*L/2,L/2+.1,.07,.07,rot,[.32,.33,.34]);box(C,hx,hh+4.2,hz,.24,1.35,.2,rot,[.08,.08,.09]);box(C,X+fx*.15,hh+2.5,Z+fz*.15,.22,1.3,.18,rot,[.08,.08,.09]);
- for(const[q,yy]of[['r',.9],['y',.5],['g',.1]])for(const[px2,pz2,y2]of[[hx,hz,hh+4.2],[X+fx*.15,Z+fz*.15,hh+2.5]]){const Lb=sigBuf[ph+q],Hb=sigBuf['h'+ph+q],ly=y2+yy*(y2>hh+3?1:.96);box(Lb,px2+fx*.22,ly,pz2+fz*.22,.15,.3,.03,rot,[1,1,1]);box(Hb,px2+fx*.3,ly-.16,pz2+fz*.3,.31,.62,.002,rot,[1,1,1])}};
+/* Kuwait's own signal look, from street photos: a yellow round pole, a yellow mast arm over the lanes, black heads with big round lamps under deep hoods, one head low on the pole */
+const qd=(C,a,b,c,d,n,col)=>{for(const sg of[1,-1]){const o=C.P.length/3;for(const v of[a,b,c,d]){C.P.push(...v);C.N.push(n[0]*sg,n[1]*sg,n[2]*sg);C.C.push(...col)}if(sg>0)C.I.push(o,o+1,o+2,o,o+2,o+3);else C.I.push(o,o+2,o+1,o,o+3,o+2)}};
+const obox=(C,x,y,z,u,f,w,h,d,col)=>{const P=(i,j,k)=>[x+u[0]*w*i+f[0]*d*k,y+h*j,z+u[1]*w*i+f[1]*d*k];
+ qd(C,P(-1,0,1),P(1,0,1),P(1,1,1),P(-1,1,1),[f[0],0,f[1]],col);qd(C,P(-1,0,-1),P(1,0,-1),P(1,1,-1),P(-1,1,-1),[-f[0],0,-f[1]],col);
+ qd(C,P(1,0,-1),P(1,0,1),P(1,1,1),P(1,1,-1),[u[0],0,u[1]],col);qd(C,P(-1,0,-1),P(-1,0,1),P(-1,1,1),P(-1,1,-1),[-u[0],0,-u[1]],col);qd(C,P(-1,1,-1),P(1,1,-1),P(1,1,1),P(-1,1,1),[0,1,0],col);qd(C,P(-1,0,-1),P(1,0,-1),P(1,0,1),P(-1,0,1),[0,-1,0],col)};
+const cylY=(C,x,y,z,r,h,col,n=8)=>{for(let i=0;i<n;i++){const a0=i/n*6.2832,a1=(i+1)/n*6.2832,c0=Math.cos(a0),s0=Math.sin(a0),c1=Math.cos(a1),s1=Math.sin(a1);qd(C,[x+c0*r,y,z+s0*r],[x+c1*r,y,z+s1*r],[x+c1*r,y+h,z+s1*r],[x+c0*r,y+h,z+s0*r],[(c0+c1)/2,0,(s0+s1)/2],col)}};
+/* a bar between two points, square in section */
+const bar=(C,A,B,t,col)=>{const dx=B[0]-A[0],dy=B[1]-A[1],dz=B[2]-A[2],L=Math.hypot(dx,dy,dz)||1,ux=dx/L,uz=dz/L,sx=-uz*t,sz=ux*t;const p=(Q,a,b)=>[Q[0]+sx*a,Q[1]+t*b,Q[2]+sz*a];
+ qd(C,p(A,1,1),p(B,1,1),p(B,-1,1),p(A,-1,1),[0,1,0],col);qd(C,p(A,1,-1),p(B,1,-1),p(B,-1,-1),p(A,-1,-1),[0,-1,0],col);qd(C,p(A,1,1),p(B,1,1),p(B,1,-1),p(A,1,-1),[-uz,0,ux],col);qd(C,p(A,-1,1),p(B,-1,1),p(B,-1,-1),p(A,-1,-1),[uz,0,-ux],col)};
+/* a round lamp lens facing f, and its hood */
+const lens=(Lb,x,y,z,u,f,r)=>{const n=14;for(let i=0;i<n;i++){const a0=i/n*6.2832,a1=(i+1)/n*6.2832,o=Lb.P.length/3;Lb.P.push(x,y,z,x+u[0]*Math.cos(a0)*r,y+Math.sin(a0)*r,z+u[1]*Math.cos(a0)*r,x+u[0]*Math.cos(a1)*r,y+Math.sin(a1)*r,z+u[1]*Math.cos(a1)*r);for(let k=0;k<3;k++){Lb.N.push(f[0],0,f[1]);Lb.C.push(1,1,1)}Lb.I.push(o,o+1,o+2,o,o+2,o+1)}};
+const hood=(C,x,y,z,u,f,r,dep,col)=>{const n=7;for(let i=0;i<n;i++){const a0=i/n*3.1416,a1=(i+1)/n*3.1416,c0=Math.cos(a0)*r,s0=Math.sin(a0)*r,c1=Math.cos(a1)*r,s1=Math.sin(a1)*r;const P=(c,s,k)=>[x+u[0]*c+f[0]*k,y+s,z+u[1]*c+f[1]*k];qd(C,P(c0,s0,0),P(c1,s1,0),P(c1,s1,dep),P(c0,s0,dep),[0,1,0],col)}};
+const YEL=[.86,.66,.08],BLK=[.05,.05,.055];
+const sigHead=(C,ph,x,y,z,u,f,sc)=>{const w=.3*sc,h=1.62*sc,r=.2*sc;obox(C,x,y,z,u,f,w,h,.17*sc,BLK);
+ for(const[q,yy]of[['r',.82],['y',.5],['g',.18]]){const cy=y+h*yy,cx=x+f[0]*.18*sc,cz=z+f[1]*.18*sc;lens(sigBuf[ph+q],cx,cy,cz,u,f,r);hood(C,cx,cy,cz,u,f,r*1.12,.28*sc,BLK);
+  const Hb=sigBuf['h'+ph+q],hx=x+f[0]*.21*sc,hz=z+f[1]*.21*sc;{const R=r*2.8,o=Hb.P.length/3;Hb.U=Hb.U||[];Hb.P.push(hx-u[0]*R,cy-R,hz-u[1]*R,hx+u[0]*R,cy-R,hz+u[1]*R,hx+u[0]*R,cy+R,hz+u[1]*R,hx-u[0]*R,cy+R,hz-u[1]*R);Hb.U.push(0,0,1,0,1,1,0,1);for(let k=0;k<4;k++){Hb.N.push(f[0],0,f[1]);Hb.C.push(1,1,1)}Hb.I.push(o,o+1,o+2,o,o+2,o+3)}}};
+const tlight=(grp,s,ax,ay,C)=>{const[x,y,b,ph,hw,lf]=s,X=(mx(x)-ax)/M0,Z=(my(y)-ay)/M0,hh=S.hAt?S.hAt(x,y,null):0;
+ // f points back at the cars coming in; side points from the pole out over their lanes
+ const f=[Math.sin(b),-Math.cos(b)],side=lf?[-Math.cos(b),-Math.sin(b)]:[Math.cos(b),Math.sin(b)],u=[f[1],-f[0]];
+ const H=7.2,L=Math.max(4,Math.min(9.5,hw*1.15+1.5));
+ cylY(C,X,hh,Z,.15,H,YEL);cylY(C,X,hh+H,Z,.17,.12,BLK);
+ // the mast arm: a main bar and a thin brace below it
+ bar(C,[X,hh+H-.35,Z],[X+side[0]*L,hh+H-.15,Z+side[1]*L],.09,YEL);bar(C,[X,hh+H-1.5,Z],[X+side[0]*L*.55,hh+H-.4,Z+side[1]*L*.55],.05,YEL);
+ for(const k of[.5,.95]){const tx=X+side[0]*L*k,tz=Z+side[1]*L*k;bar(C,[tx,hh+H-.2,tz],[tx,hh+H-.55,tz],.04,YEL);sigHead(C,ph,tx,hh+H-.55-1.62*1.15,tz,u,f,1.15)}
+ // the low head on the pole, at a driver's eye
+ sigHead(C,ph,X+f[0]*.22,hh+2.2,Z+f[1]*.22,u,f,1)};
 const sigBuf={};
 const signMats=[];
 const gantry=(grp,s,ax,ay,C)=>{const[x,y,h,cl,side,m,xx,b]=s;const X=(mx(x)-ax)/M0,Z=(my(y)-ay)/M0,fx=Math.sin(h),fz=-Math.cos(h),rx=Math.cos(h),rz=Math.sin(h),w=RW[cl][0],hh=S.hAt(x,y,h);const half=w/2+1.4;
@@ -518,7 +541,7 @@ const rdBuild=function*(c){const G=KW.G,R=qual>1?950:1250,ax=mx(c.lng),ay=my(c.l
  for(const[e,o]of nodes){if((++yc&511)===0)yield 0;if(o.n<2)continue;nb();disc(B,(mx(o.x)-ax)/M0,(my(o.y)-ay)/M0,o.h-.02,o.r*1.02)}
  if(KW.ix&&KW.ix.park){const P=parked(c,ax,ay);if(P&&P.length)grp.add(...P)}
  if(RD.signs)for(const s of RD.signs){if(Math.abs(s[0]-c.lng)>.011||Math.abs(s[1]-c.lat)>.01)continue;gantry(grp,s,ax,ay,cc())}
- try{if(!RD.sigs&&KW.G)RD.sigs=sigFind();if(RD.sigs){for(const k in sigLamp){sigBuf[k]={P:[],N:[],C:[],I:[]};sigBuf['h'+k]={P:[],N:[],C:[],I:[]}}let ns=0;for(const s of RD.sigs){if(Math.abs(s[0]-c.lng)>.009||Math.abs(s[1]-c.lat)>.008)continue;tlight(grp,s,ax,ay,cc());ns++}if(ns)for(const k in sigBuf)if(sigBuf[k].P.length){const m=mesh(sigBuf[k],k[0]==='h'?sigHalo[k.slice(1)]:sigLamp[k]);if(k[0]==='h')m.renderOrder=3;m.castShadow=false;m.userData.keep=1;grp.add(m)}RD.nsig=ns}}catch(e){console.error('signals',e)}
+ try{if(!RD.sigs&&KW.G)RD.sigs=sigFind();if(RD.sigs){for(const k in sigLamp){sigBuf[k]={P:[],N:[],C:[],I:[]};sigBuf['h'+k]={P:[],N:[],C:[],I:[],U:[]}}let ns=0;for(const s of RD.sigs){if(Math.abs(s[0]-c.lng)>.009||Math.abs(s[1]-c.lat)>.008)continue;tlight(grp,s,ax,ay,cc());ns++}if(ns)for(const k in sigBuf)if(sigBuf[k].P.length){const m=mesh(sigBuf[k],k[0]==='h'?sigHalo[k.slice(1)]:sigLamp[k]);if(k[0]==='h')m.renderOrder=3;m.castShadow=false;m.userData.keep=1;grp.add(m)}RD.nsig=ns}}catch(e){console.error('signals',e)}
  RD.tri=0;for(const b of Bs){if(!b.n)continue;const road=mesh(b,roadMat);road.renderOrder=1;grp.add(road);RD.tri+=b.I.length/3}for(const c2 of Cs)if(c2.P.length){grp.add(mesh(c2,concM));RD.tri+=c2.I.length/3}RD.ne=seen.size;
  grp.mx=ax;grp.my=ay;return grp};
 const rd3=(c,z)=>{const G=KW.G;if(!G)return;if(!RD.req){RD.req=1;Promise.all([KW.gz('hts'),KW.gz('signs')].map(p=>p.then(b=>JSON.parse(new TextDecoder().decode(b))).catch(()=>null))).then(([h,s])=>{if(h){RD.hts=h.p;RD.ramp=h.ramp;RD.join=h.j||null}RD.signs=s;RD.at=null;if(RD.job)RD.again=1;S.update()})}
