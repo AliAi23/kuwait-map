@@ -59,7 +59,7 @@ const tArrow=(N,z)=>{const d=z.s-N.s,on=TT.includes(z.t)&&d>0&&d<230,k=on?N.si+'
  const e=pts[pts.length-1],f=pts[pts.length-3],ux=(e[0]-f[0])*MX,uy=(e[1]-f[1])*MY,ul=Math.hypot(ux,uy)||1,dx=ux/ul,dy=uy/ul,L=8.5,W=5.2,P=(sx,sy)=>[e[0]+sx/MX,e[1]+sy/MY];
  src.setData({type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:pts}},{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[P(dx*L,dy*L),P(-dy*W,dx*W),P(dy*W,-dx*W),P(dx*L,dy*L)]]}}]});try{City.arrow3d&&City.arrow3d({pts,e:K.at(r,z.s).e})}catch(e){}};
 /* the 'petrol ahead' note is switched off: Khaled said it isn't needed */
-const fuelAhead=N=>{const el=$('fuel');if(el)el.hidden=true;return;if(Date.now()<fuelT)return;fuelT=Date.now()+30000;const r=N.r,el=$('fuel');if(!el)return;const left=r.len-N.s,c=K.cats?K.cats.indexOf('بنزين'):-1;if(left<20000||c<0){el.hidden=true;return}
+const fuelAhead=N=>{if($('fuel'))$('fuel').hidden=true;return;if(Date.now()<fuelT)return;fuelT=Date.now()+30000;const r=N.r,el=$('fuel');if(!el)return;const left=r.len-N.s,c=K.cats?K.cats.indexOf('بنزين'):-1;if(left<20000||c<0){el.hidden=true;return}
  for(let t=N.s+250;t<Math.min(r.len,N.s+60000);t+=600){const q=K.at(r,t),p=K.near(q.x,q.y,380,x=>x.c===c);if(p){el.hidden=false;$('fT').textContent='بنزين بعد '+dist(t-N.s);return}}el.hidden=false;$('fT').textContent='ماكو بنزين على الطريج لين 60 كم'};
 const navOff=()=>{lnK='';if($('lanes'))$('lanes').hidden=true;taK='';fuelT=0;const s=map&&map.getSource('tarr');if(s)s.setData(G0);if($('fuel'))$('fuel').hidden=true};
 /* usual busy hours on the main roads (an estimate by hour, not live traffic) */
