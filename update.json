@@ -1,5 +1,5 @@
 {
- "v": "8.7.1",
+ "v": "8.7.2",
  "minApk": 60,
  "files": {
   "app.js": "95d5e3003c1d03ec4bb833fb3e2e79c4e6c0f1e428fcafbdcc4a136b065148ca",
@@ -98,7 +98,7 @@
   "lib/maplibre-gl.js": "45a9b07a9189ce56054c620a947ccf41e291e58c95e9b61533b740aaa65ee5cb",
   "lib/three.min.js": "72c8a8302444fb39cb8e04be1f556b2fdca798e606a99b4b37c8cfe3e3ee3272",
   "native.js": "978643d7e19891a65514d4df0da33d06eeb9e5fc87bcdd9efd1458aedf92bc21",
-  "voice.js": "c1db470f6eedb1aeabd25f3e2afcb397f0be0c869b7fb7e30723b0182cbd182b"
+  "voice.js": "37bc53ba34053705a887a212b46e07009850731db79ee39864e99c566947cbe5"
  },
  "apk": {
   "code": 60,
