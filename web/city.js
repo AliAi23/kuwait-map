@@ -179,29 +179,33 @@ let HIDE=[],MINE=[];
 let HF=null,HFk='';
 S.homeFront=p=>{const k=p?[p.x,p.y,p.rx,p.ry].map(v=>v.toFixed(6)).join(','):'';if(k===HFk)return;HFk=k;if(HF){sc.remove(HF);const i=marks.indexOf(HF);if(i>=0)marks.splice(i,1);HF.traverse(o=>{if(o.geometry)o.geometry.dispose()});HF=null}if(!p||!S.ready)return;
  const dE=(p.x-p.rx)*97080,dN=(p.y-p.ry)*110850,D=Math.hypot(dE,dN)||1,hx=dE/D,hn=dN/D,aE=-hn,aN=hx,set=Math.max(7,Math.min(13,D-3));
- const g=mark(p.rx+hx*set/97080,p.ry+hn*set/110850,Math.atan2(aN,aE));HF=g;
+ const g=mark(p.rx+hx*set/97080,p.ry+hn*set/110850,Math.atan2(aN,aE));HF=g;S.hfAt=[p.rx+hx*set/97080,p.ry+hn*set/110850,Math.atan2(hx,hn)*180/Math.PI];
  const bam=tex(128,128,(x,w,h)=>{for(let i=0;i<w;i+=4){const v=150+Math.random()*50;x.fillStyle=`rgb(${v},${v*.82|0},${v*.55|0})`;x.fillRect(i,0,3,h);x.fillStyle='rgba(60,40,20,.35)';x.fillRect(i+3,0,1,h)}for(let j=0;j<h;j+=32){x.fillStyle='rgba(70,45,25,.5)';x.fillRect(0,j,w,2)}},3,1);
  const hed=tex(128,128,(x,w,h)=>{x.fillStyle='#2f4a2a';x.fillRect(0,0,w,h);for(let i=0;i<1400;i++){const v=Math.random();x.fillStyle=v<.5?'#3f6235':v<.8?'#557a42':'#22381f';x.fillRect(Math.random()*w,Math.random()*h,3,2)}},4,1);
  const pav=tex(128,128,(x,w,h)=>{x.fillStyle='#8c8f90';x.fillRect(0,0,w,h);x.strokeStyle='#6c6f70';x.lineWidth=2;for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.beginPath();x.arc(16+i*32+(j%2)*16,16+j*32,13,0,6.3);x.stroke()}},7,2);
  const brk=tex(64,32,(x,w,h)=>{x.fillStyle='#c99a62';x.fillRect(0,0,w,h);x.fillStyle='#e8d4b0';for(let j=0;j<h;j+=8){x.fillRect(0,j,w,1);for(let i=(j/8%2)*8;i<w;i+=16)x.fillRect(i,j,1,8)}},6,1);
  const M=(o,e={})=>std(o,.85,0,e),white=M(0xf1f1ee,{}),steel=std(0xf3f3f0,.5,.2),brown=M(0x4a3426),Bm=M(0xffffff,{map:bam}),Hm=M(0xffffff,{map:hed}),Pm=M(0xffffff,{map:pav}),Km=M(0xffffff,{map:brk});
  const bx=(w,h,d,x,y,z,m)=>{const me=new T.Mesh(new T.BoxGeometry(w,h,d),m);me.position.set(x,y+h/2,z);me.castShadow=me.receiveShadow=true;g.add(me);return me};
- // paved front between the road and the fence
- {const pl=new T.Mesh(new T.PlaneGeometry(30,6.6).rotateX(-Math.PI/2),Pm);pl.position.set(0,.07,-3.3);pl.receiveShadow=true;g.add(pl)}
- // fence line: bamboo on a brick base, the big gate, green wall, the gate under the carport, green wall with a small door
- bx(5,.6,.3,-11.5,0,0,Km);bx(5,1.6,.12,-11.5,.6,-.05,Bm);bx(5,.1,.32,-11.5,2.2,0,brown);
+ // paved front from the fence out to the kerb
+ {const pl=new T.Mesh(new T.PlaneGeometry(36,7.6).rotateX(-Math.PI/2),Pm);pl.position.set(3,.07,-3.8);pl.receiveShadow=true;g.add(pl);bx(36,.16,.3,3,0,-7.7,M(0xc9c6bd))}
+ // fence line from left to right, as in your photos: bamboo on a brick base, the big gate, a green pillar, the gate under the carport, green wall with the signs, the small bamboo door, more green wall
+ bx(4,.6,.3,-12,0,0,Km);bx(4,1.6,.12,-12,.6,-.05,Bm);bx(4,.1,.32,-12,2.2,0,brown);
  const gate=(u0,u1)=>{const w=u1-u0,c=(u0+u1)/2;bx(w,2.3,.1,c,0,-.08,Bm);bx(w,.12,.16,c,2.2,-.1,brown);bx(w,.12,.16,c,0,-.1,brown);bx(w,.1,.16,c,1.1,-.1,brown);for(const u of[u0,c,u1])bx(.12,2.3,.16,u,0,-.1,brown)};
- gate(-9,-3.5);bx(1.5,2.2,.35,-2.75,0,0,Hm);gate(-2,3);bx(11,2.2,.35,8.5,0,0,Hm);bx(1,2,.06,9,0,-.2,Bm);
- bx(30,.9,.25,0,2.2,.6,white);
- // the white steel carport: posts on two lines, a light frame roof, a deep white fascia
- for(const u of[-3,0.5,4,7.5,11,14.5])for(const z of[-.4,-6.3])bx(.12,3.05,.12,u,0,z,steel);
- bx(18.2,.08,6.6,5.75,3.05,-3.35,white);bx(18.4,.28,.1,5.75,2.85,-6.65,steel);bx(18.4,.28,.1,5.75,2.85,-.05,steel);
- for(let u=-3;u<=14.6;u+=1.75)bx(.06,.14,6.4,u,2.9,-3.35,steel);for(const z of[-.4,-2.4,-4.4,-6.3])bx(18,.1,.08,5.75,2.95,z,steel);
- // two white cars under it, side on to the street
- try{for(const[id,u]of[['patrol',8.2],['x5',12.4]]){const sp=Cars.LIST.find(c=>c.id===id)||Cars.LIST[0],cg=Cars.build(sp,'#f3f3f1',(m,k)=>patch(m,{k}));cg.position.set(u,0,-3.6);cg.rotation.y=Math.PI;g.add(cg)}}catch(e){}
+ gate(-10,-4.4);bx(1.2,2.3,.4,-3.8,0,0,Hm);gate(-3.2,2.2);bx(6,2.3,.4,5.2,0,0,Hm);bx(1,2.1,.08,8.7,0,-.2,Bm);bx(.08,2.1,.1,8.2,0,-.25,brown);bx(.08,2.1,.1,9.2,0,-.25,brown);bx(11,2.3,.4,14.7,0,0,Hm);
+ bx(9,.9,.25,-7,2.3,.4,white);
+ {const lg=M(0xf6f6f2,{emissive:0x222222});for(const u of[-4.4,-3.2,2.2,8,20])for(const k of[0]){const s=new T.Mesh(new T.SphereGeometry(.2,12,8),lg);s.position.set(u,2.55,k);g.add(s)}}
+ // the long white steel carport: two rows of posts, a white fascia all round, maroon sheeting underneath, open pipe frame
+ const U0=-3.6,U1=20.2,Z0=-.6,Z1=-6.9,cw=U1-U0,cu=(U0+U1)/2,cz=(Z0+Z1)/2,cd=Z0-Z1;
+ for(const u of[U0,2.3,8.1,13.9,U1])for(const z of[Z0,Z1])bx(.13,z===Z0?3.35:3.05,.13,u,0,z,steel);
+ {const top=new T.Mesh(new T.BoxGeometry(cw+.4,.06,cd+.5),white);top.position.set(cu,3.3,cz);top.rotation.x=-.045;top.castShadow=true;g.add(top);
+  const und=new T.Mesh(new T.PlaneGeometry(cw+.3,cd+.4).rotateX(Math.PI/2),M(0x6e2a24,{side:T.DoubleSide}));und.position.set(cu,3.24,cz);und.rotation.x=-.045;g.add(und)}
+ bx(cw+.5,.36,.1,cu,2.86,Z1-.25,white);bx(cw+.5,.36,.1,cu,3.15,Z0+.25,white);bx(.1,.36,cd+.5,U0-.25,2.98,cz,white);bx(.1,.36,cd+.5,U1+.25,2.98,cz,white);
+ for(let u=U0;u<=U1+.01;u+=cw/12)bx(.06,.06,cd,u,3.02,cz,steel);for(const z of[Z0,(Z0+Z1)/2,Z1])bx(cw,.07,.07,cu,2.7,z,steel);
+ // the white Patrol and the white Evoque, nose in towards the wall
+ try{for(const[id,u]of[['patrol',10.6],['x5',16.6]]){const sp=Cars.LIST.find(c=>c.id===id)||Cars.LIST[0],cg=Cars.build(sp,'#f3f3f1',(m,k)=>patch(m,{k}));cg.position.set(u,0,-3.6);cg.rotation.y=-Math.PI/2;g.add(cg)}}catch(e){}
  // big shady trees behind the wall
  const leaf=[std(0x4c7438,.95),std(0x5e8a45,.95),std(0x3d6130,.95)],bark=std(0x5a4632,.95);
- for(const[u,z,s]of[[-9,4.5,1.15],[1,6,1.35],[10,5.5,1.25],[15,8,1]]){const tr=new T.Mesh(new T.CylinderGeometry(.25*s,.4*s,5*s,8),bark);tr.position.set(u,2.5*s,z);tr.castShadow=true;g.add(tr);
+ for(const[u,z,s]of[[-9,4,1.2],[0,6,1.4],[9,5,1.3],[21.5,-1.5,1.35],[15,7,1.1]]){const tr=new T.Mesh(new T.CylinderGeometry(.25*s,.4*s,5*s,8),bark);tr.position.set(u,2.5*s,z);tr.castShadow=true;g.add(tr);
   for(let i=0;i<7;i++){const r=(2.2+Math.random()*1.2)*s,b=new T.Mesh(new T.IcosahedronGeometry(r,1),leaf[i%3]);b.position.set(u+(Math.random()-.5)*4*s,(5.5+Math.random()*2.5)*s,z+(Math.random()-.5)*4*s);b.castShadow=true;g.add(b)}}
  map.triggerRepaint()};
 S.mine=l=>{const n=l.map(q=>[mx(q[0]),my(q[1]),q[2]||[1,.78,.3]]);if(JSON.stringify(n)===JSON.stringify(MINE))return;MINE=n;for(const[k,t]of tiles)if(t.geometry){sc.remove(t);t.geometry.dispose()}tiles.clear();S.update&&S.update()};
@@ -370,6 +374,39 @@ const signTex=(L,ex,side,blue)=>{L=L.map(fixRow);const cv=document.createElement
   const fit=(t,sz,y,b)=>{if(!t)return;let s=sz;do{c.font=(b?'bold ':'')+s+'px sans-serif';s-=2}while(c.measureText(t).width>mww&&s>26);c.fillText(t,cxx,y)};
   fit(r.a,one?60:44,y0+hh*(r.e?.36:.5),1);fit(r.e,one?40:30,y0+hh*.78,0)});
  const t=new T.CanvasTexture(cv);t.anisotropy=4;if('colorSpace'in t)t.colorSpace=T.SRGBColorSpace;else t.encoding=T.sRGBEncoding;return t};
+
+/* traffic lights: where main streets cross at a plain junction (not a roundabout, not a motorway), each way in gets a pole on its right with a red, yellow and green lamp;
+   the two directions take turns. The data has no signal list, so the junctions are picked by road type and shape. */
+const sigLamp={};for(const ph of['A','B'])for(const k of['r','y','g'])sigLamp[ph+k]=new T.MeshBasicMaterial({color:0x222222,toneMapped:false});
+const SIGON={r:0xff3b2f,y:0xffc21a,g:0x33ff77},SIGOFF={r:0x3a1411,y:0x3a2f0d,g:0x0f3a1c};let sigPh='';
+const sigTick=()=>{const t=(Date.now()/1000)%70,a=t<30?'g':t<34?'y':'r',b=t<36?'r':t<66?'g':'y',k=a+b;if(k===sigPh)return;sigPh=k;for(const ph of['A','B'])for(const q of['r','y','g'])sigLamp[ph+q].color.setHex((ph==='A'?a:b)===q?SIGON[q]:SIGOFF[q])};
+const sigFind=()=>{const G=KW.G;if(!G)return null;const N=G.n,deg=new Uint8Array(N),rb=new Uint8Array(N),main=e=>G.cl[e]>=2&&G.cl[e]<=4&&!(G.fl[e]&4);
+ const px=i=>G.N[2*i]/1e6,py=i=>G.N[2*i+1]/1e6;
+ for(let e=0;e<G.e;e++){const a=G.a[e],b=G.b[e];if(G.cl[e]<2||G.fl[e]&4){rb[a]=rb[b]=2;continue}if(!main(e))continue;deg[a]++;deg[b]++;const d=KW.dist(px(a),py(a),px(b),py(b));if(G.len[e]<150&&(G.fl[e]&3)!==3&&d<G.len[e]*.92){rb[a]=rb[a]||1;rb[b]=rb[b]||1}}
+ // a node on a small one-way loop is part of a roundabout: those get no lights
+ const OUT=new Map();for(let e=0;e<G.e;e++){const f=G.fl[e]&3;if(f===3||f===0||G.cl[e]<2||G.len[e]>260)continue;const a=f===1?G.a[e]:G.b[e],b=f===1?G.b[e]:G.a[e];if(!OUT.has(a))OUT.set(a,[]);OUT.get(a).push([b,G.len[e]])}
+ const loop=n=>{const st=[[n,0,0]];let it=0;while(st.length&&it++<400){const[q,d,L]=st.pop();for(const[m,l]of OUT.get(q)||[]){if(m===n&&L+l<900)return true;if(d<12&&L+l<900)st.push([m,d+1,L+l])}}return false};
+ for(let n=0;n<N;n++)if(deg[n]>=3&&!rb[n]&&OUT.has(n)&&loop(n))rb[n]=1;
+ // also any short closed ring around a middle (one-way marks are not always in the data): a roundabout
+ const ADJ=new Map();for(let e=0;e<G.e;e++){if(G.cl[e]<2||G.len[e]>140)continue;const a=G.a[e],b=G.b[e];if(!ADJ.has(a))ADJ.set(a,[]);if(!ADJ.has(b))ADJ.set(b,[]);ADJ.get(a).push([b,G.len[e]]);ADJ.get(b).push([a,G.len[e]])}
+ const ring=n=>{const st=[[n,-1,0,[n]]];let it=0;while(st.length&&it++<1500){const[q,pr,L,path]=st.pop();for(const[m,l]of ADJ.get(q)||[]){if(m===pr)continue;if(m===n&&path.length>=4&&L+l<360){let cx=0,cy=0;for(const k of path){cx+=px(k);cy+=py(k)}cx/=path.length;cy/=path.length;const D=path.map(k=>KW.dist(cx,cy,px(k),py(k))),mu=D.reduce((s,v)=>s+v,0)/D.length,sd=Math.sqrt(D.reduce((s,v)=>s+(v-mu)*(v-mu),0)/D.length);if(mu>8&&mu<58&&sd<mu*.22)return true;continue}if(path.length<10&&L+l<360&&!path.includes(m))st.push([m,q,L+l,[...path,m]])}}return false};
+ for(let n=0;n<N;n++)if(deg[n]>=3&&!rb[n]&&ring(n))rb[n]=1;
+ const arms=new Map();for(let e=0;e<G.e;e++){if(!main(e))continue;for(const[n,o]of[[G.a[e],0],[G.b[e],1]])if(deg[n]>=3&&!rb[n]){if(!arms.has(n))arms.set(n,[]);arms.get(n).push([e,o])}}
+ // join the nodes of one junction (dual roads cross as 2 to 4 nodes)
+ const cl=[],used=new Set(),keys=[...arms.keys()];const grid=new Map();for(const n of keys){const k=Math.floor(px(n)*2000)+','+Math.floor(py(n)*2000);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(n)}
+ for(const n of keys){if(used.has(n))continue;const C=[n];used.add(n);for(let i=0;i<C.length;i++){const q=C[i],gx=Math.floor(px(q)*2000),gy=Math.floor(py(q)*2000);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(const m of grid.get((gx+dx)+','+(gy+dy))||[])if(!used.has(m)&&KW.dist(px(q),py(q),px(m),py(m))<45){used.add(m);C.push(m)}}cl.push(C)}
+ const out=[];for(const C of cl){const inC=new Set(C);let cx=0,cy=0;for(const n of C){cx+=px(n);cy+=py(n)}cx/=C.length;cy/=C.length;let r=0;for(const n of C)r=Math.max(r,KW.dist(cx,cy,px(n),py(n)));
+  const A=[],names=new Set();for(const n of C)for(const[e,o]of arms.get(n)){const other=o?G.a[e]:G.b[e];if(inC.has(other))continue;const into=o?(G.fl[e]&1):(G.fl[e]&2);if(!into)continue;const p=KW.geo(e*2+(o?1:0));const q=p[Math.min(p.length-1,1)],n0=p[0];
+   let dx=(q[0]-n0[0])*97080,dy=(q[1]-n0[1])*110850;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;A.push([n0[0],n0[1],dx,dy,G.cl[e]]);names.add(G.nm[e])}
+  if(A.length<3||names.size<2)continue;const ax0=Math.atan2(A[0][2],A[0][3]);
+  for(const[x0,y0,dx,dy,k]of A){const hw=k===2?7.5:k===3?6:5,b=Math.atan2(dx,dy),dd=Math.abs(((b-ax0)%Math.PI+Math.PI*1.5)%Math.PI-Math.PI/2),ph=dd>Math.PI/4?'B':'A',back=Math.max(10,r+9),rx=-dy,ry=dx;
+   out.push([cx+(dx*back+rx*hw)/97080,cy+(dy*back+ry*hw)/110850,b,ph,hw])}}
+ return out};
+const tlight=(grp,s,ax,ay,C)=>{const[x,y,b,ph,hw]=s,X=(mx(x)-ax)/M0,Z=(my(y)-ay)/M0,hh=S.hAt?S.hAt(x,y,null):0,fx=Math.sin(b),fz=-Math.cos(b),rx=Math.cos(b),rz=Math.sin(b),rot=-b;
+ // pole, an arm reaching over the first lane, and the signal head facing the cars coming in
+ box(C,X,hh,Z,.09,5.6,.09,rot,[.32,.33,.34]);const L=Math.min(4.5,hw*.6),hx=X+rx*L,hz=Z+rz*L;box(C,X+rx*L/2,hh+5.4,Z+rz*L/2,L/2+.1,.07,.07,rot,[.32,.33,.34]);box(C,hx,hh+4.3,hz,.2,1.15,.18,rot,[.08,.08,.09]);box(C,X+fx*.15,hh+2.6,Z+fz*.15,.18,1.1,.16,rot,[.08,.08,.09]);
+ for(const[q,yy]of[['r',.78],['y',.42],['g',.06]])for(const[px2,pz2,y2]of[[hx,hz,hh+4.3],[X+fx*.15,Z+fz*.15,hh+2.6]]){const Lb=sigBuf[ph+q];box(Lb,px2+fx*.19,y2+.09+yy*(y2>hh+3?1:.92),pz2+fz*.19,.12,.12,.03,rot,[1,1,1])}};
+const sigBuf={};
 const signMats=[];
 const gantry=(grp,s,ax,ay,C)=>{const[x,y,h,cl,side,m,xx,b]=s;const X=(mx(x)-ax)/M0,Z=(my(y)-ay)/M0,fx=Math.sin(h),fz=-Math.cos(h),rx=Math.cos(h),rz=Math.sin(h),w=RW[cl][0],hh=S.hAt(x,y,h);const half=w/2+1.4;
  for(const sd of[-1,1])box(C,X+rx*half*sd,hh,Z+rz*half*sd,.32,9.3,.32,-h,[.62,.64,.66]);
@@ -412,6 +449,7 @@ const rdBuild=function*(c){const G=KW.G,R=qual>1?950:1250,ax=mx(c.lng),ay=my(c.l
  for(const[e,o]of nodes){if((++yc&511)===0)yield 0;if(o.n<2)continue;nb();disc(B,(mx(o.x)-ax)/M0,(my(o.y)-ay)/M0,o.h-.02,o.r*1.02)}
  if(KW.ix&&KW.ix.park){const P=parked(c,ax,ay);if(P&&P.length)grp.add(...P)}
  if(RD.signs)for(const s of RD.signs){if(Math.abs(s[0]-c.lng)>.011||Math.abs(s[1]-c.lat)>.01)continue;gantry(grp,s,ax,ay,cc())}
+ try{if(!RD.sigs&&KW.G)RD.sigs=sigFind();if(RD.sigs){for(const k in sigLamp)sigBuf[k]={P:[],N:[],C:[],I:[]};let ns=0;for(const s of RD.sigs){if(Math.abs(s[0]-c.lng)>.009||Math.abs(s[1]-c.lat)>.008)continue;tlight(grp,s,ax,ay,cc());ns++}if(ns)for(const k in sigBuf)if(sigBuf[k].P.length){const m=mesh(sigBuf[k],sigLamp[k]);m.castShadow=false;m.userData.keep=1;grp.add(m)}RD.nsig=ns}}catch(e){console.error('signals',e)}
  RD.tri=0;for(const b of Bs){if(!b.n)continue;const road=mesh(b,roadMat);road.renderOrder=1;grp.add(road);RD.tri+=b.I.length/3}for(const c2 of Cs)if(c2.P.length){grp.add(mesh(c2,concM));RD.tri+=c2.I.length/3}RD.ne=seen.size;
  grp.mx=ax;grp.my=ay;return grp};
 const rd3=(c,z)=>{const G=KW.G;if(!G)return;if(!RD.req){RD.req=1;Promise.all([KW.gz('hts'),KW.gz('signs')].map(p=>p.then(b=>JSON.parse(new TextDecoder().decode(b))).catch(()=>null))).then(([h,s])=>{if(h){RD.hts=h.p;RD.ramp=h.ramp;RD.join=h.j||null}RD.signs=s;RD.at=null;if(RD.job)RD.again=1;S.update()})}
@@ -419,7 +457,7 @@ const rd3=(c,z)=>{const G=KW.G;if(!G)return;if(!RD.req){RD.req=1;Promise.all([KW
  if(RD.g&&RD.at&&KW.dist(RD.at[0],RD.at[1],c.lng,c.lat)<420){RD.g.visible=true;return}
  if(RD.job)return;RD.at=[c.lng,c.lat];const t0=performance.now();RD.job=rdBuild(c);let spent=0;const step=()=>{const t1=performance.now();let r;do{r=RD.job.next()}while(!r.done&&performance.now()-t1<7);spent+=performance.now()-t1;if(!r.done){setTimeout(step,12);return}RD.job=null;swap(r.value,spent)};step()};
 const swap=(g,spent)=>{if(RD.rt&&RD.rt.parent)RD.rt.parent.remove(RD.rt);if(RD.ar&&RD.ar.parent)RD.ar.parent.remove(RD.ar);if(RD.g){sc.remove(RD.g);RD.g.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)o.geometry.dispose();if(o.isInstancedMesh&&o.userData.keep&&o.dispose)o.dispose();if(o.material&&o.material!==roadMat&&o.material!==concM&&!o.userData.keep){if(o.material.map)o.material.map.dispose();o.material.dispose()}})}signMats.length=0;g.traverse(o=>{if(o.material&&o.material.map)signMats.push(o.material)});RD.g=g;sc.add(g);RD.ms=Math.round(spent);rtBuild();if(RD.again){RD.again=0;RD.at=null;setTimeout(()=>S.update(),0)}if(RD.arIn)S.arrow3d(RD.arIn);map.triggerRepaint()};
-S.roadStats=()=>({ms:RD.ms,bridges:RD.hts?Object.keys(RD.hts).length:0,signs:RD.signs?RD.signs.length:0,built:!!RD.g});
+S.sigInfo=()=>({all:RD.sigs?RD.sigs.length:-1,here:RD.nsig||0});S.roadStats=()=>({ms:RD.ms,bridges:RD.hts?Object.keys(RD.hts).length:0,signs:RD.signs?RD.signs.length:0,built:!!RD.g});
 /* the route and the next turn arrow drawn on the 3D road, at the road's own height */
 const rtMat=new T.ShaderMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-40,uniforms:{col:{value:new T.Color(0x2f8cff)},prog:{value:0},t:{value:0}},
  vertexShader:'attribute vec2 ru;varying vec2 vU;void main(){vU=ru;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -469,6 +507,6 @@ S.render=(gl,args)=>{const c=map.getCenter(),z=map.getZoom();ox=mx(c.lng);oy=my(
  m4.fromArray(A);l4.set(M0,0,0,ox, 0,0,M0,oy, 0,M0,0,0, 0,0,0,1);m4.multiply(l4);inv.copy(m4).invert();v4.set(0,0,1,0).applyMatrix4(inv);const ex=v4.x/v4.w,ey=v4.y/v4.w,ez=v4.z/v4.w;e4.makeTranslation(ex,ey,ez);cam.matrixWorld.copy(e4);cam.matrixWorldInverse.makeTranslation(-ex,-ey,-ez);cam.projectionMatrix.copy(m4).multiply(e4);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
  if(carOn&&car.cut){v4.set((car.mx-ox)/M0,1,(car.my-oy)/M0,1);const d=Math.hypot(v4.x-ex,1-ey,v4.z-ez);v4.applyMatrix4(m4);const w=map.getCanvas();U.cut.value.set((v4.x/v4.w+1)/2*w.width,(v4.y/v4.w+1.25)/2*w.height,w.width*(w.width<w.height?.34:.16),d-6)}else U.cut.value.w=0;let anim=false;const pl=o=>o.position.set((o.mx-ox)/M0,0,(o.my-oy)/M0);for(const t of tiles.values())if(t.geometry){pl(t);if(t.scale.y<1){t.scale.y=Math.min(1,t.scale.y+.07);anim=true}}marks.forEach(g=>{pl(g);g.visible=z>11.5&&!g.off});pl(treeI);if(furnI)for(const k in furnI)pl(furnI[k]);if(wtI.did)pl(wtI);if(RD.g)pl(RD.g);if(carOn){pl(car);car.position.y=car.y3||0;car.rotation.y=Math.PI/2-car.h;car.scale.setScalar(car.k)}
  const cv=map.getCanvas(),r=Math.max(150,Math.min(1500,360*2**(16.6-z))),b=map.getBearing()*Math.PI/180,f=Math.min(.7,map.getPitch()/90)*r*.8,tx=Math.sin(b)*f,tz=-Math.cos(b)*f,g=r/512,wx=ox/M0,wz=oy/M0,qx=Math.round((tx+wx)/g)*g-wx,qz=Math.round((tz+wz)/g)*g-wz;sun.target.position.set(qx,0,qz);sun.position.copy(S.sun).multiplyScalar(2400).add(sun.target.position);const s=sun.shadow.camera;s.left=s.bottom=-r;s.right=s.top=r;s.near=200;s.far=5200;s.updateProjectionMatrix();sun.shadow.normalBias=r/700;shadowP.visible=sun.castShadow=z>14.1&&qual<3;
- if(car&&car.userData.beams)car.userData.beams.visible=!!S.night&&carOn;imgStep(z);const lv=lifeStep(z,performance.now()/1000,ey);ren.setViewport(0,0,cv.width,cv.height);try{skyStep(cv,ex,ey,ez)}catch(e){}ren.render(sc,cam);ren.resetState();if(anim)map.triggerRepaint();else if(lv&&!S.lt){S.lt=setTimeout(()=>{S.lt=0;map.triggerRepaint()},40)}};
+ if(car&&car.userData.beams)car.userData.beams.visible=!!S.night&&carOn;imgStep(z);const lv=lifeStep(z,performance.now()/1000,ey);sigTick();ren.setViewport(0,0,cv.width,cv.height);try{skyStep(cv,ex,ey,ez)}catch(e){}ren.render(sc,cam);ren.resetState();if(anim)map.triggerRepaint();else if(lv&&!S.lt){S.lt=setTimeout(()=>{S.lt=0;map.triggerRepaint()},40)}};
 S.stats=()=>({tiles:[...tiles.values()].filter(t=>t.geometry).length,want:want.length,tri:ren.info.render.triangles});
 return S})();
