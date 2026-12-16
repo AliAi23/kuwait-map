@@ -428,6 +428,25 @@ const sigLamp={};for(const ph of['A','B'])for(const k of['r','y','g'])sigLamp[ph
 const sigHalo={};for(const ph of['A','B'])for(const k of['r','y','g'])sigHalo[ph+k]=new T.MeshBasicMaterial({color:0,transparent:true,opacity:.5,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false,side:T.DoubleSide});
 const SIGON={r:0xff3b2f,y:0xffc21a,g:0x33ff77},SIGOFF={r:0x3a1411,y:0x3a2f0d,g:0x0f3a1c};let sigPh='';
 const sigTick=()=>{const t=(Date.now()/1000)%70,a=t<30?'g':t<34?'y':'r',b=t<36?'r':t<66?'g':'y',k=a+b;if(k===sigPh)return;sigPh=k;for(const ph of['A','B'])for(const q of['r','y','g']){const on=(ph==='A'?a:b)===q;sigLamp[ph+q].color.setHex(on?SIGON[q]:SIGOFF[q]);sigHalo[ph+q].color.setHex(on?SIGON[q]:0)}};
+/* stand a pole on the kerb at the right of the cars coming in, by the stop line: start from that carriageway's own point, step out past its edge, and keep stepping while any road is still under it */
+const sigPole=(x0,y0,dx,dy,rw,dist,b,ph,hw)=>{const rx=-dy,ry=dx;let ex=x0+(dx*dist+rx*(rw+2.6))/97080,ey=y0+(dy*dist+ry*(rw+2.6))/110850;
+ for(let t=0;t<8;t++){if(roadFree(ex,ey))return[ex,ey,b,ph,hw];ex+=rx*1.5/97080;ey+=ry*1.5/110850}
+ /* no kerb free on the right: try the middle strip on the left, with the arm turned to reach over the road */
+ ex=x0+(dx*dist-rx*(rw+2.6))/97080;ey=y0+(dy*dist-ry*(rw+2.6))/110850;for(let t=0;t<6;t++){if(roadFree(ex,ey))return[ex,ey,b,ph,hw,1];ex-=rx*1.2/97080;ey-=ry*1.2/110850}return null};
+/* true when no road at ground level (any lane, slip road or service road) is under this point */
+const roadFree=(x,y)=>{const G=KW.G,X=Math.floor(x*300),Y=Math.floor(y*300);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const e of G.gr.get((X+i)*100000+Y+j)||[]){if(G.fl[e]&16)continue;const p=KW.geo(e*2),w=rdW(e)/2+2.2;for(let q=0;q<p.length-1;q++){const ax=(p[q][0]-x)*97080,ay=(p[q][1]-y)*110850,bx=(p[q+1][0]-x)*97080,by=(p[q+1][1]-y)*110850,dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0;if(Math.hypot(ax+dx*t,ay+dy*t)<w)return false}}return true};
+/* lights you add yourself by pressing a spot on the map, and the ones you take away; kept on the phone */
+let SU={add:[],off:[]};
+const sigAt=(x,y)=>{const G=KW.G,px=i=>G.N[2*i]/1e6,py=i=>G.N[2*i+1]/1e6,X=Math.floor(x*300),Y=Math.floor(y*300),E=new Set();for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const e of G.gr.get((X+i)*100000+Y+j)||[])E.add(e);
+ const C=new Set();for(const e of E)for(const n of[G.a[e],G.b[e]])if(KW.dist(px(n),py(n),x,y)<40)C.add(n);
+ const A=[];for(const e of E){if(G.cl[e]<1||G.fl[e]&16)continue;for(const[n,o]of[[G.a[e],0],[G.b[e],1]]){if(!C.has(n))continue;const other=o?G.a[e]:G.b[e];if(C.has(other))continue;if(!(o?(G.fl[e]&1):(G.fl[e]&2)))continue;const p=KW.geo(e*2+(o?1:0)),q=p[Math.min(p.length-1,1)],n0=p[0];let dx=(q[0]-n0[0])*97080,dy=(q[1]-n0[1])*110850;const l=Math.hypot(dx,dy)||1;A.push([n0[0],n0[1],dx/l,dy/l,e])}}
+ // not at a junction (a crossing for people on foot, say): one pole for each way along the road
+ if(A.length<2){const sn=KW.snap(x,y,80);if(!sn)return[];const p=KW.geo(sn.e*2);let bi=0,bd=1e9;p.forEach((q,i)=>{const d=KW.dist(q[0],q[1],sn.x,sn.y);if(d<bd){bd=d;bi=i}});const q0=p[Math.max(0,bi-1)],q1=p[Math.min(p.length-1,bi+1)];let dx=(q1[0]-q0[0])*97080,dy=(q1[1]-q0[1])*110850;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
+  A.length=0;if(G.fl[sn.e]&2)A.push([sn.x,sn.y,dx,dy,sn.e]);if(G.fl[sn.e]&1)A.push([sn.x,sn.y,-dx,-dy,sn.e])}
+ let cx=0,cy=0,r=0;for(const n of C){cx+=px(n);cy+=py(n)}if(C.size){cx/=C.size;cy/=C.size;for(const n of C)r=Math.max(r,KW.dist(cx,cy,px(n),py(n)))}
+ const out=[],ax0=A.length?Math.atan2(A[0][2],A[0][3]):0;for(const[x0,y0,dx,dy,e]of A){const b=Math.atan2(dx,dy),dd=Math.abs(((b-ax0)%Math.PI+Math.PI*1.5)%Math.PI-Math.PI/2),P=sigPole(x0,y0,dx,dy,rdW(e)/2,C.size?Math.max(6,r*.6+6):4,b,dd>Math.PI/4?'B':'A',rdW(e)/2);if(P)out.push(P)}return out};
+S.sigUser=(add,off)=>{SU={add:add||[],off:off||[]};RD.sigs=null;RD.at=null;if(RD.job)RD.again=1;S.update&&S.update();if(map)map.triggerRepaint()};
+S.sigNear=(x,y)=>{let best=1e9;for(const q of RD.sigs||[])best=Math.min(best,KW.dist(q[0],q[1],x,y));return best};
 const sigFind=()=>{const G=KW.G;if(!G)return null;const N=G.n,deg=new Uint8Array(N),rb=new Uint8Array(N),main=e=>G.cl[e]>=1&&G.cl[e]<=4&&!(G.fl[e]&4)&&!(G.fl[e]&16);
  const px=i=>G.N[2*i]/1e6,py=i=>G.N[2*i+1]/1e6;
  for(let e=0;e<G.e;e++){const a=G.a[e],b=G.b[e];if(G.cl[e]<1||G.fl[e]&4){rb[a]=rb[b]=2;continue}if(!main(e))continue;deg[a]++;deg[b]++;const d=KW.dist(px(a),py(a),px(b),py(b));if(G.len[e]<90&&(G.fl[e]&3)!==3&&d<G.len[e]*.8){rb[a]=rb[a]||1;rb[b]=rb[b]||1}}
@@ -447,12 +466,12 @@ const sigFind=()=>{const G=KW.G;if(!G)return null;const N=G.n,deg=new Uint8Array
  for(const n of keys){if(used.has(n))continue;const C=[n];used.add(n);for(let i=0;i<C.length;i++){const q=C[i],gx=Math.floor(px(q)*2000),gy=Math.floor(py(q)*2000);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(const m of grid.get((gx+dx)+','+(gy+dy))||[])if(!used.has(m)&&KW.dist(px(q),py(q),px(m),py(m))<45){used.add(m);C.push(m)}}cl.push(C)}
  const out=[];for(const C of cl){const inC=new Set(C);let cx=0,cy=0;for(const n of C){cx+=px(n);cy+=py(n)}cx/=C.length;cy/=C.length;let r=0;for(const n of C)r=Math.max(r,KW.dist(cx,cy,px(n),py(n)));
   const A=[],names=new Set();for(const n of C)for(const[e,o]of arms.get(n)){const other=o?G.a[e]:G.b[e];if(inC.has(other))continue;const into=o?(G.fl[e]&1):(G.fl[e]&2);if(!into)continue;const p=KW.geo(e*2+(o?1:0));const q=p[Math.min(p.length-1,1)],n0=p[0];
-   let dx=(q[0]-n0[0])*97080,dy=(q[1]-n0[1])*110850;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;A.push([n0[0],n0[1],dx,dy,G.cl[e]]);names.add(G.nm[e])}
+   let dx=(q[0]-n0[0])*97080,dy=(q[1]-n0[1])*110850;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;A.push([n0[0],n0[1],dx,dy,G.cl[e],e]);names.add(G.nm[e])}
   if(A.length<3)continue;{let mk=9;for(const a of A)mk=Math.min(mk,a[4]);const b0=Math.atan2(A[0][2],A[0][3]);let cross=false;for(const a of A){const d=Math.abs(((Math.atan2(a[2],a[3])-b0)%Math.PI+Math.PI*1.5)%Math.PI-Math.PI/2);if(d>Math.PI/4)cross=true}if(!cross||(mk>3&&names.size<2))continue}const ax0=Math.atan2(A[0][2],A[0][3]);
-  for(const[x0,y0,dx,dy,k]of A){const hw=k===2?7.5:k===3?6:5,b=Math.atan2(dx,dy),dd=Math.abs(((b-ax0)%Math.PI+Math.PI*1.5)%Math.PI-Math.PI/2),ph=dd>Math.PI/4?'B':'A',back=Math.max(10,r+9),rx=-dy,ry=dx;
-   out.push([cx+(dx*back+rx*hw)/97080,cy+(dy*back+ry*hw)/110850,b,ph,hw])}}
- return out};
-const tlight=(grp,s,ax,ay,C)=>{const[x,y,b,ph,hw]=s,X=(mx(x)-ax)/M0,Z=(my(y)-ay)/M0,hh=S.hAt?S.hAt(x,y,null):0,fx=Math.sin(b),fz=-Math.cos(b),rx=Math.cos(b),rz=Math.sin(b),rot=-b;
+  for(const[x0,y0,dx,dy,k,ae]of A){const hw=k===2?7.5:k===3?6:5,rw=rdW(ae)/2,b=Math.atan2(dx,dy),dd=Math.abs(((b-ax0)%Math.PI+Math.PI*1.5)%Math.PI-Math.PI/2),ph=dd>Math.PI/4?'B':'A',back=Math.max(10,r+9),rx=-dy,ry=dx;
+   const P=sigPole(x0,y0,dx,dy,rw,Math.max(12,Math.min(back+4,r*.6+12)),b,ph,hw);if(P)out.push(P)}}
+ const keep=out.filter(q=>!SU.off.some(o=>KW.dist(o.x,o.y,q[0],q[1])<70));for(const a of SU.add)try{keep.push(...sigAt(a.x,a.y))}catch(e){}return keep};
+const tlight=(grp,s,ax,ay,C)=>{const[x,y,b,ph,hw,lf]=s,X=(mx(x)-ax)/M0,Z=(my(y)-ay)/M0,hh=S.hAt?S.hAt(x,y,null):0,fx=Math.sin(b),fz=-Math.cos(b),rx=Math.cos(b)*(lf?-1:1),rz=Math.sin(b)*(lf?-1:1),rot=-b;
  // pole, an arm reaching over the first lane, and the signal head facing the cars coming in
  box(C,X,hh,Z,.09,5.6,.09,rot,[.32,.33,.34]);const L=Math.min(4.5,hw*.6),hx=X+rx*L,hz=Z+rz*L;box(C,X+rx*L/2,hh+5.4,Z+rz*L/2,L/2+.1,.07,.07,rot,[.32,.33,.34]);box(C,hx,hh+4.2,hz,.24,1.35,.2,rot,[.08,.08,.09]);box(C,X+fx*.15,hh+2.5,Z+fz*.15,.22,1.3,.18,rot,[.08,.08,.09]);
  for(const[q,yy]of[['r',.9],['y',.5],['g',.1]])for(const[px2,pz2,y2]of[[hx,hz,hh+4.2],[X+fx*.15,Z+fz*.15,hh+2.5]]){const Lb=sigBuf[ph+q],Hb=sigBuf['h'+ph+q],ly=y2+yy*(y2>hh+3?1:.96);box(Lb,px2+fx*.22,ly,pz2+fz*.22,.15,.3,.03,rot,[1,1,1]);box(Hb,px2+fx*.3,ly-.16,pz2+fz*.3,.31,.62,.002,rot,[1,1,1])}};
