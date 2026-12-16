@@ -11,8 +11,8 @@ window.CFG={
   voice:'buttery',
   elevenVoice:'U0zw0ry91Dg39iP5PyJ7',   /* صوت ElevenLabs: Loona Kuwaiti */        /* buttery airy glassy rounded */
   model:'claude-sonnet-5-5',          /* داخل تطبيق الأندرويد بس */
-  geminiModels:['gemini-3.8-flash','gemini-4-hydrogen','gemini-3.5-flash-lite','gemini-flash-latest'],   /* بالترتيب، إذا واحد وصل حده يجرب اللي بعده */
-  elevenModels:['eleven_v3_conversational','eleven_v3','eleven_flash_v2_5'],
+  geminiModels:['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-flash-latest','gemini-4-hydrogen'],   /* بالترتيب، إذا واحد وصل حده يجرب اللي بعده */
+  elevenModels:['eleven_flash_v2_5','eleven_v3_conversational','eleven_v3','eleven_multilingual_v2'],
 
   /* ---- البداية ---- */
   car:['big','#f2f3f1'],
