@@ -88,10 +88,10 @@ const buildTile=(buf,tx,ty)=>{const dv=new DataView(buf.buffer,buf.byteOffset),n
    const face=pts=>{const [p,q,r]=pts,ux=q[0]-p[0],uy=q[1]-p[1],uz=q[2]-p[2],vx=r[0]-p[0],vy=r[1]-p[1],vz=r[2]-p[2];let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;if(ny<0){nx=-nx;ny=-ny;nz=-nz}const b=vc;for(const t of pts)V(t[0],t[1],t[2],nx,ny,nz,t[0],t[2],h,s,K,128,cs);for(let i=1;i<pts.length-1;i++)I.push(b,b+i,b+i+1,b,b+i+1,b+i);vc+=pts.length};
    const L=(c,y)=>[c[0],y,c[1]];
    if(alongU){face([L(c0,h),L(c1,h),L(r1,yr),L(r0,yr)]);face([L(c2,h),L(c3,h),L(r0,yr),L(r1,yr)]);face([L(c1,h),L(c2,h),L(r1,yr)]);face([L(c3,h),L(c0,h),L(r0,yr)])}else{face([L(c1,h),L(c2,h),L(r1,yr),L(r0,yr)]);face([L(c3,h),L(c0,h),L(r0,yr),L(r1,yr)]);face([L(c0,h),L(c1,h),L(r0,yr)]);face([L(c2,h),L(c3,h),L(r1,yr)])}
-   if(ar>70&&qual<2)ring(R,2.6,0,1.9,[.84,.81,.74],s,K)}
+   if(ar>70&&qual<2&&!isHomeB(tx,ty,R,cx,cz))ring(R,2.6,0,1.9,[.84,.81,.74],s,K)}
   if((kd===0||kd===1)&&ar>60){let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(const p of R){const u=(p.x-cx)*co+(p.y-cz)*si,v=-(p.x-cx)*si+(p.y-cz)*co;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v)}const W=(u1-u0)/2,Dd=(v1-v0)/2,uc=(u0+u1)/2,vcn=(v0+v1)/2,rnd=k=>((s*(k*7+3))%97)/97;
    if(kd===0&&ar>140&&h>8&&qual<2&&rnd(1)>.25){const sx=rnd(2)>.5?1:-1,aw=W*(.32+.18*rnd(3)),ad=Dd*(.55+.3*rnd(4)),au=uc+sx*(W-aw-.6),av=vcn+(rnd(5)-.5)*(Dd-ad);fbox(cx+co*au-si*av,cz+si*au+co*av,aw,ad,top,h+3.3,co,si,s,K,cs)}
-   if(kd===0&&ar>110&&qual<2){const wc=[[.78,.74,.66],[.72,.67,.58],[.82,.81,.78],[.66,.62,.56]][cs%4],O=ring(R,2.4,0,2.7,wc,s,K);{const pv=[.62,.60,.56];for(let i=0;i<R.length;i++){const j=(i+1)%R.length,a=R[i],b=R[j];V(a.x,.12,a.y,0,1,0,...pv,s,K,255,0);V(b.x,.12,b.y,0,1,0,...pv,s,K,255,0);V(O[j][0],.12,O[j][1],0,1,0,...pv,s,K,255,0);V(O[i][0],.12,O[i][1],0,1,0,...pv,s,K,255,0);I.push(vc,vc+2,vc+1,vc,vc+3,vc+2);vc+=4}}let bi=0,bl=0;for(let i=0;i<O.length;i++){const a=O[i],b=O[(i+1)%O.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l>bl){bl=l;bi=i}}if(bl>6){const a=O[bi],b=O[(bi+1)%O.length],f=.35+.3*rnd(6),gx=a[0]+(b[0]-a[0])*f,gz=a[1]+(b[1]-a[1])*f,ec=(b[0]-a[0])/bl,es=(b[1]-a[1])/bl;quadBox(gx,gz,1.8,.16,0,2.4,ec,es,[.18,.16,.15],s,K)}}
+   if(kd===0&&ar>110&&qual<2&&!isHomeB(tx,ty,R,cx,cz)){const wc=[[.78,.74,.66],[.72,.67,.58],[.82,.81,.78],[.66,.62,.56]][cs%4],O=ring(R,2.4,0,2.7,wc,s,K);{const pv=[.62,.60,.56];for(let i=0;i<R.length;i++){const j=(i+1)%R.length,a=R[i],b=R[j];V(a.x,.12,a.y,0,1,0,...pv,s,K,255,0);V(b.x,.12,b.y,0,1,0,...pv,s,K,255,0);V(O[j][0],.12,O[j][1],0,1,0,...pv,s,K,255,0);V(O[i][0],.12,O[i][1],0,1,0,...pv,s,K,255,0);I.push(vc,vc+2,vc+1,vc,vc+3,vc+2);vc+=4}}let bi=0,bl=0;for(let i=0;i<O.length;i++){const a=O[i],b=O[(i+1)%O.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l>bl){bl=l;bi=i}}if(bl>6){const a=O[bi],b=O[(bi+1)%O.length],f=.35+.3*rnd(6),gx=a[0]+(b[0]-a[0])*f,gz=a[1]+(b[1]-a[1])*f,ec=(b[0]-a[0])/bl,es=(b[1]-a[1])/bl;quadBox(gx,gz,1.8,.16,0,2.4,ec,es,[.18,.16,.15],s,K)}}
    const nAC=qual<2?Math.min(3,1+ar/160|0):0;for(let i=0;i<nAC;i++){const u=uc+(rnd(i+8)-.5)*W*1.4,v=vcn+(rnd(i+13)-.5)*Dd*1.4;quadBox(cx+co*u-si*v,cz+si*u+co*v,.5,.4,top,top+.85,co,si,[.78,.79,.78],s,K)}
    if(ar>90&&qual<2){const u=uc-(W-1.4)*(rnd(20)>.5?1:-1),v=vcn+(Dd-1.4)*(rnd(21)>.5?1:-1);lathe(cx+co*u-si*v,cz+si*u+co*v,[[.75,top],[.75,top+1.5],[.6,top+1.7],[0,top+1.75]],6,rnd(22)>.6?[.25,.45,.7]:[.92,.92,.9],s,K)}}
   if(kd<3&&ar>110&&h>6){const z=Math.min(3.2,Math.sqrt(ar)*.17);quadBox(cx+co*z*.7,cz+si*z*.7,z,z*.8,top,h+2,co,si,[.50,.42,.32],s,K);if(cs&1)quadBox(cx-co*z*1.1,cz-si*z*1.1,.9,.9,top,h+1,co,si,[.82,.83,.82],s,K)}
@@ -232,9 +232,14 @@ const PHIDE=[[48.097824,29.169918,48]];
 let HIDE=[],MINE=[],OCC=[];
 /* your saved home and work: the real building at each spot gets a gold band, so you can pick it out */
 /* the front of your own home, from your photo: white steel carport over a paved front, bamboo gates and fence, green-covered wall, big trees behind */
-let HF=null,HFk='';
-S.homeFront=p=>{const k=p?[p.x,p.y,p.rx,p.ry].map(v=>v.toFixed(6)).join(','):'';if(k===HFk)return;HFk=k;if(HF){sc.remove(HF);const i=marks.indexOf(HF);if(i>=0)marks.splice(i,1);HF.traverse(o=>{if(o.geometry)o.geometry.dispose()});HF=null}if(!p||!S.ready)return;
- const dE=(p.x-p.rx)*97080,dN=(p.y-p.ry)*110850,D=Math.hypot(dE,dN)||1,hx=dE/D,hn=dN/D,aE=-hn,aN=hx,set=Math.max(7,Math.min(13,D-3));
+const HFS=1;let HF=null,HFk='',HFp=null,HOMEP=null;
+/* your own house: the plain wall that every house gets is left off it, and its outline is kept so your own wall can go round the whole plot */
+const isHomeB=(tx,ty,R,cx,cz)=>{if(!HOMEP)return false;const X=(HOMEP[0]-tx/16384)/M0,Z=(HOMEP[1]-ty/16384)/M0,m=R.length;let ins=false;for(let i=0,j=m-1;i<m;j=i++){const a=R[i],b=R[j];if(((a.y>Z)!==(b.y>Z))&&(X<(b.x-a.x)*(Z-a.y)/(b.y-a.y)+a.x))ins=!ins}if(!ins){let d=1e9;for(let i=0,j=m-1;i<m;j=i++){const a=R[j],b=R[i],ex=b.x-a.x,ez=b.y-a.y,L=ex*ex+ez*ez,t=L?Math.max(0,Math.min(1,((X-a.x)*ex+(Z-a.y)*ez)/L)):0;d=Math.min(d,Math.hypot(a.x+ex*t-X,a.y+ez*t-Z))}if(d>6)return false}
+ const F=R.map(q=>[(q.x*M0+tx/16384)*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(q.y*M0+ty/16384))))*180/Math.PI]),key=F.map(q=>q[0].toFixed(6)+q[1].toFixed(6)).join();if(S.homeFoot&&S.homeFoot.key===key)return true;S.homeFoot=F;F.key=key;setTimeout(()=>{if(HFp){HFk='';S.homeFront(HFp)}},0);return true};
+S.homeFront=p=>{HFp=p;{const hp=p?[mx(p.x),my(p.y)]:null;if(JSON.stringify(hp)!==JSON.stringify(HOMEP)){HOMEP=hp;S.homeFoot=null;for(const[k,t]of tiles)if(t.geometry){sc.remove(t);t.geometry.dispose()}tiles.clear();setTimeout(()=>S.update&&S.update(),0)}}const k=p?[p.x,p.y,p.rx,p.ry].map(v=>v.toFixed(6)).join(','):'';if(k===HFk)return;HFk=k;if(HF){sc.remove(HF);const i=marks.indexOf(HF);if(i>=0)marks.splice(i,1);HF.traverse(o=>{if(o.geometry)o.geometry.dispose()});HF=null}if(!p||!S.ready)return;
+ const dE=(p.x-p.rx)*97080,dN=(p.y-p.ry)*110850,D=Math.hypot(dE,dN)||1,hx=dE/D,hn=dN/D,aE=-hn,aN=hx;let set=Math.max(7,Math.min(13,D-3)),PL=null;
+ if(S.homeFoot){const fr=q=>{const E=(q[0]-p.rx)*97080,N=(q[1]-p.ry)*110850;return[E*aE*HFS+N*aN*HFS,E*hx+N*hn]};let u0=1e9,u1=-1e9,z0=1e9,z1=-1e9;for(const q of S.homeFoot){const[u,z]=fr(q);u0=Math.min(u0,u);u1=Math.max(u1,u);z0=Math.min(z0,z);z1=Math.max(z1,z)}
+  if(z0-2.5<set)set=Math.max(7.7,z0-2.5);let a=u0-2,b=u1+2;if(b-a<16){const c=(a+b)/2;a=c-8;b=c+8}PL=[a,b,Math.max(8,z1-set+2.5)]}
  const g=mark(p.rx+hx*set/97080,p.ry+hn*set/110850,Math.atan2(aN,aE));HF=g;S.hfAt=[p.rx+hx*set/97080,p.ry+hn*set/110850,Math.atan2(hx,hn)*180/Math.PI];
  const bam=tex(128,128,(x,w,h)=>{for(let i=0;i<w;i+=4){const v=150+Math.random()*50;x.fillStyle=`rgb(${v},${v*.82|0},${v*.55|0})`;x.fillRect(i,0,3,h);x.fillStyle='rgba(60,40,20,.35)';x.fillRect(i+3,0,1,h)}for(let j=0;j<h;j+=32){x.fillStyle='rgba(70,45,25,.5)';x.fillRect(0,j,w,2)}},3,1);
  const hed=tex(128,128,(x,w,h)=>{x.fillStyle='#2f4a2a';x.fillRect(0,0,w,h);for(let i=0;i<1400;i++){const v=Math.random();x.fillStyle=v<.5?'#3f6235':v<.8?'#557a42':'#22381f';x.fillRect(Math.random()*w,Math.random()*h,3,2)}},4,1);
@@ -242,26 +247,30 @@ S.homeFront=p=>{const k=p?[p.x,p.y,p.rx,p.ry].map(v=>v.toFixed(6)).join(','):'';
  const brk=tex(64,32,(x,w,h)=>{x.fillStyle='#c99a62';x.fillRect(0,0,w,h);x.fillStyle='#e8d4b0';for(let j=0;j<h;j+=8){x.fillRect(0,j,w,1);for(let i=(j/8%2)*8;i<w;i+=16)x.fillRect(i,j,1,8)}},6,1);
  const M=(o,e={})=>std(o,.85,0,e),white=M(0xf1f1ee,{}),steel=std(0xf3f3f0,.5,.2),brown=M(0x4a3426),Bm=M(0xffffff,{map:bam}),Hm=M(0xffffff,{map:hed}),Pm=M(0xffffff,{map:pav}),Km=M(0xffffff,{map:brk});
  const bx=(w,h,d,x,y,z,m)=>{const me=new T.Mesh(new T.BoxGeometry(w,h,d),m);me.position.set(x,y+h/2,z);me.castShadow=me.receiveShadow=true;g.add(me);return me};
- // paved front from the fence out to the kerb
- {const pl=new T.Mesh(new T.PlaneGeometry(36,7.6).rotateX(-Math.PI/2),Pm);pl.position.set(3,.07,-3.8);pl.receiveShadow=true;g.add(pl);bx(36,.16,.3,3,0,-7.7,M(0xc9c6bd))}
+ // your plot: from pu0 to pu1 along the street, back to zb; the front is laid out as in your photos and fitted to that width
+ const pu0=PL?PL[0]:-14,pu1=PL?PL[1]:20.2,zb=PL?PL[2]:22,f=(pu1-pu0)/34.2,U=u=>pu0+(u+14)*f,Wd=w=>w*f,pc=(pu0+pu1)/2,pw=pu1-pu0;
+ // paved front from the fence out to the kerb, only in front of your own plot
+ {const pl=new T.Mesh(new T.PlaneGeometry(pw,7.6).rotateX(-Math.PI/2),Pm);pl.position.set(pc,.07,-3.8);pl.receiveShadow=true;g.add(pl);bx(pw,.16,.3,pc,0,-7.7,M(0xc9c6bd))}
+ // the wall the rest of the way round: both sides and the back, so the whole house is inside it
+ {const wm=M(0xd8ccb2),cp=M(0xc4b79c);bx(.3,2.3,zb,pu0,0,zb/2,wm);bx(.3,2.3,zb,pu1,0,zb/2,wm);bx(pw+.3,2.3,.3,pc,0,zb,wm);bx(.42,.1,zb,pu0,2.3,zb/2,cp);bx(.42,.1,zb,pu1,2.3,zb/2,cp);bx(pw+.42,.1,.42,pc,2.3,zb,cp)}
  // fence line from left to right, as in your photos: bamboo on a brick base, the big gate, a green pillar, the gate under the carport, green wall with the signs, the small bamboo door, more green wall
- bx(4,.6,.3,-12,0,0,Km);bx(4,1.6,.12,-12,.6,-.05,Bm);bx(4,.1,.32,-12,2.2,0,brown);
+ bx(Wd(4),.6,.3,U(-12),0,0,Km);bx(Wd(4),1.6,.12,U(-12),.6,-.05,Bm);bx(Wd(4),.1,.32,U(-12),2.2,0,brown);
  const gate=(u0,u1)=>{const w=u1-u0,c=(u0+u1)/2;bx(w,2.3,.1,c,0,-.08,Bm);bx(w,.12,.16,c,2.2,-.1,brown);bx(w,.12,.16,c,0,-.1,brown);bx(w,.1,.16,c,1.1,-.1,brown);for(const u of[u0,c,u1])bx(.12,2.3,.16,u,0,-.1,brown)};
- gate(-10,-4.4);bx(1.2,2.3,.4,-3.8,0,0,Hm);gate(-3.2,2.2);bx(6,2.3,.4,5.2,0,0,Hm);bx(1,2.1,.08,8.7,0,-.2,Bm);bx(.08,2.1,.1,8.2,0,-.25,brown);bx(.08,2.1,.1,9.2,0,-.25,brown);bx(11,2.3,.4,14.7,0,0,Hm);
- bx(9,.9,.25,-7,2.3,.4,white);
- {const lg=M(0xf6f6f2,{emissive:0x222222});for(const u of[-4.4,-3.2,2.2,8,20])for(const k of[0]){const s=new T.Mesh(new T.SphereGeometry(.2,12,8),lg);s.position.set(u,2.55,k);g.add(s)}}
+ gate(U(-10),U(-4.4));bx(Wd(1.2),2.3,.4,U(-3.8),0,0,Hm);gate(U(-3.2),U(2.2));bx(Wd(6),2.3,.4,U(5.2),0,0,Hm);bx(Wd(1),2.1,.08,U(8.7),0,-.2,Bm);bx(.08,2.1,.1,U(8.2),0,-.25,brown);bx(.08,2.1,.1,U(9.2),0,-.25,brown);bx(Wd(11),2.3,.4,U(14.7),0,0,Hm);
+ bx(Wd(9),.9,.25,U(-7),2.3,.4,white);
+ {const lg=M(0xf6f6f2,{emissive:0x222222});for(const u of[-4.4,-3.2,2.2,8,20].map(U))for(const k of[0]){const s=new T.Mesh(new T.SphereGeometry(.2,12,8),lg);s.position.set(u,2.55,k);g.add(s)}}
  // the long white steel carport: two rows of posts, a white fascia all round, maroon sheeting underneath, open pipe frame
- const U0=-3.6,U1=20.2,Z0=-.6,Z1=-6.9,cw=U1-U0,cu=(U0+U1)/2,cz=(Z0+Z1)/2,cd=Z0-Z1;
- for(const u of[U0,2.3,8.1,13.9,U1])for(const z of[Z0,Z1])bx(.13,z===Z0?3.35:3.05,.13,u,0,z,steel);
+ const U0=U(-3.6),U1=U(20.2)-.3,Z0=-.6,Z1=-6.9,cw=U1-U0,cu=(U0+U1)/2,cz=(Z0+Z1)/2,cd=Z0-Z1;
+ for(const u of[U0,U(2.3),U(8.1),U(13.9),U1])for(const z of[Z0,Z1])bx(.13,z===Z0?3.35:3.05,.13,u,0,z,steel);
  {const top=new T.Mesh(new T.BoxGeometry(cw+.4,.06,cd+.5),white);top.position.set(cu,3.3,cz);top.rotation.x=-.045;top.castShadow=true;g.add(top);
   const und=new T.Mesh(new T.PlaneGeometry(cw+.3,cd+.4).rotateX(Math.PI/2),M(0x6e2a24,{side:T.DoubleSide}));und.position.set(cu,3.24,cz);und.rotation.x=-.045;g.add(und)}
  bx(cw+.5,.36,.1,cu,2.86,Z1-.25,white);bx(cw+.5,.36,.1,cu,3.15,Z0+.25,white);bx(.1,.36,cd+.5,U0-.25,2.98,cz,white);bx(.1,.36,cd+.5,U1+.25,2.98,cz,white);
  for(let u=U0;u<=U1+.01;u+=cw/12)bx(.06,.06,cd,u,3.02,cz,steel);for(const z of[Z0,(Z0+Z1)/2,Z1])bx(cw,.07,.07,cu,2.7,z,steel);
  // the white Patrol and the white Evoque, nose in towards the wall
- try{for(const[id,u]of[['patrol',10.6],['x5',16.6]]){const sp=Cars.LIST.find(c=>c.id===id)||Cars.LIST[0],cg=Cars.build(sp,'#f3f3f1',(m,k)=>patch(m,{k}));cg.position.set(u,0,-3.6);cg.rotation.y=-Math.PI/2;g.add(cg)}}catch(e){}
+ try{for(const[id,u]of[['patrol',U(10.6)],['x5',U(16.6)]]){const sp=Cars.LIST.find(c=>c.id===id)||Cars.LIST[0],cg=Cars.build(sp,'#f3f3f1',(m,k)=>patch(m,{k}));cg.position.set(u,0,-3.6);cg.rotation.y=-Math.PI/2;g.add(cg)}}catch(e){}
  // big shady trees behind the wall
  const leaf=[std(0x4c7438,.95),std(0x5e8a45,.95),std(0x3d6130,.95)],bark=std(0x5a4632,.95);
- for(const[u,z,s]of[[-9,4,1.2],[0,6,1.4],[9,5,1.3],[21.5,-1.5,1.35],[15,7,1.1]]){const tr=new T.Mesh(new T.CylinderGeometry(.25*s,.4*s,5*s,8),bark);tr.position.set(u,2.5*s,z);tr.castShadow=true;g.add(tr);
+ for(const[u,z,s]of(PL?[[pu0+2.2,1.9,.75],[pu1-2.2,zb-2.2,.8]]:[[-9,4,1.2],[0,6,1.4],[9,5,1.3],[15,7,1.1]])){const tr=new T.Mesh(new T.CylinderGeometry(.25*s,.4*s,5*s,8),bark);tr.position.set(u,2.5*s,z);tr.castShadow=true;g.add(tr);
   for(let i=0;i<7;i++){const r=(2.2+Math.random()*1.2)*s,b=new T.Mesh(new T.IcosahedronGeometry(r,1),leaf[i%3]);b.position.set(u+(Math.random()-.5)*4*s,(5.5+Math.random()*2.5)*s,z+(Math.random()-.5)*4*s);b.castShadow=true;g.add(b)}}
  map.triggerRepaint()};
 S.mine=l=>{const n=l.map(q=>[mx(q[0]),my(q[1]),q[2]||[1,.78,.3]]);if(JSON.stringify(n)===JSON.stringify(MINE))return;MINE=n;for(const[k,t]of tiles)if(t.geometry){sc.remove(t);t.geometry.dispose()}tiles.clear();S.update&&S.update()};
