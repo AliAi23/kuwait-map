@@ -124,6 +124,48 @@ const landmarks=()=>{let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
   add(g,new T.BoxGeometry(12,6,12),conc,0,1,0);
   for(let i=0;i<12;i++){const t=.42+i*.05,top=mast(Math.min(.98,t)),d=22+i*14.5;for(const sd of[-1,1])rod(top,P(d,sd*3.4,DK+1),.22,yel)}
   g.userData.jaberPylon=1}
+ /* Egaila malls, modelled from photos and the aerial picture (sizes close, not survey-exact).
+    Sama Mall: white faceted cladding cut by diagonal lines, gold portals at the doors, blue glass barrel-vault skylights, the blue and green star with gold lettering.
+    Wadha Mall (opened 2026, just south of Sama Mall): light panel walls over glass shop fronts, the blue Al Nasser sign. */
+ {for(const h of PHIDE)HIDE.push([mx(h[0]),my(h[1]),h[2]]);
+  const loc=(g,lo,la)=>[(mx(lo)-g.mx)/M0,(my(la)-g.my)/M0];
+  const prism=(g,P,h,wm,rm,uw,vh)=>{let cx=0,cz=0;P.forEach(p=>{cx+=p[0]/P.length;cz+=p[1]/P.length});const pos=[],uv=[],nr=[];let u=0;
+   for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);let nx=dz/l,nz=-dx/l;const mx2=(a[0]+b[0])/2-cx,mz=(a[1]+b[1])/2-cz;if(nx*mx2+nz*mz<0){nx=-nx;nz=-nz}
+    for(const[p,y]of[[a,0],[b,0],[b,h],[a,0],[b,h],[a,h]]){pos.push(p[0],y,p[1]);nr.push(nx,0,nz);uv.push((u+(p===b?l:0))/uw,y/vh)}u+=l}
+   const w=new T.BufferGeometry();w.setAttribute('position',new T.Float32BufferAttribute(pos,3));w.setAttribute('normal',new T.Float32BufferAttribute(nr,3));w.setAttribute('uv',new T.Float32BufferAttribute(uv,2));add(g,w,wm);
+   const sh=new T.Shape(P.map(p=>new T.Vector2(p[0],-p[1])));add(g,new T.ShapeGeometry(sh).rotateX(-Math.PI/2),rm,0,h,0);return[cx,cz]};
+  const onEdge=(P,i,f,c)=>{const a=P[i],b=P[(i+1)%P.length],x=a[0]+(b[0]-a[0])*f,z=a[1]+(b[1]-a[1])*f,dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);let nx=dz/l,nz=-dx/l;if(nx*(x-c[0])+nz*(z-c[1])<0){nx=-nx;nz=-nz}return{x,z,nx,nz,r:Math.atan2(nx,nz)}};
+  /* Sama Mall */
+  {const g=mark(48.097824,29.169918),P=[[48.097318,29.17026],[48.097064,29.16996],[48.097195,29.169218],[48.097643,29.169283],[48.097571,29.169742],[48.097689,29.169885],[48.098456,29.16999],[48.098507,29.170061],[48.098445,29.170372],[48.098356,29.170412]].map(p=>loc(g,p[0],p[1]));
+   const crack=tex(512,256,(x,w,h)=>{let sd=11;const R=()=>(sd=sd*16807%2147483647)/2147483647;x.fillStyle='#f4f4f1';x.fillRect(0,0,w,h);const pts=[];for(let i=0;i<26;i++)pts.push([R()*w,R()*h]);
+    for(let i=0;i<40;i++){const a=pts[(R()*26)|0],b=pts[(R()*26)|0],c=pts[(R()*26)|0];const v=236+((R()*18)|0);x.fillStyle=`rgb(${v},${v},${v-3})`;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.lineTo(c[0],c[1]);x.fill()}
+    x.strokeStyle='#a9adb0';x.lineWidth=3;for(let i=0;i<34;i++){const a=pts[(R()*26)|0],b=pts[(R()*26)|0];x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}x.fillStyle='#d9dbdc';x.fillRect(0,0,w,6)},1,1);
+   const wall=std(0xffffff,.62,0,{map:crack,side:T.DoubleSide}),roof=std(0xd8d6cf,.9,0,{side:T.DoubleSide}),gold=L(0xd2a52f,.28,.85,{emissive:0xffcf6a}),glass=L(0x4f8fc0,.12,.55,{emissive:0x9fd0ff}),dark=L(0x1d2a33,.2,.4,{emissive:0xffd9a0});
+   const c=prism(g,P,21,wall,roof,46,21);
+   /* glass barrel vaults on the roof, where the aerial picture shows the blue skylights */
+   for(const[lo,la,len,rot,r]of[[48.097919,29.16999,30,0,6],[48.098187,29.170037,20,0,5],[48.09749,29.16985,28,.6,7],[48.097436,29.169335,22,1.57,6]]){const[x,z]=loc(g,lo,la),v=new T.Group();v.position.set(x,21,z);v.rotation.y=rot;g.add(v);
+    const cy=add(v,new T.CylinderGeometry(r,r,len,20,1,false,-Math.PI/2,Math.PI),glass);cy.rotation.z=Math.PI/2;cy.castShadow=false;
+    for(let k=-len/2;k<=len/2+.01;k+=4){const rb=add(v,new T.TorusGeometry(r+.05,.14,4,20,Math.PI),roof,k,0,0);rb.rotation.y=Math.PI/2}}
+   /* gold portals at the doors, a dark glass entrance inside each */
+   const portal=(i,f,w)=>{const e=onEdge(P,i,f,c),q=new T.Group();q.position.set(e.x,0,e.z);q.rotation.y=e.r;g.add(q);add(q,new T.BoxGeometry(w,11,2.6),gold,0,5.5,.9);add(q,new T.BoxGeometry(w-4,8,.4),dark,0,4,2.3);return q};
+   const p1=portal(5,.5,16);portal(1,.45,14);portal(2,.5,12);portal(7,.5,12);
+   /* the star and the name above the main door */
+   const logo=tex(512,384,(x,w,h)=>{x.clearRect(0,0,w,h);const cl=['#1f4fae','#2f86c9','#1fa6a0','#6dbb3f','#2a6fd0'];x.save();x.translate(w*.62,h*.3);for(let i=0;i<5;i++){x.rotate(Math.PI*2/5);x.fillStyle=cl[i];x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(26,-50,8,-108);x.quadraticCurveTo(-6,-50,0,0);x.fill()}x.restore();
+    x.fillStyle='#c99a2e';x.textAlign='center';x.font='bold 64px serif';x.fillText('سما مول',w*.36,h*.62);x.font='bold 58px serif';x.fillText('SAMA MALL',w*.38,h*.86)},1,1);
+   const lm=new T.MeshBasicMaterial({map:logo,transparent:true,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}),lg=add(p1,new T.PlaneGeometry(20,15),lm,0,16.6,.2);lg.castShadow=false;
+   g.userData.samaMall=1}
+  /* Wadha Mall */
+  {const g=mark(48.09795,29.16862),P=[[48.097222,29.169218],[48.097694,29.169204],[48.097737,29.168749],[48.098402,29.168819],[48.09867,29.168562],[48.098617,29.168304],[48.097533,29.168047],[48.097383,29.168117],[48.097286,29.168351]].map(p=>loc(g,p[0],p[1]));
+   const skin=tex(256,256,(x,w,h)=>{x.fillStyle='#e6e8e9';x.fillRect(0,0,w,h);x.fillStyle='#b7bdc2';for(let i=8;i<w;i+=32)x.fillRect(i,0,5,h*.68);x.fillStyle='#d2d6d9';x.fillRect(0,h*.66,w,6);
+    x.fillStyle='#233b52';x.fillRect(0,h*.7,w,h*.3);x.fillStyle='#8fa6b8';for(let i=0;i<w;i+=32)x.fillRect(i,h*.7,3,h*.3);x.fillStyle='#f0f1f2';x.fillRect(0,h*.68,w,8)},1,1);
+   const wall=std(0xffffff,.55,.1,{map:skin,side:T.DoubleSide}),roof=std(0xbfc3c4,.9,0,{side:T.DoubleSide}),c=prism(g,P,16,wall,roof,32,16);
+   /* roof plant: AC units and stair heads, as on the aerial picture */
+   {let sd=5;const R=()=>(sd=sd*16807%2147483647)/2147483647,ac=std(0x9aa1a6,.7,.3);for(let i=0;i<14;i++){const a=P[(R()*P.length)|0],t=.25+R()*.5,x=c[0]+(a[0]-c[0])*t,z=c[1]+(a[1]-c[1])*t;add(g,new T.BoxGeometry(4+R()*5,1.8,3+R()*4),ac,x,16.9,z)}}
+   const sign=(i,f,txt,sub,bw)=>{const e=onEdge(P,i,f,c),t=tex(512,160,(x,w,h)=>{x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.fillStyle='#0d47a1';x.textAlign='center';x.font='bold 70px sans-serif';x.fillText(txt,w/2,h*.55);x.font='bold 38px sans-serif';x.fillText(sub,w/2,h*.88)},1,1);
+    const m=new T.MeshBasicMaterial({map:t,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}),k=add(g,new T.PlaneGeometry(bw,bw*.31),m,e.x+e.nx*.3,11.5,e.z+e.nz*.3);k.rotation.y=e.r;k.castShadow=false};
+   sign(6,.5,'ALNASSER','النصر',26);sign(5,.5,'WADHA MALL','وضحة مول',16);sign(0,.5,'وضحة مول','WADHA MALL',14);
+   g.userData.wadhaMall=1}
+ }
  /* Kuwait mushroom water towers (VBB, 1970s): blue and white stripes running up the tower, a trumpet flare into a wide thin rim, a low cone on top, shafts of different heights */const cv=document.createElement('canvas');cv.width=1024;cv.height=4;const x=cv.getContext('2d');for(let i=0;i<32;i++){x.fillStyle=i%2?'#f4f5f2':'#1d78cc';x.fillRect(i*32,0,32,4)}const tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;tx.anisotropy=4;const wp=S=>{const q=[[4.9,0],[4.5,1],[4.4,S]];for(let i=1;i<=12;i++){const t=i/12;q.push([4.4+11.1*Math.pow(t,1.45),S+12.5*t])}q.push([15.85,S+12.75],[15.9,S+13.3],[15.7,S+13.55],[15.2,S+13.6],[0,S+13.7]);return lat(q,64)};const wm=std(0xffffff,.55,0,{map:tx,side:T.DoubleSide});wtI=new T.Group();wtI.parts=[18,24,30].map(S=>{const m=new T.InstancedMesh(wp(S),wm,120);m.castShadow=true;m.frustumCulled=false;m.count=0;wtI.add(m);return m});sc.add(wtI)};
 
 /* more landmarks, modelled from photos: shapes and sizes are close, not survey-exact */
@@ -185,6 +227,8 @@ const palm=()=>{const g=[[new T.CylinderGeometry(.2,.32,6.4,7).translate(0,3.2,0
 
 /* real-building models: GLB files made from photos of each place, listed in models/index.json.
    A model replaces the plain footprint buildings it stands on (its "hide" points). */
+/* plain data boxes under places that are modelled by hand */
+const PHIDE=[[48.097824,29.169918,48]];
 let HIDE=[],MINE=[],OCC=[];
 /* your saved home and work: the real building at each spot gets a gold band, so you can pick it out */
 /* the front of your own home, from your photo: white steel carport over a paved front, bamboo gates and fence, green-covered wall, big trees behind */
@@ -282,7 +326,7 @@ const occAdd=m=>{const g=m.g,c=4,tri=[];let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;const 
 const hidOcc=(tx,ty,cx,cz,hh)=>{const wx=tx/16384+cx*M0,wy=ty/16384+cz*M0;for(const o of OCC){let x=(wx-o.mx)/M0,z=(wy-o.my)/M0;if(o.r){const cs=Math.cos(o.r),sn=Math.sin(o.r),X=x*cs-z*sn,Z=x*sn+z*cs;x=X;z=Z}const i=Math.floor((x-o.x0)/o.c),j=Math.floor((z-o.z0)/o.c);if(i<0||j<0||i>=o.w||j>=o.h)continue;const t=o.top[j*o.w+i];if(t>0&&hh<=t+8)return true}return false};
 let MODELS=[];
 const models=async()=>{let ix;try{const r=await fetch('data/models.json');if(!r.ok)return;ix=await r.json()}catch(e){return}
- HIDE=[];for(const h of ix.hide||[])HIDE.push([mx(h[0]),my(h[1]),h[2]||6]);for(const m of ix.models)for(const h of m.hide||[])HIDE.push([mx(h[0]),my(h[1]),h[2]||6]);MODELS=ix.models.map(m=>({...m,st:0,g:null}));
+ HIDE=PHIDE.map(h=>[mx(h[0]),my(h[1]),h[2]]);for(const h of ix.hide||[])HIDE.push([mx(h[0]),my(h[1]),h[2]||6]);for(const m of ix.models)for(const h of m.hide||[])HIDE.push([mx(h[0]),my(h[1]),h[2]||6]);MODELS=ix.models.map(m=>({...m,st:0,g:null}));
  for(const[k,t]of tiles)if(t.geometry){sc.remove(t);t.geometry.dispose()}tiles.clear();mTick();S.update&&S.update()};
 /* load a model when the map comes within 5 km of it, free it again beyond 9 km, so many places can be listed */
 const mTick=()=>{if(!map||!MODELS.length)return;const c=map.getCenter();for(const m of MODELS){const d=KW.dist?KW.dist(c.lng,c.lat,m.lon,m.lat):Math.hypot((c.lng-m.lon)*97080,(c.lat-m.lat)*110850);
@@ -567,7 +611,13 @@ const cwy=()=>{const G=KW.G,H=RD.hts,R=RD.ramp||170,nm=new Set();G.names.forEach
  for(const i of on){const L=G.len[i],a0=land.has(G.a[i])?Math.min(R*1.3,L*.45):-1,b0=land.has(G.b[i])?Math.max(L-R*1.3,L*.55):L+1;(H[i]=H[i]||[]).push([a0,b0,11])}
  /* main (cable-stayed) bridge: 340 m starting 4,425 m north of Bay Island South, deck 23 m over high water; gentle climb either side */
  const MB={133193:[4425,4765],133192:[G.len[133192]-4765,G.len[133192]-4425]};for(const i in MB){if(!on.has(+i))continue;const[a,b]=MB[i];H[i].push([a-420,b+420,15],[a-200,b+200,19],[a,b,24])}RD.cw=on;furnAt=null};
-const rd3=(c,z)=>{const G=KW.G;if(!G)return;if(!RD.req){RD.req=1;Promise.all([KW.gz('hts'),KW.gz('signs')].map(p=>p.then(b=>JSON.parse(new TextDecoder().decode(b))).catch(()=>null))).then(([h,s])=>{if(h){RD.hts=h.p;RD.ramp=h.ramp;RD.join=h.j||null;try{cwy()}catch(e){console.error('causeway',e)}}RD.signs=s;RD.at=null;if(RD.job)RD.again=1;S.update()})}
+/* a raised deck whose road data stops at the end of the bridge would end in mid-air: carry its height on into the road that continues it, so it slopes back down to the ground */
+const cliffs=()=>{const G=KW.G,H=RD.hts,R=RD.ramp||170;if(!G||!H)return 0;const adj=new Map();for(let i=0;i<G.cl.length;i++)for(const n of[G.a[i],G.b[i]]){let a=adj.get(n);if(!a)adj.set(n,a=[]);a.push(i)}
+ const endH=(e,n)=>hOf(e,G.a[e]===n?0:G.len[e]),dir=(e,n)=>{const p=KW.geo(2*e),q=G.a[e]===n?[p[0],p[1]]:[p[p.length-1],p[p.length-2]];if(!q[1])return[0,0];const dx=(q[1][0]-q[0][0])*.871,dy=q[1][1]-q[0][1],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]};let fixed=0;
+ for(let pass=0;pass<8;pass++){let did=0;for(const k of Object.keys(H)){const e=+k;for(const n of[G.a[e],G.b[e]]){const h=endH(e,n);if(h<1.5)continue;const nb=(adj.get(n)||[]).filter(x=>x!==e);if(!nb.length)continue;if(Math.max(...nb.map(x=>endH(x,n)))>=h-1.5)continue;
+  const d0=dir(e,n);let best=-2,bx=-1,go=[];for(const x of nb){const d=dir(x,n),c=-(d0[0]*d[0]+d0[1]*d[1]);if(c>.9)go.push(x);if(c>best){best=c;bx=x}}if(!go.includes(bx))go.push(bx);
+  for(const x of go){const s=G.a[x]===n?0:G.len[x];(H[x]=H[x]||[]).push([s,s,h]);did++}}}fixed+=did;if(!did)break}return fixed};
+const rd3=(c,z)=>{const G=KW.G;if(!G)return;if(!RD.req){RD.req=1;Promise.all([KW.gz('hts'),KW.gz('signs')].map(p=>p.then(b=>JSON.parse(new TextDecoder().decode(b))).catch(()=>null))).then(([h,s])=>{if(h){RD.hts=h.p;RD.ramp=h.ramp;RD.join=h.j||null;try{cwy()}catch(e){console.error('causeway',e)}try{RD.cliffs=cliffs()}catch(e){console.error('cliffs',e)}}RD.signs=s;RD.at=null;if(RD.job)RD.again=1;S.update()})}
  const on=z>=14.6&&S.roads3d!==false;if(!on){if(RD.g)RD.g.visible=false;return}
  if(RD.g&&RD.at&&KW.dist(RD.at[0],RD.at[1],c.lng,c.lat)<420){RD.g.visible=true;return}
  if(RD.job)return;RD.at=[c.lng,c.lat];const t0=performance.now();RD.job=rdBuild(c);let spent=0;const step=()=>{const t1=performance.now();let r;do{r=RD.job.next()}while(!r.done&&performance.now()-t1<7);spent+=performance.now()-t1;if(!r.done){setTimeout(step,12);return}RD.job=null;swap(r.value,spent)};step()};
@@ -625,5 +675,5 @@ S.render=(gl,args)=>{const c=map.getCenter(),z=map.getZoom();ox=mx(c.lng);oy=my(
  if(car&&car.userData.beams)car.userData.beams.visible=!!S.night&&carOn;imgStep(z);const lv=lifeStep(z,performance.now()/1000,ey);sigTick();ren.setViewport(0,0,cv.width,cv.height);try{skyStep(cv,ex,ey,ez)}catch(e){}ren.render(sc,cam);ren.resetState();if(anim)map.triggerRepaint();else if(lv&&!S.lt){S.lt=setTimeout(()=>{S.lt=0;map.triggerRepaint()},40)}};
 /* second pass: the overhead signs and their gantries, drawn after the road names so no name is printed across a sign */
 S.L2={id:'city3d-signs',type:'custom',renderingMode:'3d',render:()=>{const g=RD.sg;if(!g||!RD.g||!RD.g.visible||!ren)return;ren.resetState();g.position.set((g.mx-ox)/M0,0,(g.my-oy)/M0);const cv=map.getCanvas();ren.setViewport(0,0,cv.width,cv.height);ren.render(S.sc2,cam);ren.resetState()}};
-S._sc=()=>sc;S.stats=()=>({tiles:[...tiles.values()].filter(t=>t.geometry).length,want:want.length,tri:ren.info.render.triangles});
+S._sc=()=>sc;S._rd=()=>({RD,hOf});S.stats=()=>({tiles:[...tiles.values()].filter(t=>t.geometry).length,want:want.length,tri:ren.info.render.triangles});
 return S})();
