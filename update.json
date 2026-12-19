@@ -1,9 +1,9 @@
 {
- "v": "9.2.0",
+ "v": "9.2.1",
  "minApk": 60,
  "files": {
   "cars.js": "29578e97677d9b90db29eb7ed2de7f7634df7d8b5d4b991d94459ab2bcb2c508",
-  "app.js": "cabe2aefe5d8ec08f2f0aec1f140cc42c5f0e84a8d06aa31d2c336fc6f0684f3",
+  "app.js": "2fd6d600f1cb4c249514b5b1dacd0bebeddc405e65c121ec99264f5cb43f74c9",
   "city.js": "50c371ded3572f84cf6242feaec7fd4d5949d284e254073b596470924ce507bd",
   "index.html": "2069ab5fcc2f96637979249d46aa2580bd985aa845571a928a0ab57ab229195d",
   "native.js": "fe08f24961d90022b0548df576e64c3fb0d580771410c1aff8443a1936c2c8b6",
