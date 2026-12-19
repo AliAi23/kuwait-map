@@ -169,25 +169,37 @@ const landmarks=()=>{let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
     const m=new T.MeshBasicMaterial({map:t,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}),k=add(g,new T.PlaneGeometry(bw,bw*.31),m,e.x+e.nx*.3,11.5,e.z+e.nz*.3);k.rotation.y=e.r;k.castShadow=false};
    sign(6,.5,'ALNASSER','النصر',26);sign(5,.5,'WADHA MALL','وضحة مول',16);sign(0,.5,'وضحة مول','WADHA MALL',14);
    g.userData.wadhaMall=1}
-  /* National Bank of Kuwait headquarters (Foster + Partners, 2020): a 300 m crescent, a curved glass face to the sea, and on the other side a row of white concrete fins that flare out at the foot */
+  /* National Bank of Kuwait headquarters (Foster + Partners, 2020), from photos: 300 m, a crescent in plan, clad all round in pale stone fins, rising
+     straight and then curving in to a rounded point like a bullet, with one narrow strip of glass running up the face */
   {const g=mark(47.991866,29.377889),P=[[47.992152,29.377898],[47.992149,29.377973],[47.992122,29.378041],[47.99206,29.378094],[47.991967,29.378097],[47.991859,29.378048],[47.99176,29.37808],[47.991661,29.378073],[47.991594,29.378012],[47.99158,29.377914],[47.991599,29.377854],[47.99165,29.377783],[47.991717,29.37773],[47.991798,29.37769],[47.9919,29.377681],[47.992111,29.377832]].map(p=>loc(g,p[0],p[1]));
-   const gl=tex(256,256,(x,w,h)=>{x.fillStyle='#5b7c93';x.fillRect(0,0,w,h);for(let j=0;j<h;j+=32){const gr=x.createLinearGradient(0,j,0,j+32);gr.addColorStop(0,'#86a6bb');gr.addColorStop(1,'#46667c');x.fillStyle=gr;x.fillRect(0,j+3,w,29);x.fillStyle='#c9d3d8';x.fillRect(0,j,w,3)}for(let i=0;i<w;i+=32){x.fillStyle='#3b5466';x.fillRect(i,0,2,h)}},1,1);
-   const glL=tex(256,256,(x,w,h)=>{x.fillStyle='#000';x.fillRect(0,0,w,h);let sd=3;const R=()=>(sd=sd*16807%2147483647)/2147483647;for(let j=0;j<h;j+=32)for(let i=0;i<w;i+=32)if(R()<.55){x.fillStyle=R()<.5?'#ffe2b0':'#dfefff';x.fillRect(i+2,j+5,30,25)}},1,1);
-   const c=prism(g,P,300,L(0xffffff,.25,.6,{map:gl,emissive:0xffffff,emissiveMap:glL}),std(0xb9c0c4,.8,.2),12,18);
-   const fm=std(0xf2efe8,.75,0),fin=(()=>{const s=new T.Shape();s.moveTo(0,0);s.lineTo(5.5,0);s.quadraticCurveTo(1.6,10,1.4,70);s.lineTo(1.2,300);s.lineTo(0,300);s.lineTo(0,0);return new T.ExtrudeGeometry(s,{depth:.7,bevelEnabled:false}).translate(0,0,-.35)})();
-   /* fins on the side away from the sea (the south side, +z here), one every 3.2 m along that curve */
-   for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=1.6;t<l;t+=3.2){const e=onEdge(P,i,t/l,c);if(e.nz<.15)continue;const k=new T.Mesh(fin,fm);k.position.set(e.x,0,e.z);k.rotation.y=Math.atan2(-e.nz,e.nx);k.castShadow=true;g.add(k)}}
-   /* the crown: a thin glass rim stepping above the roof */
-   {const s=new T.Shape(P.map(p=>new T.Vector2(p[0],-p[1])));const r=new T.Mesh(new T.ExtrudeGeometry(s,{depth:6,bevelEnabled:false}).rotateX(-Math.PI/2),std(0x9fb8c6,.2,.5,{transparent:true,opacity:.55}));r.position.y=300;g.add(r)}
+   let cx=0,cz=0;P.forEach(p=>{cx+=p[0]/P.length;cz+=p[1]/P.length});
+   const H=300,sc=t=>t<.5?1:Math.sqrt(Math.max(0,1-Math.pow((t-.5)/.5,2))),N=40,hs=Array.from({length:N+1},(_,k)=>{const t=k/N;return t<.5?t:.5+.5*Math.sin((t-.5)/.5*Math.PI/2)});
+   const fin=tex(256,64,(x,w,h)=>{for(let i=0;i<w;i+=16){const gr=x.createLinearGradient(i,0,i+16,0);gr.addColorStop(0,'#bfb29a');gr.addColorStop(.35,'#efe6d4');gr.addColorStop(.7,'#e2d7c2');gr.addColorStop(1,'#a99c84');x.fillStyle=gr;x.fillRect(i,0,16,h)}},1,1),
+    finL=tex(256,64,(x,w,h)=>{x.fillStyle='#000';x.fillRect(0,0,w,h);for(let i=0;i<w;i+=16){x.fillStyle='#4a3a22';x.fillRect(i+13,0,3,h)}},1,1);
+   /* the glass strip: the middle of the longest straight run of the outline */
+   let gi=0,gl=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l>gl){gl=l;gi=i}}
+   const pos=[],uv=[],ix=[],per=[0];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];per.push(per[i]+Math.hypot(b[0]-a[0],b[1]-a[1]))}
+   const M=P.length,ring=k=>{const y=hs[k]*H,s=sc(hs[k]);for(let i=0;i<=M;i++){const p=P[i%M];pos.push(cx+(p[0]-cx)*s,y,cz+(p[1]-cz)*s);uv.push(per[i]/2.4/16*1,y/30)}};
+   for(let k=0;k<=N;k++)ring(k);for(let k=0;k<N;k++)for(let i=0;i<M;i++){const a=k*(M+1)+i,b=a+M+1;ix.push(a,b,a+1,a+1,b,b+1)}
+   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(ix);geo.computeVertexNormals();
+   fin.repeat.set(1,1);const tw=add(g,geo,L(0xffffff,.75,0,{map:fin,emissive:0xffd9a0,emissiveMap:finL,side:T.DoubleSide}));tw.castShadow=true;
+   {const a=P[gi],b=P[(gi+1)%M],mxp=(a[0]+b[0])/2,mzp=(a[1]+b[1])/2,dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);let nx=dz/l,nz=-dx/l;if(nx*(mxp-cx)+nz*(mzp-cz)<0){nx=-nx;nz=-nz}
+    const tx2=dx/l,tz2=dz/l,gp=[],gx=[];for(let k=0;k<=N;k++){const t=hs[k],s2=sc(t),y=t*H,ox=cx+(mxp-cx)*s2+nx*.35,oz=cz+(mzp-cz)*s2+nz*.35,w=2.4*Math.max(.12,s2);gp.push(ox-tx2*w,y,oz-tz2*w,ox+tx2*w,y,oz+tz2*w);if(k<N){const a2=k*2;gx.push(a2,a2+2,a2+1,a2+1,a2+2,a2+3)}}
+    const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(gp,3));gg.setIndex(gx);gg.computeVertexNormals();add(g,gg,L(0x2b4b63,.15,.7,{emissive:0xcfe2ff,side:T.DoubleSide}))}
    g.userData.nbk=1}
-  /* Arraya Tower (Fentress Architects, 2009): a white stone shaft with a grid of windows, dark glass running up the corners, a sloping glass crown and a spire, 300 m in all */
+  /* Arraya Tower (Fentress Architects, 2009), from photos: 300 m with the spire; white stone faces with a grid of square windows, one face in green glass
+     with steel braces, dark glass down the corners, and a plain white top that steps in with a tall spire */
   {const g=mark(47.99335,29.37603),F=[[47.992916,29.375668],[47.993458,29.375907]].map(p=>loc(g,p[0],p[1])),rot=Math.atan2(F[1][1]-F[0][1],F[1][0]-F[0][0]),A=new T.Group();A.rotation.y=-rot;g.add(A);
-   const stone=tex(256,512,(x,w,h)=>{x.fillStyle='#ece9e2';x.fillRect(0,0,w,h);x.fillStyle='#2c3640';for(let j=6;j<h;j+=16)for(let i=5;i<w;i+=14)x.fillRect(i,j,8,9)},4,28),stL=tex(256,512,(x,w,h)=>{x.fillStyle='#000';x.fillRect(0,0,w,h);let sd=9;const R=()=>(sd=sd*16807%2147483647)/2147483647;for(let j=6;j<h;j+=16)for(let i=5;i<w;i+=14)if(R()<.5){x.fillStyle='#ffe4b8';x.fillRect(i,j,8,9)}},4,28),SM=()=>L(0xffffff,.8,0,{map:stone,emissive:0xffffff,emissiveMap:stL}),glass=std(0x22323f,.15,.7),W=30,H=262,b=(w,h,d,x,y,z,m)=>{const k=new T.Mesh(new T.BoxGeometry(w,h,d),m);k.position.set(x,y+h/2,z);k.castShadow=k.receiveShadow=true;A.add(k);return k};
-   const sm=SM();b(W-8,H,W-8,0,0,0,sm);b(W,H,W-14,0,0,0,sm);b(W-14,H,W,0,0,0,sm);
-   for(const sx of[-1,1])for(const sz of[-1,1])b(6.4,H-4,6.4,sx*(W/2-4.2),0,sz*(W/2-4.2),glass);
-   /* the crown: the roof slopes up from one side to the other, in glass with a white frame, then the spire */
-   {const s=new T.Shape();s.moveTo(-W/2,0);s.lineTo(W/2,0);s.lineTo(W/2,30);s.lineTo(-W/2,6);s.lineTo(-W/2,0);const cr=new T.Mesh(new T.ExtrudeGeometry(s,{depth:W-2,bevelEnabled:false}).translate(0,0,-(W-2)/2),std(0x3d5568,.2,.6));cr.position.y=H;cr.castShadow=true;A.add(cr);b(W+.6,1.2,W+.6,0,H,0,std(0xf4f2ec,.7,0))}
-   {const sp=new T.Mesh(new T.CylinderGeometry(.25,1.6,40,10),std(0xdfe3e6,.4,.6));sp.position.set(W/2-3,H+30+20,0);A.add(sp)}
+   const stone=tex(256,512,(x,w,h)=>{x.fillStyle='#eeece6';x.fillRect(0,0,w,h);x.fillStyle='#53646f';for(let j=6;j<h;j+=16)for(let i=4;i<w;i+=16)x.fillRect(i,j,9,10)},1,1.8),stL=tex(256,512,(x,w,h)=>{x.fillStyle='#000';x.fillRect(0,0,w,h);let sd=9;const R=()=>(sd=sd*16807%2147483647)/2147483647;for(let j=6;j<h;j+=16)for(let i=4;i<w;i+=16)if(R()<.5){x.fillStyle='#ffe4b8';x.fillRect(i,j,9,10)}},1,1.8),
+    plain=L(0xf1efe9,.8,0,{}),glassG=L(0x5f8f8c,.15,.55,{emissive:0xbfe6e0}),dark=std(0x22323f,.15,.7),W=32,H=230,TOP=34,
+    b=(w,h,d,x,y,z,m)=>{const k=new T.Mesh(new T.BoxGeometry(w,h,d),m);k.position.set(x,y+h/2,z);k.castShadow=k.receiveShadow=true;A.add(k);return k};
+   b(W-6,H,W-6,0,0,0,L(0xffffff,.8,0,{map:stone,emissive:0xffffff,emissiveMap:stL}));
+   for(const sx of[-1,1])for(const sz of[-1,1])b(4.4,H+TOP*.6,4.4,sx*(W/2-2.6),0,sz*(W/2-2.6),dark);
+   /* the green glass face with its braces */
+   b(W-6,H+TOP*.6,.6,0,0,-(W/2-2.7),glassG);{const st=std(0xd9dee2,.4,.6);for(let y=0;y<H;y+=46){const k=b(.5,Math.hypot(W-6,46),.5,0,y,-(W/2-2.3),st);k.rotation.z=Math.atan2(W-6,46)*(y/46%2?1:-1)}}
+   /* the plain white top, stepped in, and the spire */
+   b(W-12,TOP,W-10,0,H,2,plain);b(W-18,8,W-14,0,H+TOP,3,plain);
+   {const sp=new T.Mesh(new T.CylinderGeometry(.3,1.9,36,10),std(0xe6e9ec,.4,.6));sp.position.set(0,H+TOP+8+18,3);A.add(sp)}
    g.userData.arraya=1}
  }
  /* Kuwait mushroom water towers (VBB, 1970s): blue and white stripes running up the tower, a trumpet flare into a wide thin rim, a low cone on top, shafts of different heights */const cv=document.createElement('canvas');cv.width=1024;cv.height=4;const x=cv.getContext('2d');for(let i=0;i<32;i++){x.fillStyle=i%2?'#f4f5f2':'#1d78cc';x.fillRect(i*32,0,32,4)}const tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;tx.anisotropy=4;const wp=S=>{const q=[[4.9,0],[4.5,1],[4.4,S]];for(let i=1;i<=12;i++){const t=i/12;q.push([4.4+11.1*Math.pow(t,1.45),S+12.5*t])}q.push([15.85,S+12.75],[15.9,S+13.3],[15.7,S+13.55],[15.2,S+13.6],[0,S+13.7]);return lat(q,64)};const wm=std(0xffffff,.55,0,{map:tx,side:T.DoubleSide});wtI=new T.Group();wtI.parts=[18,24,30].map(S=>{const m=new T.InstancedMesh(wp(S),wm,120);m.castShadow=true;m.frustumCulled=false;m.count=0;wtI.add(m);return m});sc.add(wtI)};
