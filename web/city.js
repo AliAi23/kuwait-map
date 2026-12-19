@@ -57,6 +57,8 @@ vec3 pal(float k,float s){int i=int(s*7.99);
  diffuseColor.rgb=base;`,roughnessmap_fragment:'roughnessFactor=mix(.93,.09,wn);',metalnessmap_fragment:'metalnessFactor=mix(0.,.75,wn*gm);',
  emissivemap_fragment:'totalEmissiveRadiance+=diffuseColor.rgb*uNight*1.1*step(7.5,kd)*step(kd,8.5)*step(vU.z-4.2,vU.y)*step(vU.y,vU.z-1.6)*step(vD.z,.25);totalEmissiveRadiance+=mix(vec3(1.,.66,.34),vec3(.82,.88,1.),step(.72,h1(vD.x+.5)))*wn*lt*uNight*mix(.85,.5,gm)+vec3(.05,.07,.1)*wn*gm*uNight;totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.72,.42)*uNight*.16*smoothstep(9.,0.,vU.y)*step(vD.z,.25);'}});
 let BM;
+const BIGW=new Map();
+S.inBig=(x,y)=>{for(const L of BIGW.values())for(const g of L){if(x<g.w||x>g.e||y<g.s||y>g.n)continue;const Q=g.Q;let ins=false;for(let i=0,j=Q.length-1;i<Q.length;j=i++){const a=Q[i],b=Q[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])ins=!ins}if(ins)return true}return false};
 const buildTile=(buf,tx,ty)=>{const dv=new DataView(buf.buffer,buf.byteOffset),n=dv.getUint32(0,true),k=1/16384/8192/M0,P=[],N=[],Uv=[],D=[],I=[],box=[];let o=4,vc=0;
  const V=(x,y,z,nx,ny,nz,a,b,c,s,kd,pt,cs)=>{P.push(x,y,z);N.push(nx*127,ny*127,nz*127,0);Uv.push(a,b,c);D.push(s,kd,pt,cs)};
  const quadBox=(cx,cz,w,d,y0,y1,co,si,col,s,kd)=>{const c=[[-w,-d],[w,-d],[w,d],[-w,d]].map(([a,b])=>[cx+a*co-b*si,cz+a*si+b*co]);for(let i=0;i<4;i++){const a=c[i],b=c[(i+1)%4],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,nx=dz/l,nz=-dx/l;for(const[p,y]of[[a,y0],[b,y0],[b,y1],[a,y1]])V(p[0],y,p[1],nx,0,nz,...col,s,kd,255,0);I.push(vc,vc+2,vc+1,vc,vc+3,vc+2);vc+=4}for(const p of c)V(p[0],y1,p[1],0,1,0,...col,s,kd,255,0);I.push(vc,vc+2,vc+1,vc,vc+3,vc+2);vc+=4};
@@ -67,6 +69,8 @@ const buildTile=(buf,tx,ty)=>{const dv=new DataView(buf.buffer,buf.byteOffset),n
  const lathe=(cx,cz,pr,seg,col,s,kd)=>{const st=vc;pr.forEach(([r,y],j)=>{const q=pr[Math.min(pr.length-1,j+1)],p=pr[Math.max(0,j-1)],dr=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dr,dy)||1;for(let i=0;i<=seg;i++){const a=i/seg*6.2832,c=Math.cos(a),z=Math.sin(a);V(cx+c*r,y,cz+z*r,c*dy/l,-dr/l,z*dy/l,...col,s,kd,255,0);vc++}});for(let j=0;j<pr.length-1;j++)for(let i=0;i<seg;i++){const a=st+j*(seg+1)+i,b=a+seg+1;I.push(a,b,a+1,a+1,b,b+1)}};
  /* small footprints that sit on top of a big building (roof plant, stair heads, odd pieces from the data) are left out, so big roofs stay clean */
  const BIG=[];{let o2=o;for(let q=0;q<n;q++){const m=dv.getUint8(o2+1),h=dv.getUint16(o2+2,true)/10;o2+=6;const P=[];let a2=0;for(let i=0;i<m;i++){P.push([dv.getInt16(o2,true)*k,dv.getInt16(o2+2,true)*k]);o2+=4}for(let i=0;i<m;i++){const a=P[i],b=P[(i+1)%m];a2+=a[0]*b[1]-b[0]*a[1]}a2=Math.abs(a2)/2;if(a2>2500){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const p of P){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1])}BIG.push({P,a:a2,h,x0,x1,z0,z1})}}}
+ /* the very big roofs (malls and the like) kept in lng/lat, so the app can leave shop names off a mall until you zoom right in */
+ {const L=(x,z)=>[(x*M0+tx/16384)*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(z*M0+ty/16384))))*180/Math.PI];BIGW.set(tx+','+ty,BIG.filter(g=>g.a>12000).map(g=>{const Q=g.P.map(p=>L(p[0],p[1])),a=L(g.x0,g.z1),b=L(g.x1,g.z0);return{Q,w:a[0],e:b[0],s:a[1],n:b[1]}}));if(BIGW.size>80)BIGW.delete(BIGW.keys().next().value)}
  const onBig=(cx,cz,ar,h)=>{for(const g of BIG){if(ar*6>g.a||cx<g.x0||cx>g.x1||cz<g.z0||cz>g.z1)continue;let ins=false;const P=g.P;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>cz)!==(b[1]>cz)&&cx<(b[0]-a[0])*(cz-a[1])/(b[1]-a[1])+a[0])ins=!ins}if(ins&&h<g.h+9)return true}return false};
  for(let q=0;q<n;q++){const kd=dv.getUint8(o),m=dv.getUint8(o+1),h=dv.getUint16(o+2,true)/10,se=dv.getUint16(o+4,true);o+=6;const R=[];let cx=0,cz=0,ar=0;for(let i=0;i<m;i++){const x=dv.getInt16(o,true)*k,z=dv.getInt16(o+2,true)*k;o+=4;R.push(new T.Vector2(x,z));cx+=x;cz+=z}cx/=m;cz/=m;if(HIDE.length&&hid(tx,ty,cx,cz))continue;if(OCC.length&&hidOcc(tx,ty,cx,cz,h))continue;for(let i=0;i<m;i++){const a=R[i],b=R[(i+1)%m];ar+=a.x*b.y-b.x*a.y}if(ar<0){R.reverse();ar=-ar}ar/=2;if(BIG.length&&ar<1500&&onBig(cx,cz,ar,h))continue;
   if(MINE.length)for(const p of MINE){const X=(p[0]-tx/16384)/M0,Z=(p[1]-ty/16384)/M0;let ins=false;for(let i=0,j=m-1;i<m;j=i++){const a=R[i],b=R[j];if(((a.y>Z)!==(b.y>Z))&&(X<(b.x-a.x)*(Z-a.y)/(b.y-a.y)+a.x))ins=!ins}if(ins){ring(R,.45,h,h+1.1,p[2],se%256,Math.round(kd/16*255));ring(R,.45,0,.35,p[2],se%256,Math.round(kd/16*255))}}
@@ -165,6 +169,26 @@ const landmarks=()=>{let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
     const m=new T.MeshBasicMaterial({map:t,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}),k=add(g,new T.PlaneGeometry(bw,bw*.31),m,e.x+e.nx*.3,11.5,e.z+e.nz*.3);k.rotation.y=e.r;k.castShadow=false};
    sign(6,.5,'ALNASSER','النصر',26);sign(5,.5,'WADHA MALL','وضحة مول',16);sign(0,.5,'وضحة مول','WADHA MALL',14);
    g.userData.wadhaMall=1}
+  /* National Bank of Kuwait headquarters (Foster + Partners, 2020): a 300 m crescent, a curved glass face to the sea, and on the other side a row of white concrete fins that flare out at the foot */
+  {const g=mark(47.991866,29.377889),P=[[47.992152,29.377898],[47.992149,29.377973],[47.992122,29.378041],[47.99206,29.378094],[47.991967,29.378097],[47.991859,29.378048],[47.99176,29.37808],[47.991661,29.378073],[47.991594,29.378012],[47.99158,29.377914],[47.991599,29.377854],[47.99165,29.377783],[47.991717,29.37773],[47.991798,29.37769],[47.9919,29.377681],[47.992111,29.377832]].map(p=>loc(g,p[0],p[1]));
+   const gl=tex(256,256,(x,w,h)=>{x.fillStyle='#5b7c93';x.fillRect(0,0,w,h);for(let j=0;j<h;j+=32){const gr=x.createLinearGradient(0,j,0,j+32);gr.addColorStop(0,'#86a6bb');gr.addColorStop(1,'#46667c');x.fillStyle=gr;x.fillRect(0,j+3,w,29);x.fillStyle='#c9d3d8';x.fillRect(0,j,w,3)}for(let i=0;i<w;i+=32){x.fillStyle='#3b5466';x.fillRect(i,0,2,h)}},1,1);
+   const glL=tex(256,256,(x,w,h)=>{x.fillStyle='#000';x.fillRect(0,0,w,h);let sd=3;const R=()=>(sd=sd*16807%2147483647)/2147483647;for(let j=0;j<h;j+=32)for(let i=0;i<w;i+=32)if(R()<.55){x.fillStyle=R()<.5?'#ffe2b0':'#dfefff';x.fillRect(i+2,j+5,30,25)}},1,1);
+   const c=prism(g,P,300,L(0xffffff,.25,.6,{map:gl,emissive:0xffffff,emissiveMap:glL}),std(0xb9c0c4,.8,.2),12,18);
+   const fm=std(0xf2efe8,.75,0),fin=(()=>{const s=new T.Shape();s.moveTo(0,0);s.lineTo(5.5,0);s.quadraticCurveTo(1.6,10,1.4,70);s.lineTo(1.2,300);s.lineTo(0,300);s.lineTo(0,0);return new T.ExtrudeGeometry(s,{depth:.7,bevelEnabled:false}).translate(0,0,-.35)})();
+   /* fins on the side away from the sea (the south side, +z here), one every 3.2 m along that curve */
+   for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=1.6;t<l;t+=3.2){const e=onEdge(P,i,t/l,c);if(e.nz<.15)continue;const k=new T.Mesh(fin,fm);k.position.set(e.x,0,e.z);k.rotation.y=Math.atan2(-e.nz,e.nx);k.castShadow=true;g.add(k)}}
+   /* the crown: a thin glass rim stepping above the roof */
+   {const s=new T.Shape(P.map(p=>new T.Vector2(p[0],-p[1])));const r=new T.Mesh(new T.ExtrudeGeometry(s,{depth:6,bevelEnabled:false}).rotateX(-Math.PI/2),std(0x9fb8c6,.2,.5,{transparent:true,opacity:.55}));r.position.y=300;g.add(r)}
+   g.userData.nbk=1}
+  /* Arraya Tower (Fentress Architects, 2009): a white stone shaft with a grid of windows, dark glass running up the corners, a sloping glass crown and a spire, 300 m in all */
+  {const g=mark(47.99335,29.37603),F=[[47.992916,29.375668],[47.993458,29.375907]].map(p=>loc(g,p[0],p[1])),rot=Math.atan2(F[1][1]-F[0][1],F[1][0]-F[0][0]),A=new T.Group();A.rotation.y=-rot;g.add(A);
+   const stone=tex(256,512,(x,w,h)=>{x.fillStyle='#ece9e2';x.fillRect(0,0,w,h);x.fillStyle='#2c3640';for(let j=6;j<h;j+=16)for(let i=5;i<w;i+=14)x.fillRect(i,j,8,9)},4,28),stL=tex(256,512,(x,w,h)=>{x.fillStyle='#000';x.fillRect(0,0,w,h);let sd=9;const R=()=>(sd=sd*16807%2147483647)/2147483647;for(let j=6;j<h;j+=16)for(let i=5;i<w;i+=14)if(R()<.5){x.fillStyle='#ffe4b8';x.fillRect(i,j,8,9)}},4,28),SM=()=>L(0xffffff,.8,0,{map:stone,emissive:0xffffff,emissiveMap:stL}),glass=std(0x22323f,.15,.7),W=30,H=262,b=(w,h,d,x,y,z,m)=>{const k=new T.Mesh(new T.BoxGeometry(w,h,d),m);k.position.set(x,y+h/2,z);k.castShadow=k.receiveShadow=true;A.add(k);return k};
+   const sm=SM();b(W-8,H,W-8,0,0,0,sm);b(W,H,W-14,0,0,0,sm);b(W-14,H,W,0,0,0,sm);
+   for(const sx of[-1,1])for(const sz of[-1,1])b(6.4,H-4,6.4,sx*(W/2-4.2),0,sz*(W/2-4.2),glass);
+   /* the crown: the roof slopes up from one side to the other, in glass with a white frame, then the spire */
+   {const s=new T.Shape();s.moveTo(-W/2,0);s.lineTo(W/2,0);s.lineTo(W/2,30);s.lineTo(-W/2,6);s.lineTo(-W/2,0);const cr=new T.Mesh(new T.ExtrudeGeometry(s,{depth:W-2,bevelEnabled:false}).translate(0,0,-(W-2)/2),std(0x3d5568,.2,.6));cr.position.y=H;cr.castShadow=true;A.add(cr);b(W+.6,1.2,W+.6,0,H,0,std(0xf4f2ec,.7,0))}
+   {const sp=new T.Mesh(new T.CylinderGeometry(.25,1.6,40,10),std(0xdfe3e6,.4,.6));sp.position.set(W/2-3,H+30+20,0);A.add(sp)}
+   g.userData.arraya=1}
  }
  /* Kuwait mushroom water towers (VBB, 1970s): blue and white stripes running up the tower, a trumpet flare into a wide thin rim, a low cone on top, shafts of different heights */const cv=document.createElement('canvas');cv.width=1024;cv.height=4;const x=cv.getContext('2d');for(let i=0;i<32;i++){x.fillStyle=i%2?'#f4f5f2':'#1d78cc';x.fillRect(i*32,0,32,4)}const tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;tx.anisotropy=4;const wp=S=>{const q=[[4.9,0],[4.5,1],[4.4,S]];for(let i=1;i<=12;i++){const t=i/12;q.push([4.4+11.1*Math.pow(t,1.45),S+12.5*t])}q.push([15.85,S+12.75],[15.9,S+13.3],[15.7,S+13.55],[15.2,S+13.6],[0,S+13.7]);return lat(q,64)};const wm=std(0xffffff,.55,0,{map:tx,side:T.DoubleSide});wtI=new T.Group();wtI.parts=[18,24,30].map(S=>{const m=new T.InstancedMesh(wp(S),wm,120);m.castShadow=true;m.frustumCulled=false;m.count=0;wtI.add(m);return m});sc.add(wtI)};
 
@@ -228,7 +252,7 @@ const palm=()=>{const g=[[new T.CylinderGeometry(.2,.32,6.4,7).translate(0,3.2,0
 /* real-building models: GLB files made from photos of each place, listed in models/index.json.
    A model replaces the plain footprint buildings it stands on (its "hide" points). */
 /* plain data boxes under places that are modelled by hand */
-const PHIDE=[[48.097824,29.169918,48]];
+const PHIDE=[[48.097824,29.169918,48],[47.991866,29.377889,26]];
 let HIDE=[],MINE=[],OCC=[];
 /* your saved home and work: the real building at each spot gets a gold band, so you can pick it out */
 /* the front of your own home, from your photo: white steel carport over a paved front, bamboo gates and fence, green-covered wall, big trees behind */
