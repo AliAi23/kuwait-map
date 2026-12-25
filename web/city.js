@@ -576,18 +576,38 @@ const lm2=()=>{
   add(g,sheet((s,t)=>at(66+t*42,24+s*40,29-14*Math.sin(Math.PI*Math.pow(t,.7))*.8),10,14),dk);for(const v of[24,64])for(const u of[67,106])post(g,at(u,v,13),at(u,v,28),1.6,1,wh);
   const wv=(night)=>tex(512,256,(x,w,h)=>{x.fillStyle=night?'#000':'#d8c39c';x.fillRect(0,0,w,h);for(let j=0;j<5;j++){const y=j*51.2;x.fillStyle=night?'#c98b4a':'#3a3f42';for(let i=0;i<16;i++)if(!night||(i*7+j*5)%3)x.fillRect(i*32+6,y+17,20,24);x.fillStyle=night?'#2b2118':'#efe3c8';x.beginPath();x.moveTo(0,y+51);for(let i=0;i<=64;i++)x.lineTo(i*8,y+36+5*Math.sin(i/64*Math.PI*8));x.lineTo(w,y+51);x.fill()}});
   const wm=L(0xffffff,.8,0,{map:wv(0),emissive:0xffffff,emissiveMap:wv(1)}),wing=[[-122,42],[-139,58],[-152,82],[-157,110],[-156,138],[-148,172],[-135,206],[-108,232],[-52,154],[-74,128],[-84,96],[-92,62]];extr(g,wing,0,24,wm,dk,26,24);extr(g,wing.map(p=>[p[0]*.985-1.6,p[1]*.985+1.7]),24,25.6,std(0xe3d6ba,.8,0),dk);{const ac=std(0xb4b8ba,.6,.3);for(let i=0;i<14;i++){const t=i/13,x=-124+t*36+Math.sin(t*3.1)*-18,z=66+t*140;add(g,new T.BoxGeometry(7+i%3*2,2.2,5),ac,x,26.6,z).rotation.y=-.35;if(i%3===0)add(g,new T.BoxGeometry(11,3.4,8),std(0xd9d4c8,.9,0),x+22,27,z-8)}}}
- /* Jaber Al-Ahmad International Stadium, from an aerial photograph: a white pleated membrane shaped like a saddle, an oval opening, leaning concrete ribs, blue seats and a brick-red terrace */
- {const g=mark(47.91866,29.2714),wh=L(0xf7f8f7,.55,0,{emissive:0xdfeaff,side:T.DoubleSide}),cc=std(0xd6cfc0,.85,0),br=std(0x7d4c3d,.95,0),bl=std(0x4f93c2,.8,0,{side:T.DoubleSide}),NS=48;
-  const rim=a=>40+9*Math.cos(2*a),inn=a=>35+3*Math.cos(2*a);
-  add(g,sheet((s,t)=>{const a=s*6.28318,i=Math.round(s*NS*2),r0=[66,45],r1=[150,127],y=inn(a)+(rim(a)-inn(a))*t+5*Math.sin(Math.PI*t);return[Math.cos(a)*(r0[0]+(r1[0]-r0[0])*t),y+(i%2?-2.6:2.2)*(.35+.65*t),Math.sin(a)*(r0[1]+(r1[1]-r0[1])*t)]},NS*2,7).toNonIndexed(),wh);g.children[0].geometry.computeVertexNormals();
-  add(g,sheet((s,t)=>{const a=s*6.28318;return[Math.cos(a)*(66+t*1.5),inn(a)-1.2+t*2.4,Math.sin(a)*(45+t*1.5)]},72,1),std(0xb9c0c5,.4,.6,{side:T.DoubleSide}));
-  for(let i=0;i<NS;i++){const a=i/NS*6.28318,c=Math.cos(a),s=Math.sin(a);post(g,[c*127,4,s*104],[c*149,rim(a)-1,s*126],1.5,3.4,cc);if(i%2)post(g,[c*127,4,s*104],[c*131,rim(a)-6,s*108],1.1,1.1,cc)}
-  /* seating bowl in two tiers, outer wall with its openings */
-  add(g,sheet((s,t)=>{const a=s*6.28318,k=t<.5?t*2:(t-.5)*2,r=t<.5?k*26:28+k*30;return[Math.cos(a)*(70+r),t<.5?1.5+k*10:15+k*18,Math.sin(a)*(48+r)]},72,8),bl);
-  const ow=tex(256,128,(x,w,h)=>{x.fillStyle='#d9d3c5';x.fillRect(0,0,w,h);x.fillStyle='#3a4146';for(let j=0;j<3;j++)for(let i=0;i<4;i++)x.fillRect(i*64+8,j*42+12,48,22)},24,1);add(g,sheet((s,t)=>{const a=s*6.28318;return[Math.cos(a)*(117+t*3),4+t*27,Math.sin(a)*(95+t*3)]},72,1),std(0xffffff,.85,0,{map:ow,side:T.DoubleSide}));
-  add(g,new T.CylinderGeometry(1,1.03,4,72).scale(172,1,149),br,0,2,0);
-  add(g,new T.CylinderGeometry(1,1,.3,64).scale(76,1,54),std(0xa8492f,.9,0),0,4.1,0);const pt=tex(256,128,(x,w,h)=>{for(let i=0;i<8;i++){x.fillStyle=i%2?'#4d9a43':'#438a3a';x.fillRect(i*32,0,32,h)}x.strokeStyle='#fff';x.lineWidth=2;x.strokeRect(4,4,w-8,h-8);x.beginPath();x.moveTo(w/2,4);x.lineTo(w/2,h-4);x.stroke();x.beginPath();x.arc(w/2,h/2,18,0,6.3);x.stroke();x.strokeRect(4,30,30,68);x.strokeRect(w-34,30,30,68)});add(g,new T.PlaneGeometry(106,68).rotateX(-Math.PI/2),std(0xffffff,.95,0,{map:pt}),0,4.4,0);
-  /* the roof is the shade: seats and pitch never cast */}
+ /* Jaber Al-Ahmad International Stadium, from the aerial photograph and the builders' figures (Birdair): roof 283 x 258 m, oval opening 116 m across and 150 m long, running north-south with the pitch; 45,000 m2 of white PTFE fabric in rows of small peaks between 52 radial lines; a steel inner ring; 52 leaning concrete columns of different heights, so the roof rises over the long sides and dips over the ends; seats speckled blue and gold in two tiers, a red running track and a green pitch; a brick-red deck round the outside on white piers, with ramps down to the car parks */
+ {const g=mark(47.91863,29.27137),NS=52,TAU=6.28318,A=141.5,B=129,OA=58,OB=75,
+   wh=L(0xf7f8f7,.55,0,{emissive:0xdfeaff,side:T.DoubleSide}),cc=std(0xe3ddd0,.8,0),pk=std(0xb57766,.92,0,{side:T.DoubleSide}),gl=L(0x2f5d86,.15,.5,{emissive:0x9fc6ff}),stl=std(0x8f979d,.4,.7,{side:T.DoubleSide});
+  const rim=a=>40+9*Math.cos(2*a),inn=a=>34+3*Math.cos(2*a),E=(a,f)=>[Math.cos(a)*A*f,Math.sin(a)*B*f],rY=(a,t)=>inn(a)+(rim(a)-inn(a))*t-4.5*Math.sin(Math.PI*t),
+   up=a=>10+28*Math.cos(a)**2,BR=a=>26+up(a),bY=r=>r<26?1.5+r/26*11.5:r<28?13+(r-26)*1.5:16+(r-28)*.55,Bo=(a,e=0)=>[Math.cos(a)*(50+BR(a)+e),Math.sin(a)*(93+BR(a)*.85+e)],
+   mg=gs0=>{const gs=gs0.map(q=>q.index?q.toNonIndexed():q);let n=0;for(const q of gs)n+=q.attributes.position.count;const P=new Float32Array(n*3),N=new Float32Array(n*3);let o=0;for(const q of gs){P.set(q.attributes.position.array,o);N.set(q.attributes.normal.array,o);o+=q.attributes.position.array.length}const r=new T.BufferGeometry();r.setAttribute('position',new T.BufferAttribute(P,3));r.setAttribute('normal',new T.BufferAttribute(N,3));return r};
+  /* roof: between each pair of radial lines a row of eight small peaks, valleys along the radial lines and across; the outer edge juts out at each column */
+  {const PR=8,roof=sheet((s,t)=>{const a=s*TAU,u=(s*NS)%1,w=(t*PR)%1,pe=Math.max(0,Math.min(1-Math.abs(2*u-1),1-Math.abs(2*w-1))),tip=t>.97?1-Math.abs(2*u-1):0,
+     ox=Math.cos(a)*(OA+(A-OA)*t),oz=Math.sin(a)*(OB+(B-OB)*t),k=1+.012*(1-Math.abs(2*u-1))*t,y=rY(a,t)+pe*(2.2+2.6*t);return[ox*k,y-tip*.8,oz*k]},NS*4,PR*4).toNonIndexed();roof.computeVertexNormals();add(g,roof,wh);
+   /* 416 small glass cupolas on the peaks, lit at night */
+   const cu=[];for(let i=0;i<NS;i++)for(let j=0;j<PR;j++){const s=(i+.5)/NS,t=(j+.5)/PR,a=s*TAU,y=rY(a,t)+2.2+2.6*t;cu.push(new T.BoxGeometry(1.1,.5,1.1).translate(Math.cos(a)*(OA+(A-OA)*t),y+.15,Math.sin(a)*(OB+(B-OB)*t)))}
+   add(g,mg(cu),L(0xe4edf2,.2,.3,{emissive:0xfff1d0})).castShadow=false}
+  /* the steel inner ring round the opening, with its catwalk */
+  add(g,sheet((s,t)=>{const a=s*TAU;return[Math.cos(a)*(OA-.4+t*2.2),inn(a)-1.6+t*2.6,Math.sin(a)*(OB-.4+t*2.2)]},104,1),stl);
+  /* 52 leaning concrete columns of different heights: each from the deck at the back of the stands up and out to the roof edge, with a brace under the roof */
+  for(let i=0;i<NS;i++){const a=i/NS*TAU,[x0,z0]=Bo(a,2),[x1,z1]=E(a,.985),f=.9,[x2,z2]=E(a,f),t2=(f*Math.hypot(Math.cos(a)*A,Math.sin(a)*B)-Math.hypot(Math.cos(a)*OA,Math.sin(a)*OB))/(Math.hypot(Math.cos(a)*A,Math.sin(a)*B)-Math.hypot(Math.cos(a)*OA,Math.sin(a)*OB)),h=rY(a,.985);post(g,[x0,7,z0],[x1,h-1,z1],2.2,3.6,cc);post(g,[(x0+x1)/2,(7+h)/2,(z0+z1)/2],[x2,rY(a,t2)-1,z2],1.1,1.4,cc)}
+  /* seats: two tiers, lower all round, upper deep on the long sides and shallow at the ends; speckled blue and gold */
+  const st=tex(512,256,(x,w,h)=>{x.fillStyle='#1d4f9a';x.fillRect(0,0,w,h);let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;for(let i=0;i<5200;i++){x.fillStyle=R()<.3?'#d2a43a':R()<.5?'#2c66b8':'#163d7a';x.fillRect(R()*w,R()*h,3,2)}x.fillStyle='rgba(0,0,0,.28)';for(let j=0;j<h;j+=8)x.fillRect(0,j,w,1.5)},10,3);
+  const bowl=sheet((s,t)=>{const a=s*TAU,r=t*BR(a),y=bY(r);return[Math.cos(a)*(50+r),y,Math.sin(a)*(93+r*.85)]},104,14,1,1);
+  const bm=add(g,bowl,std(0xffffff,.9,0,{map:st,side:T.DoubleSide}));bm.castShadow=false;
+  /* the back wall of the stands under the roof, cream with dark openings */
+  const ow=tex(256,128,(x,w,h)=>{x.fillStyle='#ddd6c8';x.fillRect(0,0,w,h);x.fillStyle='#39434a';for(let j=0;j<3;j++)for(let i=0;i<4;i++)x.fillRect(i*64+8,j*42+12,48,22)},26,1);
+  add(g,sheet((s,t)=>{const a=s*TAU,[x,z]=Bo(a,.6);return[x,7+t*(bY(BR(a))-4),z]},104,1),std(0xffffff,.85,0,{map:ow,side:T.DoubleSide}));
+  /* the deck round the outside: brick red on white piers, dark glass below, and four ramps down to the car parks */
+  add(g,sheet((s,t)=>{const a=s*TAU,[x,z]=Bo(a,.6),[X,Z]=E(a,1.1);return[x+(X-x)*t,7.6,z+(Z-z)*t]},104,1),pk);
+  add(g,sheet((s,t)=>{const a=s*TAU,[x,z]=Bo(a,.6);return[x,t*7.6,z]},104,1),gl);
+  for(let i=0;i<78;i++){const a=i/78*TAU,[x,z]=E(a,1.08);post(g,[x,0,z],[x,7.4,z],1,1,cc)}
+  for(const d of[.25,.75,1.25,1.75]){const a=d*Math.PI,[x0,z0]=E(a,1.09),dx=Math.cos(a),dz=Math.sin(a),L2=46;const rp=add(g,new T.BoxGeometry(11,.9,L2),pk);rp.position.set(x0+dx*L2/2*.99,3.8,z0+dz*L2/2*.99);rp.rotation.y=Math.atan2(dx,dz);rp.rotateX(Math.atan2(7.6,L2))}
+  /* running track and pitch, north-south */
+  const tr=add(g,new T.CylinderGeometry(1,1,.3,72).scale(50,1,92),std(0xa8492f,.9,0),0,1.1,0);tr.castShadow=false;
+  const pt=tex(128,256,(x,w,h)=>{for(let i=0;i<10;i++){x.fillStyle=i%2?'#4d9a43':'#438a3a';x.fillRect(0,i*h/10,w,h/10)}x.strokeStyle='#fff';x.lineWidth=2;x.strokeRect(4,4,w-8,h-8);x.beginPath();x.moveTo(4,h/2);x.lineTo(w-4,h/2);x.stroke();x.beginPath();x.arc(w/2,h/2,12,0,6.3);x.stroke();x.strokeRect(w/2-28,4,56,22);x.strokeRect(w/2-28,h-26,56,22)});
+  const pm=add(g,new T.PlaneGeometry(68,105).rotateX(-Math.PI/2),std(0xffffff,.95,0,{map:pt}),0,1.35,0);pm.castShadow=false}
 };
 const merge=gs=>{const P=[],N=[],Q=[];for(const[g0,c]of gs){const g=g0.index?g0.toNonIndexed():g0,k=C(c);P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);for(let i=0;i<g.attributes.position.count;i++)Q.push(k.r,k.g,k.b)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('color',new T.Float32BufferAttribute(Q,3));return g};
 const bx=(w,h,d,x=0,y=0,z=0)=>new T.BoxGeometry(w,h,d).translate(x,y+h/2,z);
