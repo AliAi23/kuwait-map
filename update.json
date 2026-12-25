@@ -1,15 +1,15 @@
 {
- "v": "9.9.0",
+ "v": "10.0.0",
  "minApk": 60,
  "files": {
   "cars.js": "b9c27bfaaa2e196a415904c84a1c7b137f01ef8c3068d18fdd12824599a71fe9",
-  "app.js": "1925bf57cafb7cf2a93bde172bc86a418c2bc7ca89e1d3e51f206a465687774a",
-  "city.js": "7f8ec657c78f66080d1c01455309069c3b59c6e4c70219a0751a04c07bad47fb",
+  "app.js": "48a6961255bccd5072ebe11d5187670d191ef88bded7443b4a2b39a8d089c91c",
+  "city.js": "c37e9f472f33a0a01f6aa1d7f19b21e8a97040f3d08e3e889948eb55fed0157e",
   "index.html": "534c08cf201482c79b2b655d332eb6af2bee0230cac1154e261fb6b88b7e41b8",
   "native.js": "fe08f24961d90022b0548df576e64c3fb0d580771410c1aff8443a1936c2c8b6",
   "data.js": "abb1fb6b26cc8dab5cbaba06a0b3cee01ae2a68e24dafbec77de4fad9d1ef308",
   "voice.js": "44285b68d7aa6f9bc89a3c7699532a2617220172d015eda9a4f83eb1cc78b988",
-  "config.js": "f8841dee729921a199785daaff55cd72c9227055b382eadc596147a7da438599",
+  "config.js": "a9c00d1b4ea62b21f93a212ca05ba7380a1cbe4688cea7251afd46093d09a3f4",
   "data/m28.json": "2922cc0dbc036597e658d8bd6f549c162a287e83ac05dbb3729bd5554637ab7a",
   "data/model-khiran.glb": "7b855b141000493253832cf83ac4cf34a70789a2009bc568835f74cfd41d7dc8",
   "data/model-jaber.glb": "a45656979cad57783a15aa861b608a554854a12a87288fe850aa3138e3485ba0",
@@ -109,7 +109,7 @@
   "data/car-sedan.glb": "b85763e4cfa7ac7f1fb6aa20ae75cb725350fd0352117dd73227376652e1045f",
   "data/car-van.glb": "cad972295e0502acc2d4f549975303208043eb7b99b1991b8798ecac1e691fc6",
   "data/cars-lite.glb": "62389971aa93b88da7bef198dbcc4f4f3e6080bbdb5d77f00714f9e93260ab8b",
-  "data/spots.json": "599d91fa563fcbd3fa2d81d92dec562488ee778694504ecc7f3febf961dcb3c0"
+  "data/spots.json": "80217769fd2e14d8d6d143bbf96911adba54391e0516ef6060420d09a2b9bb5c"
  },
  "apk": {
   "code": 60,
