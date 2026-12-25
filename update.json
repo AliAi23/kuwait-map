@@ -1,10 +1,10 @@
 {
- "v": "10.0.6",
+ "v": "10.0.7",
  "minApk": 60,
  "files": {
-  "cars.js": "b9c27bfaaa2e196a415904c84a1c7b137f01ef8c3068d18fdd12824599a71fe9",
+  "cars.js": "ebd6a887b1b3710fe6a8cba3b4c566720204d92b458fdb59392ae26473f11250",
   "app.js": "f0c64ad49e2df4a99cb8c11032d82f7f78f22d94cb34841233de0a41eb24771f",
-  "city.js": "d8be2f272b1e347a8ac235fa8d8461ff10b59a34f4e2fe27907909a569b7a663",
+  "city.js": "04f2abae8f57ad3763a2af810b942a63984c839efd83058bb35a59afe51ba826",
   "index.html": "534c08cf201482c79b2b655d332eb6af2bee0230cac1154e261fb6b88b7e41b8",
   "native.js": "fe08f24961d90022b0548df576e64c3fb0d580771410c1aff8443a1936c2c8b6",
   "data.js": "abb1fb6b26cc8dab5cbaba06a0b3cee01ae2a68e24dafbec77de4fad9d1ef308",

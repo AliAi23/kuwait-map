@@ -29,6 +29,19 @@ const parse=async(b,srgb)=>{const dv=new DataView(b),n=dv.getUint32(12,true),G=J
  const tex=await Promise.all((G.images||[]).map(async(im,i)=>{const bm=await createImageBitmap(new Blob([bv(im.bufferView)],{type:im.mimeType}),{premultiplyAlpha:'none',colorSpaceConversion:'none'}),t=new T.Texture(bm);t.flipY=false;t.anisotropy=4;if(srgb[i])t.encoding=T.sRGBEncoding;t.needsUpdate=true;return t}));return{geo,tex}};
 /* paint: the picture holds everything that is not painted, and its alpha says how much paint shows and how light it is there */
 const PAINT='#include <map_fragment>\ndiffuseColor=vec4(diffuseColor.rgb+PC*diffuseColor.a*1.6,1.);';
+/* metallic flake under the clear coat: tiny mirror flakes, each tipped its own way, catch the sun one by one as the car turns; only where there is paint */
+const FK={value:1},CRT={value:null},CRK={value:0},LP={value:1};
+const FLAKE='float pMask=diffuseColor.a;\n';
+const FLAKE2=`#include <lights_fragment_end>
+#if NUM_DIR_LIGHTS>0
+if(uFk>0.){vec2 cid=floor(vUv*1600.);vec3 h=fract(sin(vec3(dot(cid,vec2(127.1,311.7)),dot(cid,vec2(269.5,183.3)),dot(cid,vec2(419.2,371.9))))*43758.5453);
+ vec3 Hh=normalize(directionalLights[0].direction+normalize(vViewPosition)),fn=normalize(normal*1.4+(h-.5));
+ float fd=(1.-smoothstep(5.*uFk,35.*uFk,length(vViewPosition)))*min(uFk,1.);
+ reflectedLight.directSpecular+=directionalLights[0].color*pow(max(dot(fn,Hh),0.),90.)*step(.4,h.x)*smoothstep(.02,.12,pMask)*2.2*fd;
+ reflectedLight.directSpecular+=directionalLights[0].color*(uPC*.7+.08)*pow(max(dot(normal,Hh),0.),14.)*.5*smoothstep(.02,.12,pMask)*min(uFk,1.);}
+#endif
+if(uCRk>0.){vec3 Vv=normalize(vViewPosition),Rw=reflect(-inverseTransformDirection(Vv,viewMatrix),inverseTransformDirection(normal,viewMatrix));float nv=clamp(dot(normal,Vv),0.,1.);
+ reflectedLight.indirectSpecular+=textureCube(uCR,Rw).rgb*(.04+.96*pow(1.-nv,5.))*.9*uCRk;}`;
 const chain=(m,f,key)=>{const a=m.onBeforeCompile,k=m.customProgramCacheKey?m.customProgramCacheKey():'';m.onBeforeCompile=(s,r)=>{if(a)a.call(m,s,r);f(s)};m.customProgramCacheKey=()=>k+key;return m};
 const own=(m,...tx)=>{m.addEventListener('dispose',()=>tx.forEach(t=>t.dispose()));return m};
 
@@ -40,7 +53,7 @@ const lo=(id,far)=>{const k=spec(id).id+(far?1:0);if(!lites[k])lites[k]=new T.Bu
 let white=null;const blank=()=>{if(!white){white=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);white.needsUpdate=true}return white};
 const loMat=(wrap,turn=true)=>{const m=new T.MeshStandardMaterial({map:blank(),roughness:.30,metalness:.30});wrap&&wrap(m,'car-lite');chain(m,s=>{let v=s.vertexShader;
   if(turn)v=v.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nobjectNormal=vec3(-objectNormal.z,objectNormal.y,objectNormal.x);').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=vec3(-transformed.z,transformed.y,transformed.x);');s.vertexShader=v;
-  s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 pc=vec3(1.);\n#ifdef USE_COLOR\npc=vColor;\n#endif\ndiffuseColor=vec4(diffuseColor.rgb+pc*diffuseColor.a*1.6,1.);}').replace('#include <color_fragment>','')},'lite'+(turn?1:0));
+  s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nfloat lpm,llu;{vec3 pc=vec3(1.);\n#ifdef USE_COLOR\npc=vColor;\n#endif\nlpm=diffuseColor.a;llu=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor=vec4(diffuseColor.rgb+pc*diffuseColor.a*1.6,1.);}').replace('#include <color_fragment>','').replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nif(uLp>0.){float gl=(1.-smoothstep(.02,.08,lpm))*(1.-smoothstep(.10,.22,llu));float pm=smoothstep(.02,.12,lpm);roughnessFactor=mix(mix(.72,.07,gl),.30,pm);}').replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nif(uLp>0.){float pm=smoothstep(.02,.12,lpm);metalnessFactor=mix(.05,.45,pm);}');s.uniforms.uLp=LP;s.fragmentShader='uniform float uLp;\n'+s.fragmentShader},'lite'+(turn?1:0));
  const put=()=>{m.map=liteTex[0];m.needsUpdate=true};if(liteTex)put();else LM.push(put);return m};
 const loLamps=id=>{const s=spec(id),P=[],N=[],C=[];const b=(w,h,x,y,z,c)=>{const g=new T.BoxGeometry(w,h,.05).translate(x,y,z).toNonIndexed();P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);for(let i=0;i<g.attributes.position.count;i++)C.push(...c)};for(const g of[1,-1]){b(.26,.08,g*s.f[1]*.88,s.f[0],s.L/2-.16,[1.6,1.5,1.25]);b(.20,s.t[0]>1.2?.22:.08,g*s.t[1]*.94,s.t[0],-s.L/2+.06,[1.5,.08,.05])}const r=new T.BufferGeometry();r.setAttribute('position',new T.Float32BufferAttribute(P,3));r.setAttribute('normal',new T.Float32BufferAttribute(N,3));r.setAttribute('color',new T.Float32BufferAttribute(C,3));return r};
 
@@ -49,7 +62,7 @@ const kept=[];const file=id=>{let q=kept.find(x=>x[0]===id);if(!q){q=[id,read('d
 const build=(s,color,wrap)=>{const o=new T.Group(),W=wrap||(m=>m),pc=new T.Color(color);o.spec=s;o.paint={color:pc};let dead=false;
  const st=new T.InstancedMesh(lo(s.id),loMat(wrap,false),1);st.setMatrixAt(0,new T.Matrix4());st.setColorAt(0,pc);st.frustumCulled=false;st.castShadow=true;st.material.addEventListener('dispose',()=>{dead=true});o.add(st);
  const go=async k=>{try{const{geo,tex}=await parse(await file(s.id),[1,0,0,1,1]);if(dead){tex.forEach(t=>t.dispose());return}
-   const m=new T.MeshPhysicalMaterial({map:tex[0],roughnessMap:tex[1],metalnessMap:tex[1],normalMap:tex[2],roughness:1,metalness:1,clearcoat:.9,clearcoatRoughness:.05});W(m,'car-body');chain(m,x=>{x.uniforms.uPC={value:pc};x.fragmentShader='uniform vec3 uPC;\n'+x.fragmentShader.replace('#include <map_fragment>',PAINT.replace('PC','uPC'))},'body');own(m,tex[0],tex[1],tex[2]);
+   const m=new T.MeshPhysicalMaterial({map:tex[0],roughnessMap:tex[1],metalnessMap:tex[1],normalMap:tex[2],roughness:1,metalness:1,clearcoat:.9,clearcoatRoughness:.05});W(m,'car-body');chain(m,x=>{x.uniforms.uPC={value:pc};x.uniforms.uFk=FK;x.uniforms.uCR=CRT;x.uniforms.uCRk=CRK;x.fragmentShader='uniform vec3 uPC;uniform float uFk,uCRk;uniform samplerCube uCR;\n'+x.fragmentShader.replace('#include <map_fragment>',PAINT.replace('PC','uPC').replace('\ndiffuseColor=','\n'+FLAKE+'diffuseColor=')).replace('#include <lights_fragment_end>',FLAKE2)},'body3');own(m,tex[0],tex[1],tex[2]);
    const t=new T.MeshStandardMaterial({map:tex[3],emissiveMap:tex[4],emissive:0xffffff,emissiveIntensity:.85,transparent:true,depthWrite:false,roughness:.22,metalness:.1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});W(t,'car-tail');own(t,tex[3],tex[4]);
    const a=new T.Mesh(geo.body,m),b=new T.Mesh(geo.tail,t);a.castShadow=a.receiveShadow=true;b.receiveShadow=true;b.renderOrder=1;o.remove(st);st.material.dispose();st.dispose&&st.dispose();o.add(a,b);o.full=true;if(o.onfull)o.onfull();tell()}catch(e){console.warn('car',s.id,e);if(k<4&&!dead)setTimeout(()=>go(k+1),3000*(k+1))}};go(0);return o};
 
@@ -59,4 +72,4 @@ const show=(img,id,color)=>{let R;const gc=document.createElement('canvas');try{
  const pm=new T.PMREMGenerator(R);Sc.environment=pm.fromScene(E,.01).texture;Sc.add(new T.HemisphereLight(0xdfeaff,0x6b5f50,.35));const l=new T.DirectionalLight(0xfff4e6,1.9);l.position.set(3,7,4);l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.normalBias=.03;Object.assign(l.shadow.camera,{left:-4,right:4,top:4,bottom:-4});Sc.add(l);const f=new T.Mesh(new T.PlaneGeometry(20,20).rotateX(-Math.PI/2),new T.ShadowMaterial({opacity:.4}));f.receiveShadow=true;Sc.add(f);
  const o={a:.62,car:null,on:true,set(i,c){if(o.car)o.free();o.car=build(spec(i),c);const k=o.car;k.onfull=()=>{if(o.on&&o.car===k)o.draw()};Sc.add(k);o.draw()},color(c){o.set(o.car.spec.id,c)},free(){Sc.remove(o.car);o.car.traverse(m=>{if(m.isInstancedMesh){m.material.dispose();return}if(m.geometry)m.geometry.dispose();if(m.material)m.material.dispose()})},
   draw(){if(!o.on)return;const w=img.clientWidth||300,h=img.clientHeight||170,p=Math.min(2,devicePixelRatio||1);if(gc.width!==Math.round(w*p)||gc.height!==Math.round(h*p)){R.setPixelRatio(1);R.setSize(Math.round(w*p),Math.round(h*p),false);C.aspect=w/h;C.updateProjectionMatrix()}const d=Math.max(9.2,17.5/(w/h));C.position.set(Math.cos(o.a)*d,d*.2+.4,Math.sin(o.a)*d);C.lookAt(0,.85,0);R.render(Sc,C);img.src=gc.toDataURL('image/png')},end(){o.on=false;o.free();Sc.environment.dispose();pm.dispose();R.dispose();R.forceContextLoss()}};liteLoad().then(()=>o.on&&o.draw());o.set(id,color);return o};
-return Object.assign(api,{build,show,lo,loMat,loLamps})})();
+return Object.assign(api,{build,show,lo,loMat,loLamps,FK,CRT,CRK,LP})})();
