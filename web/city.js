@@ -862,12 +862,13 @@ S.homeFront=p=>{HFp=p;{const hp=p?[mx(p.x),my(p.y)]:null;if(JSON.stringify(hp)!=
   const und=new T.Mesh(new T.PlaneGeometry(cw+.3,cd+.4).rotateX(Math.PI/2),M(0x6e2a24,{side:T.DoubleSide}));und.position.set(cu,3.24,cz);und.rotation.x=-.045;g.add(und)}
  bx(cw+.5,.36,.1,cu,2.86,Z1-.25,white);bx(cw+.5,.36,.1,cu,3.15,Z0+.25,white);bx(.1,.36,cd+.5,U0-.25,2.98,cz,white);bx(.1,.36,cd+.5,U1+.25,2.98,cz,white);
  for(let u=U0;u<=U1+.01;u+=cw/12)bx(.06,.06,cd,u,3.02,cz,steel);for(const z of[Z0,(Z0+Z1)/2,Z1])bx(cw,.07,.07,cu,2.7,z,steel);
- // the white Patrol and the white Evoque, nose in towards the wall
- try{for(const[id,u]of[['big',U(10.6)],['cross',U(16.6)]]){const sp=Cars.LIST.find(c=>c.id===id)||Cars.LIST[0],cg=Cars.build(sp,'#f3f3f1',(m,k)=>patch(m,{k}));cg.position.set(u,0,-3.6);cg.rotation.y=-Math.PI/2;g.add(cg)}}catch(e){}
- // big shady trees behind the wall
- const leaf=[std(0x4c7438,.95),std(0x5e8a45,.95),std(0x3d6130,.95)],bark=std(0x5a4632,.95);
- for(const[u,z,s]of(PL?[[pu0+2.2,1.9,.75],[pu1-2.2,zb-2.2,.8]]:[[-9,4,1.2],[0,6,1.4],[9,5,1.3],[15,7,1.1]])){const tr=new T.Mesh(new T.CylinderGeometry(.25*s,.4*s,5*s,8),bark);tr.position.set(u,2.5*s,z);tr.castShadow=true;g.add(tr);
-  for(let i=0;i<7;i++){const r=(2.2+Math.random()*1.2)*s,b=new T.Mesh(new T.IcosahedronGeometry(r,1),leaf[i%3]);b.position.set(u+(Math.random()-.5)*4*s,(5.5+Math.random()*2.5)*s,z+(Math.random()-.5)*4*s);b.castShadow=true;g.add(b)}}
+ // the white Patrol and the white Evoque, nose in towards the wall, in the two bays on the right as you face the house from the street
+ try{for(const[id,u]of[['big',(U0+U(2.3))/2],['cross',(U(2.3)+U(8.1))/2]]){const sp=Cars.LIST.find(c=>c.id===id)||Cars.LIST[0],cg=Cars.build(sp,'#f3f3f1',(m,k)=>patch(m,{k}));cg.position.set(u,0,-3.6);cg.rotation.y=-Math.PI/2;g.add(cg)}}catch(e){}
+ // big shady trees behind the wall, the same real-looking tree as the streets (a thin forked trunk and a loose crown of fine leaves), drawn larger
+ {const K=S._hk||(S._hk=conoKit({seed:23,cy:4.5,rx:2.3,ry:2.4,fork:1.4,nc:120,cs:1.2,minR:.03,r0:.19})),WM=furnI?furnI.tree.material:std(0x8a7a66,.95);
+  for(const[u,z,s]of(PL?[[pu0+2.2,1.9,.75],[pu1-2.2,zb-2.2,.8]]:[[-9,4,1.2],[0,6,1.4],[9,5,1.3],[15,7,1.1]])){const k=s*1.55,w=new T.Mesh(K.wood,WM),l=new T.Mesh(K.leaf,cardMat());for(const m of[w,l]){m.position.set(u,0,z);m.scale.setScalar(k);m.rotation.y=u*1.7;m.castShadow=true;m.receiveShadow=m===w;g.add(m)}}}
+ // no street trees on your side of the street along the carport
+ {const a=S.hfAt;S.hfNoTree=a?{x:a[0],y:a[1],aE,aN,hx,hn,u0:Math.min(U0,U1)-1.5,u1:Math.max(U0,U1)+1.5,z0:-set+.6}:null;furnAt=null}
  map.triggerRepaint()};
 S.mine=l=>{const n=l.map(q=>[mx(q[0]),my(q[1]),q[2]||[1,.78,.3]]);if(JSON.stringify(n)===JSON.stringify(MINE))return;MINE=n;for(const[k,t]of tiles)if(t.geometry){sc.remove(t);t.geometry.dispose();if(t.ao)t.ao.dispose()}tiles.clear();S.update&&S.update()};
 const hid=(tx,ty,cx,cz)=>{for(const p of HIDE){const x=(p[0]-tx/16384)/M0,z=(p[1]-ty/16384)/M0;if(Math.abs(x-cx)<p[2]&&Math.abs(z-cz)<p[2])return true}return false};
@@ -997,7 +998,7 @@ const shadeTreeLo=()=>{const g=[],cy=(r0,r1,h,y,c,n=6)=>{const q=new T.CylinderG
 let furnI=null,furnAt=null;const lampPole=()=>{const g=[vbox(.22,10,.22,0,5,0,[.55,.57,.6]),vbox(2.6,.12,.14,1.25,9.9,0,[.55,.57,.6]),vbox(.6,.12,.28,2.5,9.86,0,[.3,.32,.34])];return mergeG(g)};const lampHead=()=>new T.BoxGeometry(.52,.05,.24).translate(2.5,9.79,0);
 const furn=(c,z)=>{if(!furnI)return;const F=furnI,G=KW.G;if(z<15.2||!G){for(const k in F)F[k].count=0;furnAt=null;return}F.head.visible=F.pool.visible=F.halo.visible=!!S.night||S.low>.8;F.pool.material.opacity=S.night?.4:.16;if(furnAt&&KW.dist(furnAt[0],furnAt[1],c.lng,c.lat)<220)return;furnAt=[c.lng,c.lat];
  const o=new T.Object3D(),ax=mx(c.lng),ay=my(c.lat),n={palm:0,pole:0,tree:0,treeLo:0},PK=[];for(const k in F){F[k].mx=ax;F[k].my=ay}
- const put=(k,x,y,rot,sc,hy=0)=>{if(k==='tree'&&Math.hypot((mx(x)-ax)/M0,(my(y)-ay)/M0)>110)k='treeLo';if(n[k]>=(k==='palm'?900:k==='tree'||k==='treeLo'?420:700))return;o.position.set((mx(x)-ax)/M0,hy,(my(y)-ay)/M0);o.rotation.set(0,rot,0);o.scale.setScalar(sc);o.updateMatrix();F[k].setMatrixAt(n[k],o.matrix);if(k==='tree')F.treeL.setMatrixAt(n[k],o.matrix);if(k==='treeLo')F.treeLoL.setMatrixAt(n[k],o.matrix);if(k==='pole'){F.head.setMatrixAt(n[k],o.matrix);F.pool.setMatrixAt(n[k],o.matrix);F.halo.setMatrixAt(n[k],o.matrix)}n[k]++};
+ const NT=S.hfNoTree,put=(k,x,y,rot,sc,hy=0)=>{if(NT&&(k==='tree'||k==='treeLo')){const E=(x-NT.x)*97080,N=(y-NT.y)*110850,u=E*NT.aE+N*NT.aN,z=E*NT.hx+N*NT.hn;if(u>NT.u0&&u<NT.u1&&z>NT.z0&&z<1.5)return}if(k==='tree'&&Math.hypot((mx(x)-ax)/M0,(my(y)-ay)/M0)>110)k='treeLo';if(n[k]>=(k==='palm'?900:k==='tree'||k==='treeLo'?420:700))return;o.position.set((mx(x)-ax)/M0,hy,(my(y)-ay)/M0);o.rotation.set(0,rot,0);o.scale.setScalar(sc);o.updateMatrix();F[k].setMatrixAt(n[k],o.matrix);if(k==='tree')F.treeL.setMatrixAt(n[k],o.matrix);if(k==='treeLo')F.treeLoL.setMatrixAt(n[k],o.matrix);if(k==='pole'){F.head.setMatrixAt(n[k],o.matrix);F.pool.setMatrixAt(n[k],o.matrix);F.halo.setMatrixAt(n[k],o.matrix)}n[k]++};
 
  /* smaller streets near the view */
  if(qual<3&&z>15.8)for(const i of nearE(c,460)){const cl=G.cl[i];if(cl<3||cl>6||G.fl[i]&4||G.len[i]<34||(RD.hts&&RD.hts[i]))continue;const p=KW.geo(2*i),hw=rdW(i)/2,L=G.len[i];let s=0;
