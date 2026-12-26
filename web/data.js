@@ -9,7 +9,7 @@ const lru=(max,fn)=>{const m=new Map();return k=>{let v=m.get(k);if(v){m.delete(
 const file=lru(5,async k=>(await jget('m'+k+'.json')).json());
 K.pack=lru(34,async n=>{const b=await K.gz(n),l=new DataView(b.buffer).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(b.subarray(4,4+l)));return{get:k=>{const e=h[k];return e&&b.slice(4+l+e[0],4+l+e[0]+e[1])},keys:Object.keys(h)}});
 const img=lru(8,async n=>createImageBitmap(new Blob([dec(await part(n))],{type:'image/webp'})));
-K.init=async()=>{K.ix=await (await jget('index.json')).json();K.vs=new Set(K.ix.v);K.bs=new Set(K.ix.b);const t=K.ix.tree;K.trees=new Float64Array(t.length);let x=0,y=0;for(let i=0;i<t.length;i+=2){x+=t[i];y+=t[i+1];K.trees[i]=46+x/1e5;K.trees[i+1]=28+y/1e5}};
+K.init=async()=>{K.ix=await (await jget('index.json')).json();K.vs=new Set(K.ix.v);K.bs=new Set(K.ix.b);const t=K.ix.tree;K.trees=new Float64Array(t.length);let x=0,y=0;for(let i=0;i<t.length;i+=2){x+=t[i];y+=t[i+1];K.trees[i]=46+x/1e5;K.trees[i+1]=28+y/1e5}const bt=K.ix.btree||[];K.btrees=new Float64Array(bt.length);x=0;y=0;for(let i=0;i<bt.length;i+=2){x+=bt[i];y+=bt[i+1];K.btrees[i]=46+x/1e5;K.btrees[i+1]=28+y/1e5}};
 let fonts=null;const E0=new ArrayBuffer(0);
 const crop=async(b,x,y,s)=>createImageBitmap(b,x,y,s,s,{resizeWidth:256,resizeHeight:256,resizeQuality:'medium'});
 K.protocol=async p=>{const u=p.url.slice(5).split('/');
