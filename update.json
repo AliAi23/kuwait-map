@@ -1,11 +1,11 @@
 {
- "v": "10.0.9",
+ "v": "10.0.10",
  "minApk": 60,
  "files": {
   "cars.js": "ebd6a887b1b3710fe6a8cba3b4c566720204d92b458fdb59392ae26473f11250",
-  "app.js": "f0c64ad49e2df4a99cb8c11032d82f7f78f22d94cb34841233de0a41eb24771f",
+  "app.js": "fd2dbb8c948c8fd67257629993beb721bf4c5af866a3e378ebae6683b6365113",
   "city.js": "1560c9166661fe863dd3aa1b2f7a4fd9e693303214dae7df2ddcb90326069381",
-  "index.html": "534c08cf201482c79b2b655d332eb6af2bee0230cac1154e261fb6b88b7e41b8",
+  "index.html": "efaf05656b67f7eb0e1ce7fc2a5447694d7c0565cad7b797a0d9a8744f32db8f",
   "native.js": "fe08f24961d90022b0548df576e64c3fb0d580771410c1aff8443a1936c2c8b6",
   "data.js": "abb1fb6b26cc8dab5cbaba06a0b3cee01ae2a68e24dafbec77de4fad9d1ef308",
   "voice.js": "44285b68d7aa6f9bc89a3c7699532a2617220172d015eda9a4f83eb1cc78b988",
