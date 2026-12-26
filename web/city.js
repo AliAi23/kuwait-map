@@ -789,6 +789,101 @@ const lm2=()=>{
   const tr=add(g,new T.CylinderGeometry(1,1,.3,72).scale(50,1,92),std(0xa8492f,.9,0),0,1.1,0);tr.castShadow=false;
   const pt=tex(128,256,(x,w,h)=>{for(let i=0;i<10;i++){x.fillStyle=i%2?'#4d9a43':'#438a3a';x.fillRect(0,i*h/10,w,h/10)}x.strokeStyle='#fff';x.lineWidth=2;x.strokeRect(4,4,w-8,h-8);x.beginPath();x.moveTo(4,h/2);x.lineTo(w-4,h/2);x.stroke();x.beginPath();x.arc(w/2,h/2,12,0,6.3);x.stroke();x.strokeRect(w/2-28,4,56,22);x.strokeRect(w/2-28,h-26,56,22)});
   const pm=add(g,new T.PlaneGeometry(68,105).rotateX(-Math.PI/2),std(0xffffff,.95,0,{map:pt}),0,1.35,0);pm.castShadow=false}
+ /* Al Qadsia Sporting Club in Hawalli: Mohammed Al-Hamad Stadium and the club grounds, laid out from the aerial photograph of 4 Feb 2025 and a match-day video of Sept 2026 (the stadium in use now; the planned new one is only a design).
+    A red running track with the pitch inside it, north-south; a horseshoe of open yellow seats round the north, east and south, deeper at the south end, its back wall
+    on leaning ochre struts; on the west the main stand: covered blue seats under a folded-plate roof, open yellow seats at the south end, the VIP boxes at the front
+    middle and an ochre back block with bands of fins; four tall floodlight masts; to the north the club's courts with their shade, a small five-a-side pitch and low
+    club buildings; a belt of trees inside the curved road. x is east and z is south, in metres from the middle of the track */
+ {const g=mark(48.030825,29.340343),TAU=6.28318,A=53.1,H=34.3,G0=2.2,
+   P=(X,Y,n)=>[(X-438.3)*.31565,((n?Y-864:Y)-222.7)*.31565],
+   GB=()=>{const Q=[],U=[],I=[];return{q(a,b,c,d,ua,ub,uc,ud){const o=Q.length/3;Q.push(...a,...b,...c,...d);U.push(...ua,...ub,...uc,...ud);I.push(o,o+1,o+2,o,o+2,o+3)},geo(){const r=new T.BufferGeometry();r.setAttribute('position',new T.Float32BufferAttribute(Q,3));r.setAttribute('uv',new T.Float32BufferAttribute(U,2));r.setIndex(I);r.computeVertexNormals();return r}}},
+   mg=gs0=>{const gs=gs0.map(q=>q.index?q.toNonIndexed():q);let n=0;for(const q of gs)n+=q.attributes.position.count;const Q=new Float32Array(n*3),N=new Float32Array(n*3);let o=0;for(const q of gs){Q.set(q.attributes.position.array,o);N.set(q.attributes.normal.array,o);o+=q.attributes.position.array.length}const r=new T.BufferGeometry();r.setAttribute('position',new T.BufferAttribute(Q,3));r.setAttribute('normal',new T.BufferAttribute(N,3));return r},
+   bar=(A0,B0,w,d)=>{const a=new T.Vector3(...A0),b=new T.Vector3(...B0),v=b.clone().sub(a),q=new T.BoxGeometry(w,v.length(),d),m=new T.Matrix4().compose(a.clone().addScaledVector(v,.5),new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),v.clone().normalize()),new T.Vector3(1,1,1));return q.applyMatrix4(m)},
+   box=(x0,z0,x1,z1,y0,y1)=>new T.BoxGeometry(Math.abs(x1-x0),y1-y0,Math.abs(z1-z0)).translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2),
+   cream=std(0xe6dcc8,.85),ochre=std(0xc98a3a,.8),
+   seatT=(c1,c2)=>tex(256,64,(x,w,h)=>{x.fillStyle=c1;x.fillRect(0,0,w,h);let sd=3;const R=()=>(sd=sd*16807%2147483647)/2147483647;for(let i=0;i<900;i++){x.fillStyle=R()<.5?'rgba(255,255,255,.10)':'rgba(0,0,0,.10)';x.fillRect(R()*w,R()*h,2,2)}for(let j=0;j<4;j++){x.fillStyle=c2;x.fillRect(0,j*16+11,w,5)}x.fillStyle='#b8b0a2';x.fillRect(0,0,24,h);x.fillStyle='rgba(0,0,0,.25)';for(let j=0;j<8;j++)x.fillRect(0,j*8+6,24,2)});
+  /* the floor inside the stands: red track with eight lanes, the pitch with its stripes and lines, the jumps pit at the north end */
+  {const X0=-57,Z0=-92,W=114,D=184,k=9,cw=W*k,ch=D*k,pt=tex(cw,ch,(x)=>{const px=v=>(v-X0)*k,pz=v=>(v-Z0)*k;x.fillStyle='#7d7a6e';x.fillRect(0,0,cw,ch);
+     const shp=(r,cl)=>{x.beginPath();x.arc(px(0),pz(-H),r*k,Math.PI,0);x.lineTo(px(r),pz(H));x.arc(px(0),pz(H),r*k,0,Math.PI);x.closePath();if(cl)x.fill();else x.stroke()};
+     x.fillStyle='#b4574a';shp(A,1);
+     x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=.06*k;for(let i=0;i<=8;i++)shp(40.5+i*1.22,0);
+     x.fillStyle='#3f8a3b';x.fillRect(px(-36.8),pz(-54),73.6*k,133*k);
+     for(let i=0;i<14;i++){x.fillStyle=i%2?'#468f3f':'#3d8538';x.fillRect(px(-34),pz(-50.5+i*7.51),68*k,7.51*k)}
+     x.fillStyle='#356f33';x.fillRect(px(-25.8),pz(-69.5),25.3*k,8.5*k);
+     x.strokeStyle='#f4f4ee';x.lineWidth=.12*k;const z0=-50.5,z1=54.7,zm=(z0+z1)/2;x.strokeRect(px(-34),pz(z0),68*k,(z1-z0)*k);x.beginPath();x.moveTo(px(-34),pz(zm));x.lineTo(px(34),pz(zm));x.stroke();
+     x.beginPath();x.arc(px(0),pz(zm),9.15*k,0,TAU);x.stroke();for(const[zg,s]of[[z0,1],[z1,-1]]){x.strokeRect(px(-20.15),pz(s>0?zg:zg-16.5),40.3*k,16.5*k);x.strokeRect(px(-9.16),pz(s>0?zg:zg-5.5),18.32*k,5.5*k);x.beginPath();x.arc(px(0),pz(zg+s*11),9.15*k,s>0?.64:Math.PI+.64,s>0?Math.PI-.64:TAU-.64);x.stroke()}
+    });
+   const fl=add(g,new T.PlaneGeometry(W,D).rotateX(-Math.PI/2),std(0xffffff,.95,0,{map:pt}),X0+W/2,.45,Z0+D/2);fl.castShadow=false}
+  /* the horseshoe of open seats: from the north-west end round the north curve, down the east side and round the south curve to the south-west end */
+  {const sg=[133*Math.PI/180*A,2*H,148*Math.PI/180*A],TL=sg[0]+sg[1]+sg[2],
+    Bp=s=>{let l=s*TL;if(l<sg[0]){const f=133*Math.PI/180-l/A;return[A*Math.cos(f),-H-A*Math.sin(f),Math.cos(f),-Math.sin(f),13.6]}l-=sg[0];
+     if(l<sg[1])return[A,-H+l,1,0,13.6+1.2*Math.min(1,l/sg[1]*2)];l-=sg[1];const f=-l/A,af=-f*180/Math.PI;return[A*Math.cos(f),H-A*Math.sin(f),Math.cos(f),-Math.sin(f),af<90?14.8+9.2*Math.sin(af*Math.PI/180):24+4*(af-90)/58]},
+    ry=r=>1.4+.52*(r-G0),N=160,st=GB(),fw=GB(),bw=GB(),S=[];
+   for(let i=0;i<=N;i++){const s=i/N,[x,z,nx,nz,d]=Bp(s);S.push({x,z,nx,nz,d,u:s*TL})}
+   for(let i=0;i<N;i++){const a=S[i],b=S[i+1],I=(p,r,y)=>[p.x+p.nx*r,y,p.z+p.nz*r];
+    st.q(I(a,G0,1.4),I(b,G0,1.4),I(b,b.d,ry(b.d)),I(a,a.d,ry(a.d)),[a.u/13,0],[b.u/13,0],[b.u/13,(b.d-G0)/3.2],[a.u/13,(a.d-G0)/3.2]);
+    fw.q(I(a,G0,0),I(b,G0,0),I(b,G0,1.4),I(a,G0,1.4),[a.u/6,0],[b.u/6,0],[b.u/6,1],[a.u/6,1]);
+    bw.q(I(a,a.d,0),I(b,b.d,0),I(b,b.d,ry(b.d)+1.1),I(a,a.d,ry(a.d)+1.1),[a.u/6,0],[b.u/6,0],[b.u/6,1],[a.u/6,1])}
+   for(const p of[S[0],S[N]]){const I=(r,y)=>[p.x+p.nx*r,y,p.z+p.nz*r];bw.q(I(G0,0),I(G0,1.4),I(p.d,ry(p.d)+1.1),I(p.d,0),[0,0],[0,1],[1,1],[1,0])}
+   add(g,st.geo(),std(0xffffff,.85,0,{map:seatT('#e3b63a','#8f6c1e'),side:T.DoubleSide}));
+   add(g,fw.geo(),std(0xd8c49a,.9,0,{side:T.DoubleSide})).castShadow=false;
+   const bt=tex(128,128,(x,w,h)=>{x.fillStyle='#c98a3a';x.fillRect(0,0,w,h);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,w,6);x.fillStyle='#5b4a3a';x.fillRect(40,h-46,26,46);x.fillStyle='rgba(255,255,255,.08)';x.fillRect(0,h-6,w,6)});
+   add(g,bw.geo(),std(0xffffff,.85,0,{map:bt,side:T.DoubleSide}));
+   /* leaning struts on the outside, stair openings in the seats and a rail round the top */
+   const ps=[],vo=[];for(let u=4;u<TL-4;u+=6.5){const s=u/TL,[x,z,nx,nz,d]=Bp(s),[x2,z2,nx2,nz2,d2]=Bp(Math.min(1,(u+3.6)/TL)),y=ry(d2);ps.push(bar([x+nx*(d+1.3),0,z+nz*(d+1.3)],[x2+nx2*(d2+.35),y,z2+nz2*(d2+.35)],.75,.75))}
+   {const vg=GB();for(let u=9;u<TL-6;u+=12.6){const p=Bp((u-1.3)/TL),q=Bp((u+1.3)/TL),r=G0+(p[4]-G0)*.45,I=(b,rr)=>[b[0]+b[2]*rr,ry(rr)+.07,b[1]+b[3]*rr];vg.q(I(p,r-1.2),I(q,r-1.2),I(q,r+1.2),I(p,r+1.2),[0,0],[1,0],[1,1],[0,1])}vo.push(vg.geo())}
+   const rl=[];for(let i=0;i<N;i+=2){const a=S[i],b=S[Math.min(N,i+2)];rl.push(bar([a.x+a.nx*a.d,ry(a.d)+1.1,a.z+a.nz*a.d],[b.x+b.nx*b.d,ry(b.d)+1.1,b.z+b.nz*b.d],.12,.12))}
+   add(g,mg(ps),ochre);add(g,vo[0],std(0x2c2a27,.9,0,{side:T.DoubleSide})).castShadow=false;add(g,mg(rl),std(0xd9c27a,.6,.3)).castShadow=false}
+  /* the main stand on the west side */
+  {const zN=-54,zS=70,mx0=-55.3,mx1=-72,mx2=-88,y1=8.9,y2=16.1,sl=GB(),so=GB(),ew=GB();
+   sl.q([mx1,y1,zN],[mx1,y1,zS],[mx2,y2,zS],[mx2,y2,zN],[0,0],[(zS-zN)/13,0],[(zS-zN)/13,16/3.2],[0,16/3.2]);
+   so.q([mx0,1.4,31],[mx0,1.4,zS],[mx1,y1,zS],[mx1,y1,31],[0,0],[39/13,0],[39/13,16.7/3.2],[0,16.7/3.2]);
+   add(g,sl.geo(),std(0xffffff,.85,0,{map:seatT('#3f6c9a','#22384f'),side:T.DoubleSide}));add(g,so.geo(),std(0xffffff,.85,0,{map:seatT('#e3b63a','#8f6c1e'),side:T.DoubleSide}));
+   for(const z of[zN,zS]){ew.q([mx0,0,z],[mx0,1.4,z],[mx1,y1,z],[mx1,0,z],[0,0],[0,1],[1,1],[1,0]);ew.q([mx1,0,z],[mx1,y1,z],[mx2,y2,z],[mx2,0,z],[0,0],[0,1],[1,1],[1,0]);ew.q([mx2,0,z],[mx2,y2,z],[-90.5,19.4,z],[-90.5,0,z],[0,0],[0,1],[1,1],[1,0])}
+   ew.q([mx1,0,zN],[mx1,0,31],[mx1,y1,31],[mx1,y1,zN],[0,0],[1,0],[1,1],[0,1]);
+   const dr=tex(256,64,(x,w,h)=>{x.fillStyle='#e6dcc8';x.fillRect(0,0,w,h);x.fillStyle='#3b3f44';for(let i=0;i<4;i++)x.fillRect(20+i*60,26,26,38);x.fillStyle='rgba(0,0,0,.15)';x.fillRect(0,0,w,4)},1,1);
+   add(g,ew.geo(),std(0xffffff,.85,0,{map:dr,side:T.DoubleSide}));
+   /* rooms at the front of the north part, the VIP boxes with a glass front in the middle */
+   const rm=add(g,mg([box(mx1+.2,zN,mx0,-13,0,4.5)]),cream);
+   add(g,mg([box(mx1,-13,mx0-.7,31,0,7.6)]),cream);
+   add(g,mg([box(mx0-.62,-12,mx0-.56,30,3.4,6.9)]),L(0x2e4a5e,.12,.6,{emissive:0xffd9a0}));
+   add(g,mg([box(mx1+.2,-13.5,mx0-.4,31.5,7.6,7.9)]),std(0x9a9488,.7,.2));
+   /* the dark wall at the back under the roof, and the ochre back block with bands of fins, up to just under the back of the roof */
+   add(g,mg([box(-90.9,zN,-90.3,zS,0,19.4)]),std(0xb3aca1,.85));
+   const ft=tex(128,128,(x,w,h)=>{x.fillStyle='#c4782f';x.fillRect(0,0,w,h);for(let j=0;j<4;j++){x.fillStyle='#e2b46c';x.fillRect(0,j*32+4,w,9);x.fillStyle='rgba(60,30,10,.55)';x.fillRect(0,j*32+13,w,3);x.fillStyle='rgba(40,40,45,.5)';for(let i=0;i<8;i++)x.fillRect(i*16+3,j*32+18,10,10)}},6,1);
+   const bb=add(g,new T.BoxGeometry(14.2,16.4,zS-zN),[std(0xffffff,.85,0,{map:ft}),std(0xffffff,.85,0,{map:ft}),std(0xb9a58b,.9),std(0xb9a58b,.9),std(0xffffff,.85,0,{map:ft}),std(0xffffff,.85,0,{map:ft})],-97.6,8.2,(zN+zS)/2);
+   bb.material[0].map.repeat.set(10,1.25);
+   /* the folded-plate roof: 25 folds running front to back, white on top and dark grey underneath */
+   const NF=25,rf=sheet((s,t)=>{const z=zN-1+s*(zS-zN+2),x=-71+t*(-92+71),w=(s*NF)%1,f=1-Math.abs(2*w-1);return[x,17.6+2*t+f*1.1,z]},NF*2,3).toNonIndexed();rf.computeVertexNormals();
+   const r1=add(g,rf,std(0xe4e6e4,.6,.25,{side:T.FrontSide})),r2=add(g,rf,std(0x575c61,.8,.2,{side:T.BackSide}));r2.castShadow=false;
+   const cl=[];for(let i=0;i<13;i++){const z=zN+2+i*(zS-zN-4)/12;cl.push(bar([-89.2,y2-.5,z],[-89.2,19.2,z],.7,.7),bar([-89.2,19,z],[-72.5,17.4,z],.35,.35))}add(g,mg(cl),std(0x8c9196,.5,.6))}
+  /* four floodlight masts about 48 m tall, their lamp frames turned to the pitch */
+  {const lt=tex(128,64,(x,w,h)=>{x.fillStyle='#2a2d30';x.fillRect(0,0,w,h);x.fillStyle='#f6f1e2';for(let j=0;j<4;j++)for(let i=0;i<8;i++){x.beginPath();x.arc(8+i*16,8+j*16,6,0,TAU);x.fill()}}),
+    mm=std(0x9aa0a4,.45,.7),hm=L(0xffffff,.3,.2,{map:lt,emissive:0xfff2d6,emissiveMap:lt});
+   for(const[x,z]of[[64.7,-84.2],[-64.7,-84.2],[38.3,97.9],[-41.1,102.6]]){const p=add(g,new T.CylinderGeometry(.42,.85,46,12),mm,x,23,z),a=Math.atan2(-x,2.1-z),h=new T.Group();h.position.set(x,47.5,z);h.rotation.y=a;g.add(h);
+    const fr=new T.Mesh(new T.BoxGeometry(9,5.4,.6),mm);fr.rotation.x=.35;fr.castShadow=true;h.add(fr);const lp=new T.Mesh(new T.PlaneGeometry(8.6,5),hm);lp.position.set(0,0,.32);lp.rotation.x=.35;lp.position.y=-.1;h.add(lp);
+    const pl=new T.Mesh(new T.BoxGeometry(5,.2,2.2),mm);pl.position.set(0,-3.6,.6);h.add(pl)}}
+  /* to the north: the courts' fence, the shade beside them, the small five-a-side pitch and low club buildings where the data had tall blocks */
+  {const fz=(X0,Y0,X1,Y1,n)=>{const[a,b]=P(X0,Y0,n),[c,d]=P(X1,Y1,n);return[a,b,c,d]},fe=[],
+    fm=std(0x2c4433,.8,.2,{transparent:true,opacity:.38,depthWrite:false,side:T.DoubleSide}),
+    fence=(x0,z0,x1,z1,h)=>{const q=GB();for(const[a,b,c,d]of[[x0,z0,x1,z0],[x1,z0,x1,z1],[x1,z1,x0,z1],[x0,z1,x0,z0]]){const L2=Math.hypot(c-a,d-b);q.q([a,0,b],[c,0,d],[c,h,d],[a,h,b],[0,0],[L2/2.4,0],[L2/2.4,h/2.4],[0,h/2.4])}const k=add(g,q.geo(),fm);k.castShadow=false;const ps=[];for(const[a,b,c2,d]of[[x0,z0,x1,z0],[x1,z0,x1,z1],[x1,z1,x0,z1],[x0,z1,x0,z0]]){const L2=Math.hypot(c2-a,d-b),n=Math.max(1,Math.round(L2/3));for(let i=0;i<n;i++){const t=i/n;ps.push(bar([a+(c2-a)*t,0,b+(d-b)*t],[a+(c2-a)*t,h,b+(d-b)*t],.08,.08))}ps.push(bar([a,h,b],[c2,h,d],.07,.07))}add(g,mg(ps),std(0x2c4433,.6,.4)).castShadow=false;return k};
+   {const[a,b,c,d]=fz(603,333,872,442,1);fence(a,b,c,d,4)}
+   {const[a,b,c,d]=fz(520,395,570,452,1);fence(a,b,c,d,3.5);const pf=add(g,new T.PlaneGeometry(Math.abs(c-a),Math.abs(d-b)).rotateX(-Math.PI/2),std(0x2f6a39,.95),(a+c)/2,.42,(b+d)/2);pf.castShadow=false}
+   {const[a,b,c,d]=fz(570,338,606,450,1),ps=[];for(const x of[a+.4,c-.4])for(let i=0;i<=4;i++)ps.push(bar([x,0,b+.4+i*(d-b-.8)/4],[x,4,b+.4+i*(d-b-.8)/4],.22,.22));add(g,mg(ps),std(0xd8d4cc,.6,.4));add(g,mg([box(a,b,c,d,4,4.3)]),std(0xefe3c2,.7,.1))}
+   const lo=[];for(const[X0,Y0,X1,Y1,n,h]of[[455,382,520,420,1,4],[470,420,520,450,1,3.4],[355,480,402,520,1,4.2],[897,767,1000,820,1,8],[1080,560,1130,610,1,4],[670,325,830,385,0,8],[850,380,892,440,0,7]]){const[a,b,c,d]=fz(X0,Y0,X1,Y1,n);lo.push(box(a,b,c,d,0,h))}
+   add(g,mg(lo),std(0xe4ddcf,.85));
+   {const[x,z]=P(441,456,1);add(g,new T.CylinderGeometry(3,3,5,16),std(0xeef0ef,.5,.3),x,2.5,z)}
+   {const ac=[];const[a,b,c,d]=fz(670,325,830,385,0);for(let i=0;i<9;i++)ac.push(box(a+4+i*5.2,b+4,a+6.5+i*5.2,b+6.5+(i%3),8,9.4));add(g,mg(ac),std(0xb4b8ba,.6,.3))}
+   /* light poles of the training pitches, where their shadows show on the photograph */
+   for(const[X,Y]of[[858,792],[868,448]]){const[x,z]=P(X,Y,1);add(g,new T.CylinderGeometry(.3,.55,30,10),std(0x9aa0a4,.45,.7),x,15,z);add(g,new T.BoxGeometry(5,3,.5),std(0x2a2d30,.5,.4),x,30.5,z)}}
+  /* the belt of trees inside the curved road round the north and east of the club */
+  try{const K=conoKit({seed:31,cy:4.2,rx:2.4,ry:2.2,fork:1.3,nc:110,cs:1.15,minR:.035,r0:.17}),WM=std(0x8a7a66,.95),pts=[[640,262],[700,248],[760,240],[830,245],[900,262],[960,290],[1010,322],[1050,365],[1080,410],[1100,460],[1118,510],[1135,560],[1160,610],[1185,660],[1210,710]].map(([X,Y])=>P(X,Y,1)),T2=[];
+   for(let i=0;i<pts.length-1;i++){const[a,b]=pts[i],[c,d]=pts[i+1],l=Math.hypot(c-a,d-b);for(let t=0;t<l;t+=8.5)T2.push([a+(c-a)*t/l,b+(d-b)*t/l])}
+   const w=new T.InstancedMesh(K.wood,WM,T2.length),lf=new T.InstancedMesh(K.leaf,cardMat(),T2.length),o=new T.Object3D();
+   T2.forEach(([x,z],i)=>{o.position.set(x,0,z);o.rotation.set(0,i*2.3,0);o.scale.setScalar(1.15+.18*((i*7)%5)/4);o.updateMatrix();w.setMatrixAt(i,o.matrix);lf.setMatrixAt(i,o.matrix)});
+   for(const m of[w,lf]){m.castShadow=true;m.receiveShadow=m===w;g.add(m)}}catch(e){console.warn('qadsia trees',e)}
+ }
+
 };
 const merge=gs=>{const P=[],N=[],Q=[];for(const[g0,c]of gs){const g=g0.index?g0.toNonIndexed():g0,k=C(c);P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);for(let i=0;i<g.attributes.position.count;i++)Q.push(k.r,k.g,k.b)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('color',new T.Float32BufferAttribute(Q,3));return g};
 const bx=(w,h,d,x=0,y=0,z=0)=>new T.BoxGeometry(w,h,d).translate(x,y+h/2,z);
@@ -824,7 +919,7 @@ let palmMt=null;const palmMat=()=>palmMt||(palmMt=patch(new T.MeshStandardMateri
 /* real-building models: GLB files made from photos of each place, listed in models/index.json.
    A model replaces the plain footprint buildings it stands on (its "hide" points). */
 /* plain data boxes under places that are modelled by hand */
-const PHIDE=[[48.003414,29.388039,26],[47.956021, 29.36, 7], [47.955469, 29.359423, 7], [47.953933, 29.358493, 7], [47.954359, 29.35887, 7], [47.957384, 29.360633, 7],[48.097824,29.169918,48],[47.991866,29.377889,26],[47.98662,29.21376,60]];
+const PHIDE=[/* Qadsia club: tall data blocks where the real club buildings are low, and a mosque drawn on the main stand */[48.031735,29.340011,14],[48.031251,29.342343,14],[48.032531,29.341235,12],[48.029778,29.340776,8],[48.029758,29.340027,8],[48.029847,29.340341,8],[48.032231,29.33982,7],[48.030634,29.342048,8],[48.030529,29.342007,5],[48.032968,29.341748,8],[48.003414,29.388039,26],[47.956021, 29.36, 7], [47.955469, 29.359423, 7], [47.953933, 29.358493, 7], [47.954359, 29.35887, 7], [47.957384, 29.360633, 7],[48.097824,29.169918,48],[47.991866,29.377889,26],[47.98662,29.21376,60]];
 let HIDE=[],MINE=[],OCC=[];const NOG=new Set();
 /* your saved home and work: the real building at each spot gets a gold band, so you can pick it out */
 /* the front of your own home, from your photo: white steel carport over a paved front, bamboo gates and fence, green-covered wall, big trees behind */
