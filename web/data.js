@@ -27,6 +27,7 @@ const AD=/\d{8}|\d{4}[ -]\d{4}|نقل عفش|شراء ال?[اأ]ثاث|ال?[ا
 const PARK=/حديق|منتز|حدائق|حدايق|\bparks?\b(?! tower)|garden|ممش|بارك|zoo|واح|playground|oasis|lake|بحيرة|reserve|محمية|مزرع|farm|لاند|land|walk|ساحة|square|مشتل|نافور|fountain|resort|زهور|green|corniche|كورنيش|boulevard|magic planet|future kid|خضرا/i;
 const TOOTH=/[اأ]سنان|dental|dent|teeth|smile|ابتسام|ortho(dont)|مختبر|laborat|\blabs?\b|بيطر|\bvet|animal|pharm|صيدل|optic|نظار|جناح|ward|\bW\d|عمليات|مشرح|laser|ليزر|تجميل|beauty|spa\b|cosmetic|masjid|مسجد|كوفي|coffee|PCR|company|medical devices|equipment/i;
 const fixPlaces=()=>{const out=[];for(const p of K.P){const t=p.n+' '+p.e;if(!p.n.trim()||AD.test(p.n))continue;
+  /* places named after Kuwait airport that stand far from it, like one inside the old Ahmadi souq */if(/مطار|airport/i.test(t)&&!/^طريق|hotel|فندق|\bway\b/i.test(t)&&K.dist(p.x,p.y,47.975,29.245)>6500)continue;
   if(p.c===6||p.c===23){if(p.r<3&&/مستشف|hospital|حوادث/i.test(t)&&!/عبد ?ال?الله|abdull|clinic of/i.test(t)){const h=HOSP.find(h=>h[0].test(t));if(h&&K.dist(p.x,p.y,h[1],h[2])>2300)continue}}
   if(p.c===13&&p.r<10&&!PARK.test(t))p.c=22;
   if(p.c===8&&/مستشف|hospital/i.test(t))p.c=6;
