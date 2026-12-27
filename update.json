@@ -1,5 +1,5 @@
 {
- "v": "10.0.27",
+ "v": "10.0.28",
  "minApk": 60,
  "files": {
   "cars.js": "0fcb4f51cd43847349197d3a83d73dedf59afcd0a7d007281d3753561431396a",
@@ -110,7 +110,7 @@
   "data/car-van.glb": "cad972295e0502acc2d4f549975303208043eb7b99b1991b8798ecac1e691fc6",
   "data/cars-lite.glb": "62389971aa93b88da7bef198dbcc4f4f3e6080bbdb5d77f00714f9e93260ab8b",
   "data/spots.json": "80217769fd2e14d8d6d143bbf96911adba54391e0516ef6060420d09a2b9bb5c",
-  "data/car-patrol.glb": "6596a655830ede6ac7fc1af56f41ec69eb80728797c841b9ac1662e27ce2b0ff"
+  "data/car-patrol.glb": "926dcdd1f23d75da231f13cd9a5872f8a5f98f602e6e40de4af0823bdc354dad"
  },
  "apk": {
   "code": 60,
