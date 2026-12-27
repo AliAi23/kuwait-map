@@ -3,6 +3,12 @@ window.City=(()=>{
 const T=window.THREE,M0=1/(40030173*Math.cos(29.3*Math.PI/180)),mx=l=>(l+180)/360,my=l=>(1-Math.asinh(Math.tan(l*Math.PI/180))/Math.PI)/2;
 /* every lit material passes through here when it is built, whatever else it adds itself, so light effects are written once */
 const FXI=[];{const P=T.Material.prototype,no=()=>{};Object.defineProperty(P,'onBeforeCompile',{configurable:true,get(){const o=this._obc||no;if(!this.isMeshStandardMaterial)return o;const m=this;return m._obw&&m._obw.o===o?m._obw:(m._obw=Object.assign((s,r)=>{o.call(m,s,r);if(s._fx)return;s._fx=1;for(const f of FXI)f(s,m)},{o}))},set(f){this._obc=f}});P.customProgramCacheKey=function(){return(this._obc||'std').toString()+(this.userData.fx||'')}}
+{const K=T.ShaderChunk,b0='bool frustumTest = inFrustum && shadowCoord.z <= 1.0;';if(K.shadowmap_pars_fragment.includes('sampler2DShadow shadowMap')&&K.shadowmap_pars_fragment.includes(b0))K.shadowmap_pars_fragment=K.shadowmap_pars_fragment.replace(b0,b0+`
+ /* soft sun shadows for three.js r188 (its shadow map can only be compared, not read): 16 hardware-filtered taps on a turning disc, wider for the far map */
+ if(frustumTest&&shadowRadius<0.){float k=-shadowRadius,tx=1./shadowMapSize.x,w=clamp(k*60.,2.,22.)*tx,s=0.;
+  float an=6.2832*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));vec2 r=vec2(cos(an),sin(an));mat2 M=mat2(r.x,r.y,-r.y,r.x);
+  for(int i=0;i<16;i++){float t=(float(i)+.5)/16.,q=float(i)*2.39996;vec2 o=M*vec2(cos(q),sin(q))*sqrt(t)*w;s+=texture(shadowMap,vec3(shadowCoord.xy+o,shadowCoord.z));}
+  return mix(1.,s/16.,shadowIntensity);}`)}
 {const K=T.ShaderChunk,a='vec2 texelSize = vec2( 1.0 ) / shadowMapSize;\n\t\t\tfloat dx = texelSize.x;';if(K.shadowmap_pars_fragment.includes(a))K.shadowmap_pars_fragment=K.shadowmap_pars_fragment.replace('bool frustumTest = inFrustum && shadowCoord.z <= 1.0;',`bool frustumTest = inFrustum && shadowCoord.z <= 1.0;
  if(frustumTest&&shadowRadius<0.){float k=-shadowRadius,tx=1./shadowMapSize.x,z=shadowCoord.z,w=clamp(k*.006,tx*2.,tx*26.),bz=0.,bn=0.;
   float an=6.2832*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));vec2 r=vec2(cos(an),sin(an));mat2 M=mat2(r.x,r.y,-r.y,r.x);
