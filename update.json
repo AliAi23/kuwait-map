@@ -1,10 +1,10 @@
 {
- "v": "10.0.29",
+ "v": "10.0.30",
  "minApk": 60,
  "files": {
   "cars.js": "0fcb4f51cd43847349197d3a83d73dedf59afcd0a7d007281d3753561431396a",
   "app.js": "7f4b67a6d8ba58eec5d0bde1b95cc5775eaa470a79e5018002c86d46718d432f",
-  "city.js": "1d3cafa8f9ee9da1dee8aaa0e3129b45a8ab5be0ec83c8d50e320295b76d47d1",
+  "city.js": "e73269469d794a838f01ac0288792fbebe5c3e42c23eaa62ed5c544f2d7e7f91",
   "index.html": "3a0c60289e1c734cf56e957fb2c09a494b5667c67cb7a43c8ab68bce7a6a9f2d",
   "native.js": "fe08f24961d90022b0548df576e64c3fb0d580771410c1aff8443a1936c2c8b6",
   "data.js": "e3d05adf6c79f02a68f66eec97fb170be26179192fde52abfe8484321e5be525",
@@ -112,7 +112,8 @@
   "data/spots.json": "80217769fd2e14d8d6d143bbf96911adba54391e0516ef6060420d09a2b9bb5c",
   "data/car-patrol.glb": "926dcdd1f23d75da231f13cd9a5872f8a5f98f602e6e40de4af0823bdc354dad",
   "data/tex-agg.jpg": "e0dd18ba65b9ac11c21bab52b7fead5a0574902b0ec374ba33775e716136125d",
-  "data/tex-plaster.jpg": "8520bf9f6480b16590208abd825bf29f15005b8060b082aa24e92c9017203c8f"
+  "data/tex-plaster.jpg": "8520bf9f6480b16590208abd825bf29f15005b8060b082aa24e92c9017203c8f",
+  "data/tex-sand.jpg": "943a9da446802137fe27192c9ce1aa2f500eb9d2c4992889dbe040541fdb45fe"
  },
  "apk": {
   "code": 60,
