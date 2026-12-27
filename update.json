@@ -1,9 +1,9 @@
 {
- "v": "10.0.26",
+ "v": "10.0.27",
  "minApk": 60,
  "files": {
   "cars.js": "0fcb4f51cd43847349197d3a83d73dedf59afcd0a7d007281d3753561431396a",
-  "app.js": "52b3e49dc7fe0475e6b95578353a925cf8eb41f12e537cf86b0f0437de36c5ec",
+  "app.js": "9a9a658811c466cf168e41f88aeba713eb693f08d7bde5cfa9c1b0b5ef167c48",
   "city.js": "bc4908c4496047cfead6a17cd424a7416332b5526f986433dd6ebabb0faf5e5e",
   "index.html": "2c362304c8eaa61eda4cf373316fc87712486c2d8e7cb4c5ce2b05932e34cbe5",
   "native.js": "fe08f24961d90022b0548df576e64c3fb0d580771410c1aff8443a1936c2c8b6",
@@ -110,7 +110,7 @@
   "data/car-van.glb": "cad972295e0502acc2d4f549975303208043eb7b99b1991b8798ecac1e691fc6",
   "data/cars-lite.glb": "62389971aa93b88da7bef198dbcc4f4f3e6080bbdb5d77f00714f9e93260ab8b",
   "data/spots.json": "80217769fd2e14d8d6d143bbf96911adba54391e0516ef6060420d09a2b9bb5c",
-  "data/car-patrol.glb": "a0bee948df4a69c6f5cbf8f80d1c801e47f6251b1d30cf2a59caab621ea6ce88"
+  "data/car-patrol.glb": "6596a655830ede6ac7fc1af56f41ec69eb80728797c841b9ac1662e27ce2b0ff"
  },
  "apk": {
   "code": 60,
