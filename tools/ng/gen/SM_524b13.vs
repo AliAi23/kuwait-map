@@ -1,0 +1,1 @@
+varying vec2 u;void main(){u=uv;vec4 p=viewMatrix*modelMatrix*instanceMatrix*vec4(2.5,9.75,0.,1.);float d=length(p.xyz);vec3 f=normalize(p.xyz),r=normalize(cross(f,vec3(0.,1.,0.))),q=cross(r,f);float s=2.6+min(d*.012,5.);p.xyz+=(r*position.x+q*position.y)*s;gl_Position=projectionMatrix*p;}

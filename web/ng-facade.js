@@ -27,15 +27,15 @@ const vFd = X.vFd;
 
 const nmTurn = Fn( ( [ N, pos, v_uv, m ] ) => {
 
-	const q0 = dFdx( pos ).toVar();
-	const q1 = dFdy( pos ).toVar();
-	const a = dFdx( v_uv ).toVar();
-	const b = dFdy( v_uv ).toVar();
-	const p = cross( q1, N ).toVar();
-	const q = cross( N, q0 ).toVar();
-	const T = p.mul( a.x ).add( q.mul( b.x ) ).toVar();
-	const B = p.mul( a.y ).add( q.mul( b.y ) ).toVar();
-	const d = max( dot( T, T ), dot( B, B ) ).toVar();
+	const q0 = dFdx( pos ).toVar(); q0.assign(q0);
+	const q1 = dFdy( pos ).toVar(); q1.assign(q1);
+	const a = dFdx( v_uv ).toVar(); a.assign(a);
+	const b = dFdy( v_uv ).toVar(); b.assign(b);
+	const p = cross( q1, N ).toVar(); p.assign(p);
+	const q = cross( N, q0 ).toVar(); q.assign(q);
+	const T = p.mul( a.x ).add( q.mul( b.x ) ).toVar(); T.assign(T);
+	const B = p.mul( a.y ).add( q.mul( b.y ) ).toVar(); B.assign(B);
+	const d = max( dot( T, T ), dot( B, B ) ).toVar(); d.assign(d);
 
 	return select( d.lessThanEqual( 0. ), N, normalize( N.add( T.mul( m.x ).add( B.mul( m.y ) ).mul( inverseSqrt( d ) ) ) ) );
 
@@ -66,8 +66,8 @@ const h2 = Fn( ( [ p ] ) => {
 
 const dn = Fn( ( [ p ] ) => {
 
-	const i = floor( p ).toVar();
-	const f = fract( p ).toVar();
+	const i = floor( p ).toVar(); i.assign(i);
+	const f = fract( p ).toVar(); f.assign(f);
 	f.assign( f.mul( f ).mul( sub( 3., mul( 2., f ) ) ) );
 
 	return mix( mix( h2( i ), h2( i.add( vec2( 1., 0. ) ) ), f.x ), mix( h2( i.add( vec2( 0., 1. ) ) ), h2( i.add( vec2( 1., 1. ) ) ), f.x ), f.y );
@@ -82,8 +82,8 @@ const bx = Fn( ( [ g, b, e ] ) => {
 
 const opn = Fn( ( [ g, r, e, ar, cs ] ) => {
 
-	const x = g.x.sub( r.x.add( r.y ).mul( .5 ) ).div( max( .001, r.y.sub( r.x ).mul( .5 ) ) ).toVar();
-	const top = r.w.sub( ar.mul( sub( 1., sqrt( max( 0., sub( 1., min( 1., x.mul( x ) ) ) ) ) ) ).mul( r.y.sub( r.x ) ).mul( .5 ).mul( cs.x ).div( cs.y ) ).toVar();
+	const x = g.x.sub( r.x.add( r.y ).mul( .5 ) ).div( max( .001, r.y.sub( r.x ).mul( .5 ) ) ).toVar(); x.assign(x);
+	const top = r.w.sub( ar.mul( sub( 1., sqrt( max( 0., sub( 1., min( 1., x.mul( x ) ) ) ) ) ) ).mul( r.y.sub( r.x ) ).mul( .5 ).mul( cs.x ).div( cs.y ) ).toVar(); top.assign(top);
 
 	return bx( g, vec4( r.xyz, top ), e );
 
@@ -91,7 +91,7 @@ const opn = Fn( ( [ g, r, e, ar, cs ] ) => {
 
 const hpal = Fn( ( [ s ] ) => {
 
-	const i = int( s.mul( 9.99 ) ).toVar();
+	const i = int( s.mul( 9.99 ) ).toVar(); i.assign(i);
 
 	If( i.equal( 0 ), () => {
 
@@ -153,7 +153,7 @@ const hpal = Fn( ( [ s ] ) => {
 
 const pal = Fn( ( [ k, s ] ) => {
 
-	const i = int( s.mul( 7.99 ) ).toVar();
+	const i = int( s.mul( 7.99 ) ).toVar(); i.assign(i);
 
 	If( k.greaterThan( 14.5 ), () => {
 
@@ -274,10 +274,11 @@ const pal = Fn( ( [ k, s ] ) => {
 }, { k: 'float', s: 'float', return: 'vec3' } );
 
 const colorMain = Fn( ( [] ) => {
+	nQ.assign(nQ);gC.assign(gC);gS.assign(gS);gF.assign(gF);gI.assign(gI);sgn.assign(sgn);w.assign(w);wn.assign(wn);lt.assign(lt);gm.assign(gm);
 
 	If( uCut.w.greaterThan( 0. ).and( vFd.lessThan( uCut.w ) ), () => {
 
-		const q = length( fragCoord.sub( uCut.xy ).div( vec2( 1., 1.5 ) ) ).div( uCut.z ).toVar();
+		const q = length( fragCoord.sub( uCut.xy ).div( vec2( 1., 1.5 ) ) ).div( uCut.z ).toVar(); q.assign(q);
 
 		If( q.lessThan( 1. ).and( fract( dot( floor( fragCoord ), vec2( .75487766, .56984029 ) ) ).greaterThan( smoothstep( .55, 1., q ).add( .12 ) ) ), () => {
 
@@ -287,36 +288,36 @@ const colorMain = Fn( ( [] ) => {
 
 	} );
 
-	const kd = floor( vD.y.mul( 16. ).add( .5 ) ).toVar();
-	const sd = vD.x.toVar();
-	const part = vD.z.toVar();
-	const base = pal( kd, vD.w ).toVar();
-	const u = vU.x.toVar();
-	const y = vU.y.toVar();
-	const H = vU.z.toVar();
+	const kd = floor( vD.y.mul( 16. ).add( .5 ) ).toVar(); kd.assign(kd);
+	const sd = vD.x.toVar(); sd.assign(sd);
+	const part = vD.z.toVar(); part.assign(part);
+	const base = pal( kd, vD.w ).toVar(); base.assign(base);
+	const u = vU.x.toVar(); u.assign(u);
+	const y = vU.y.toVar(); y.assign(y);
+	const H = vU.z.toVar(); H.assign(H);
 
 	If( part.lessThan( .25 ).and( kd.lessThan( 2.5 ).or( kd.greaterThan( 8.5 ).and( kd.lessThan( 12.5 ) ) ).or( kd.greaterThan( 14.5 ) ) ), () => {
 
-		const ins = step( 8.5, kd ).mul( step( kd, 11.5 ) ).toVar();
-		const isH = max( sub( 1., step( .5, kd ) ), step( 14.5, kd ) ).toVar();
-		const isT = max( step( 1.5, kd ).mul( step( kd, 2.5 ) ), step( 11.5, kd ).mul( step( kd, 12.5 ) ) ).toVar();
-		const isA = sub( 1., isH ).sub( isT ).toVar();
-		const bw = select( isH.greaterThan( .5 ), 3.5, select( isA.greaterThan( .5 ), 3.1, 1.7 ) ).toVar();
-		const fhn = select( isH.greaterThan( .5 ), 3.9, select( isA.greaterThan( .5 ), select( ins.greaterThan( .5 ), 3.9, 3.3 ), 3.9 ) ).toVar();
-		const par = select( kd.greaterThan( 14.5 ), .02, 1. ).toVar();
-		const nf = max( 1., floor( H.sub( par ).div( fhn ).add( .5 ) ) ).toVar();
-		const fh = H.sub( par ).div( nf ).toVar();
-		const cs = vec2( bw, fh ).toVar();
-		const cc = vec2( u, y.div( fh ) ).toVar();
-		const g = fract( cc ).toVar();
-		const fw = fwidth( cc ).toVar();
-		const e = fw.mul( .6 ).add( .003 ).toVar();
-		const col = floor( cc.x ).toVar();
-		const fl = floor( cc.y.add( .001 ) ).toVar();
-		const far = smoothstep( .3, .95, max( fw.x, fw.y ) ).toVar();
-		const um = u.mul( bw ).toVar();
-		const vv = normalize( vViewPosition ).toVar();
-		const nn = normalize( vNormal ).toVar();
+		const ins = step( 8.5, kd ).mul( step( kd, 11.5 ) ).toVar(); ins.assign(ins);
+		const isH = max( sub( 1., step( .5, kd ) ), step( 14.5, kd ) ).toVar(); isH.assign(isH);
+		const isT = max( step( 1.5, kd ).mul( step( kd, 2.5 ) ), step( 11.5, kd ).mul( step( kd, 12.5 ) ) ).toVar(); isT.assign(isT);
+		const isA = sub( 1., isH ).sub( isT ).toVar(); isA.assign(isA);
+		const bw = select( isH.greaterThan( .5 ), 3.5, select( isA.greaterThan( .5 ), 3.1, 1.7 ) ).toVar(); bw.assign(bw);
+		const fhn = select( isH.greaterThan( .5 ), 3.9, select( isA.greaterThan( .5 ), select( ins.greaterThan( .5 ), 3.9, 3.3 ), 3.9 ) ).toVar(); fhn.assign(fhn);
+		const par = select( kd.greaterThan( 14.5 ), .02, 1. ).toVar(); par.assign(par);
+		const nf = max( 1., floor( H.sub( par ).div( fhn ).add( .5 ) ) ).toVar(); nf.assign(nf);
+		const fh = H.sub( par ).div( nf ).toVar(); fh.assign(fh);
+		const cs = vec2( bw, fh ).toVar(); cs.assign(cs);
+		const cc = vec2( u, y.div( fh ) ).toVar(); cc.assign(cc);
+		const g = fract( cc ).toVar(); g.assign(g);
+		const fw = fwidth( cc ).toVar(); fw.assign(fw);
+		const e = fw.mul( .6 ).add( .003 ).toVar(); e.assign(e);
+		const col = floor( cc.x ).toVar(); col.assign(col);
+		const fl = floor( cc.y.add( .001 ) ).toVar(); fl.assign(fl);
+		const far = smoothstep( .3, .95, max( fw.x, fw.y ) ).toVar(); far.assign(far);
+		const um = u.mul( bw ).toVar(); um.assign(um);
+		const vv = normalize( vViewPosition ).toVar(); vv.assign(vv);
+		const nn = normalize( vNormal ).toVar(); nn.assign(nn);
 
 		If( dot( nn, vv ).lessThan( 0. ), () => {
 
@@ -324,28 +325,28 @@ const colorMain = Fn( ( [] ) => {
 
 		} );
 
-		const tt = vec3( nn.z.negate(), 0., nn.x ).toVar();
-		const d = vec3( dot( vv, tt ).negate(), vv.y.negate(), max( .12, dot( vv, nn ) ) ).toVar();
-		const sn = vec3( dot( uSunD, tt ), uSunD.y, dot( uSunD, nn ) ).toVar();
-		const st = h1( sd.add( .37 ) ).toVar();
-		const cr = h1( col.mul( .731 ).add( sd.mul( 5. ) ) ).toVar();
-		const fr = h2( vec2( col, fl ).add( sd.mul( 17. ) ) ).toVar();
-		const roof = step( H.sub( par ), y ).toVar();
-		const r = vec4( .3, .7, .24, .78 ).toVar();
-		const D = float( .28 ).toVar();
-		const ar = float( 0. ).toVar();
-		const on = float( 1. ).toVar();
-		const av = float( .2 ).toVar();
-		const v_mul = float( 1. ).toVar();
-		const sur = float( 0. ).toVar();
-		const bal = float( 0. ).toVar();
-		const shop = float( 0. ).toVar();
-		const frm = vec3( .88, .87, .84 ).toVar();
-		const pan = vec3( .45 ).toVar();
-		const pm = float( 0. ).toVar();
+		const tt = vec3( nn.z.negate(), 0., nn.x ).toVar(); tt.assign(tt);
+		const d = vec3( dot( vv, tt ).negate(), vv.y.negate(), max( .12, dot( vv, nn ) ) ).toVar(); d.assign(d);
+		const sn = vec3( dot( uSunD, tt ), uSunD.y, dot( uSunD, nn ) ).toVar(); sn.assign(sn);
+		const st = h1( sd.add( .37 ) ).toVar(); st.assign(st);
+		const cr = h1( col.mul( .731 ).add( sd.mul( 5. ) ) ).toVar(); cr.assign(cr);
+		const fr = h2( vec2( col, fl ).add( sd.mul( 17. ) ) ).toVar(); fr.assign(fr);
+		const roof = step( H.sub( par ), y ).toVar(); roof.assign(roof);
+		const r = vec4( .3, .7, .24, .78 ).toVar(); r.assign(r);
+		const D = float( .28 ).toVar(); D.assign(D);
+		const ar = float( 0. ).toVar(); ar.assign(ar);
+		const on = float( 1. ).toVar(); on.assign(on);
+		const av = float( .2 ).toVar(); av.assign(av);
+		const v_mul = float( 1. ).toVar(); v_mul.assign(v_mul);
+		const sur = float( 0. ).toVar(); sur.assign(sur);
+		const bal = float( 0. ).toVar(); bal.assign(bal);
+		const shop = float( 0. ).toVar(); shop.assign(shop);
+		const frm = vec3( .88, .87, .84 ).toVar(); frm.assign(frm);
+		const pan = vec3( .45 ).toVar(); pan.assign(pan);
+		const pm = float( 0. ).toVar(); pm.assign(pm);
 		base.assign( select( isT.greaterThan( .5 ), pal( 2., vD.w ), hpal( vD.w ) ) );
-		const crs = float( 0. ).toVar();
-		const stn = float( 0. ).toVar();
+		const crs = float( 0. ).toVar(); crs.assign(crs);
+		const stn = float( 0. ).toVar(); stn.assign(stn);
 
 		If( isH.greaterThan( .5 ), () => {
 
@@ -399,7 +400,7 @@ const colorMain = Fn( ( [] ) => {
 		} ).ElseIf( isA.greaterThan( .5 ), () => {
 
 			bal.assign( step( .66, h1( mod( col, 5. ).mul( .37 ).add( sd.mul( 3. ) ) ) ) );
-			const as = floor( st.mul( 4. ) ).toVar();
+			const as = floor( st.mul( 4. ) ).toVar(); as.assign(as);
 
 			If( as.lessThan( .5 ), () => {
 
@@ -449,7 +450,7 @@ const colorMain = Fn( ( [] ) => {
 
 					r.assign( vec4( .03, .97, .3, .82 ) );
 					frm.assign( vec3( .45, .48, .5 ) );
-					const ap = step( fract( u.div( 8. ).add( h1( sd ) ) ), .125 ).toVar();
+					const ap = step( fract( u.div( 8. ).add( h1( sd ) ) ), .125 ).toVar(); ap.assign(ap);
 					base.assign( mix( base, mix( vec3( .12, .36, .46 ), vec3( .16, .42, .30 ), step( .5, h1( sd.add( .4 ) ) ) ), ap ) );
 					on.assign( sub( 1., ap ) );
 					av.assign( .45 );
@@ -494,7 +495,7 @@ const colorMain = Fn( ( [] ) => {
 
 		} ).Else( () => {
 
-			const ts = floor( st.mul( 5. ) ).toVar();
+			const ts = floor( st.mul( 5. ) ).toVar(); ts.assign(ts);
 			gm.assign( 1. );
 			frm.assign( vec3( .52, .54, .55 ) );
 
@@ -528,7 +529,7 @@ const colorMain = Fn( ( [] ) => {
 
 			} ).Else( () => {
 
-				const ct = step( .38, fract( u.div( 9. ).add( h1( sd ) ) ) ).toVar();
+				const ct = step( .38, fract( u.div( 9. ).add( h1( sd ) ) ) ).toVar(); ct.assign(ct);
 				r.assign( select( ct.greaterThan( .5 ), vec4( .03, .97, .14, .985 ), vec4( .26, .74, .2, .84 ) ) );
 				D.assign( select( ct.greaterThan( .5 ), .12, .45 ) );
 				base.assign( select( ct.greaterThan( .5 ), vec3( .12, .21, .26 ), mix( vec3( .70, .64, .55 ), vec3( .56, .52, .47 ), vD.w ) ) );
@@ -554,12 +555,12 @@ const colorMain = Fn( ( [] ) => {
 
 		} );
 
-		const lit = float( 1. ).toVar();
+		const lit = float( 1. ).toVar(); lit.assign(lit);
 
 		If( far.lessThan( .97 ), () => {
 
-			const bk = vec2( um.mul( .8 ).add( floor( y.mul( 2. ) ).mul( .5 ) ), y.mul( 2. ) ).toVar();
-			const bf = sub( 1., smoothstep( .15, .6, max( fwidth( bk.x ), fwidth( bk.y ) ) ) ).toVar();
+			const bk = vec2( um.mul( .8 ).add( floor( y.mul( 2. ) ).mul( .5 ) ), y.mul( 2. ) ).toVar(); bk.assign(bk);
+			const bf = sub( 1., smoothstep( .15, .6, max( fwidth( bk.x ), fwidth( bk.y ) ) ) ).toVar(); bf.assign(bf);
 
 			If( isT.lessThan( .5 ), () => {
 
@@ -570,7 +571,7 @@ const colorMain = Fn( ( [] ) => {
 
 			nQ.assign( vec3( um.mul( .8 ), y, stn.mul( sub( 1., isT ) ) ) );
 			base.mulAssign( add( .955, mul( .07, h2( floor( vec2( um.mul( .33 ), y.mul( .5 ) ) ).add( sd.mul( 3. ) ) ) ).mul( sub( 1., far ) ) ) );
-			const edg = sub( 1., far ).toVar();
+			const edg = sub( 1., far ).toVar(); edg.assign(edg);
 
 			If( pm.greaterThan( .5 ), () => {
 
@@ -586,39 +587,39 @@ const colorMain = Fn( ( [] ) => {
 
 			If( sur.greaterThan( .5 ), () => {
 
-				const q = vec4( r.x.sub( .05 ), r.y.add( .05 ), r.z.sub( .05 ), r.w.add( .05 ) ).toVar();
+				const q = vec4( r.x.sub( .05 ), r.y.add( .05 ), r.z.sub( .05 ), r.w.add( .05 ) ).toVar(); q.assign(q);
 				base.assign( mix( base, min( vec3( .95 ), base.mul( 1.28 ).add( .05 ) ), opn( g, q, e, ar, cs ).mul( on ).mul( edg ).mul( sub( 1., roof ) ) ) );
 				base.mulAssign( sub( 1., mul( .35, bx( g, vec4( r.x.sub( .05 ), r.y.add( .05 ), r.z.sub( .085 ), r.z.sub( .05 ) ), e ) ).mul( on ).mul( edg ).mul( sub( 1., roof ) ) ) );
 
 			} );
 
-			const m0 = opn( g, r, e, ar, cs ).mul( on ).mul( sub( 1., roof ) ).toVar();
-			const sh = D.mul( d.xy ).div( d.z ).div( cs ).toVar();
-			const g2 = g.add( sh ).toVar();
-			const in2 = opn( g2, r, e, ar, cs ).toVar();
-			const g3 = g2.add( D.mul( sn.xy ).div( max( .05, sn.z ) ).div( cs ) ).toVar();
+			const m0 = opn( g, r, e, ar, cs ).mul( on ).mul( sub( 1., roof ) ).toVar(); m0.assign(m0);
+			const sh = D.mul( d.xy ).div( d.z ).div( cs ).toVar(); sh.assign(sh);
+			const g2 = g.add( sh ).toVar(); g2.assign(g2);
+			const in2 = opn( g2, r, e, ar, cs ).toVar(); in2.assign(in2);
+			const g3 = g2.add( D.mul( sn.xy ).div( max( .05, sn.z ) ).div( cs ) ).toVar(); g3.assign(g3);
 			lit.assign( select( sn.z.greaterThan( .02 ), opn( g3, r, e.mul( 1.5 ).add( .01 ), ar, cs ), 0. ) );
-			const rev = m0.mul( sub( 1., in2 ) ).mul( edg ).toVar();
-			const rc = base.mul( select( g2.x.lessThan( r.x ).or( g2.x.greaterThan( r.y ) ), .62, select( g2.y.greaterThan( r.w ), .34, .95 ) ) ).toVar();
+			const rev = m0.mul( sub( 1., in2 ) ).mul( edg ).toVar(); rev.assign(rev);
+			const rc = base.mul( select( g2.x.lessThan( r.x ).or( g2.x.greaterThan( r.y ) ), .62, select( g2.y.greaterThan( r.w ), .34, .95 ) ) ).toVar(); rc.assign(rc);
 
 			If( bal.greaterThan( .5 ), () => {
 
-				const door = bx( g2, vec4( .2, .8, .0, .86 ), e ).mul( in2 ).toVar();
-				const sd2 = mix( .42, 1., lit ).toVar();
-				const bk2 = base.mul( .92 ).mul( sd2 ).toVar();
+				const door = bx( g2, vec4( .2, .8, .0, .86 ), e ).mul( in2 ).toVar(); door.assign(door);
+				const sd2 = mix( .42, 1., lit ).toVar(); sd2.assign(sd2);
+				const bk2 = base.mul( .92 ).mul( sd2 ).toVar(); bk2.assign(bk2);
 				w.assign( m0.mul( door ) );
-				const mu = step( abs( g2.x.sub( .5 ) ), .015 ).toVar();
+				const mu = step( abs( g2.x.sub( .5 ) ), .015 ).toVar(); mu.assign(mu);
 				base.assign( mix( base, mix( rc.mul( .8 ), bk2, in2 ), m0.mul( edg ) ) );
 				w.mulAssign( sub( 1., mu ) );
 				base.mulAssign( sub( 1., mul( .12, edg ).mul( step( r.z.sub( .05 ), g.y ) ).mul( step( g.y, r.z ) ) ) );
-				const rl = step( .5, cr ).toVar();
+				const rl = step( .5, cr ).toVar(); rl.assign(rl);
 				base.assign( mix( base, vec3( .25, .33, .36 ), rl.mul( bx( g, vec4( .07, .93, .05, .3 ), e ) ).mul( edg ).mul( .8 ) ) );
 
 			} ).Else( () => {
 
-				const p = g2.sub( r.xz ).div( r.yw.sub( r.xz ) ).toVar();
-				const pw = div( .055, r.yw.sub( r.xz ).mul( cs ) ).toVar();
-				const fm = float( 0. ).toVar();
+				const p = g2.sub( r.xz ).div( r.yw.sub( r.xz ) ).toVar(); p.assign(p);
+				const pw = div( .055, r.yw.sub( r.xz ).mul( cs ) ).toVar(); pw.assign(pw);
+				const fm = float( 0. ).toVar(); fm.assign(fm);
 
 				If( isT.lessThan( .5 ).or( r.x.greaterThan( .1 ) ), () => {
 
@@ -668,7 +669,7 @@ const colorMain = Fn( ( [] ) => {
 
 			If( isA.greaterThan( .5 ).and( bal.lessThan( .5 ) ).and( shop.lessThan( .5 ) ).and( st.greaterThan( .2 ) ).and( ins.lessThan( .5 ) ), () => {
 
-				const ac = bx( g, vec4( .36, .62, .1, .24 ), e ).mul( step( .52, fr ) ).mul( edg ).mul( sub( 1., roof ) ).toVar();
+				const ac = bx( g, vec4( .36, .62, .1, .24 ), e ).mul( step( .52, fr ) ).mul( edg ).mul( sub( 1., roof ) ).toVar(); ac.assign(ac);
 				base.assign( mix( base, vec3( .70, .71, .70 ).mul( sub( 1., mul( .35, step( .5, fract( g.x.mul( 46. ) ) ) ) ) ), ac ) );
 				base.mulAssign( sub( 1., mul( .25, bx( g, vec4( .38, .65, .05, .1 ), e ) ).mul( step( .52, fr ) ).mul( edg ) ) );
 
@@ -676,11 +677,11 @@ const colorMain = Fn( ( [] ) => {
 
 			If( shop.greaterThan( .5 ).and( shop.lessThan( 1.5 ) ), () => {
 
-				const sg = step( .74, g.y ).mul( step( g.y, .95 ) ).toVar();
-				const bid = floor( u.div( 3. ).add( h1( sd ).mul( 3. ) ) ).toVar();
-				const sc = h1( bid.mul( 1.7 ).add( sd.mul( 9. ) ) ).toVar();
-				const sco = select( sc.lessThan( .17 ), vec3( .62, .07, .07 ), select( sc.lessThan( .34 ), vec3( .05, .25, .50 ), select( sc.lessThan( .5 ), vec3( .05, .38, .24 ), select( sc.lessThan( .67 ), vec3( .86, .62, .10 ), select( sc.lessThan( .84 ), vec3( .90, .89, .86 ), vec3( .13, .12, .12 ) ) ) ) ) ).toVar();
-				const tx = step( .82, g.y ).mul( step( g.y, .9 ) ).mul( step( .2, fract( u.div( 3. ).add( h1( sd ).mul( 3. ) ) ) ) ).mul( step( fract( u.div( 3. ).add( h1( sd ).mul( 3. ) ) ), .8 ) ).mul( step( .38, h2( floor( vec2( u.mul( 9. ), 0. ) ).add( sd ) ) ) ).toVar();
+				const sg = step( .74, g.y ).mul( step( g.y, .95 ) ).toVar(); sg.assign(sg);
+				const bid = floor( u.div( 3. ).add( h1( sd ).mul( 3. ) ) ).toVar(); bid.assign(bid);
+				const sc = h1( bid.mul( 1.7 ).add( sd.mul( 9. ) ) ).toVar(); sc.assign(sc);
+				const sco = select( sc.lessThan( .17 ), vec3( .62, .07, .07 ), select( sc.lessThan( .34 ), vec3( .05, .25, .50 ), select( sc.lessThan( .5 ), vec3( .05, .38, .24 ), select( sc.lessThan( .67 ), vec3( .86, .62, .10 ), select( sc.lessThan( .84 ), vec3( .90, .89, .86 ), vec3( .13, .12, .12 ) ) ) ) ) ).toVar(); sco.assign(sco);
+				const tx = step( .82, g.y ).mul( step( g.y, .9 ) ).mul( step( .2, fract( u.div( 3. ).add( h1( sd ).mul( 3. ) ) ) ) ).mul( step( fract( u.div( 3. ).add( h1( sd ).mul( 3. ) ) ), .8 ) ).mul( step( .38, h2( floor( vec2( u.mul( 9. ), 0. ) ).add( sd ) ) ) ).toVar(); tx.assign(tx);
 				base.assign( mix( base, mix( sco, select( sc.greaterThan( .5 ).and( sc.lessThan( .84 ) ), vec3( .1 ), vec3( .95 ) ), tx.mul( edg ) ), sg ) );
 				sgn.assign( sg );
 
@@ -688,7 +689,7 @@ const colorMain = Fn( ( [] ) => {
 
 		} );
 
-		const edg = sub( 1., far ).toVar();
+		const edg = sub( 1., far ).toVar(); edg.assign(edg);
 		base.assign( mix( base, base.mul( 1.1 ).add( .02 ), roof.mul( step( H.sub( .32 ), y ) ) ) );
 		base.mulAssign( sub( 1., mul( .22, roof ).mul( step( y, H.sub( par ).add( .12 ) ) ).mul( edg ) ) );
 		base.mulAssign( mix( .74, 1., smoothstep( 0., 2.6, y ) ) );
@@ -699,38 +700,38 @@ const colorMain = Fn( ( [] ) => {
 		gI.assign( sub( 1., step( .5, shop ) ) );
 		wn.assign( mix( w, av.mul( sub( 1., roof ) ).mul( on ), far ) );
 		lt.assign( mix( step( select( shop.greaterThan( .5 ), .12, select( isT.greaterThan( .5 ), .52, .60 ) ), h2( vec2( select( shop.greaterThan( .5 ), floor( u.div( 3. ) ), col ), fl ).add( sd.mul( 71. ) ) ) ).mul( add( .5, mul( .5, h2( vec2( col, fl ).add( sd.mul( 13. ) ) ) ) ) ), select( isT.greaterThan( .5 ), .34, .24 ), far ) );
-		const gl = select( isT.greaterThan( .5 ), mix( vec3( .02, .075, .12 ), mix( vec3( .04, .13, .15 ), vec3( .11, .085, .05 ), step( .8, h1( sd.add( .21 ) ) ) ), h1( sd.add( .8 ) ) ), vec3( .035, .05, .062 ) ).toVar();
+		const gl = select( isT.greaterThan( .5 ), mix( vec3( .02, .075, .12 ), mix( vec3( .04, .13, .15 ), vec3( .11, .085, .05 ), step( .8, h1( sd.add( .21 ) ) ) ), h1( sd.add( .8 ) ) ), vec3( .035, .05, .062 ) ).toVar(); gl.assign(gl);
 		base.assign( mix( base, gl.mul( mix( .7, 1., lit ) ), wn ) );
 		gm.assign( select( isT.greaterThan( .5 ), 1., .35 ) );
 
 	} ).ElseIf( part.lessThan( .25 ), () => {
 
-		const gf = step( y, 3.6 ).toVar();
-		const cell = select( kd.lessThan( .5 ), vec2( mix( 2.7, 3.9, h1( sd.add( .1 ) ) ), 3.5 ), select( kd.lessThan( 1.5 ), vec2( mix( 2.6, 3.4, h1( sd.add( .1 ) ) ), 3.3 ), vec2( mix( 1.5, 3.2, h1( sd.add( .1 ) ) ), 3.7 ) ) ).toVar();
-		const cc = vec2( u, y ).div( cell ).toVar();
-		const g = fract( cc ).toVar();
-		const e = fwidth( cc ).mul( .6 ).add( .004 ).toVar();
-		const far = smoothstep( .35, .95, max( fwidth( cc.x ), fwidth( cc.y ) ) ).toVar();
-		const w = float( 0. ).toVar();
-		const av = float( .2 ).toVar();
-		const st = h1( sd.add( .37 ) ).toVar();
+		const gf = step( y, 3.6 ).toVar(); gf.assign(gf);
+		const cell = select( kd.lessThan( .5 ), vec2( mix( 2.7, 3.9, h1( sd.add( .1 ) ) ), 3.5 ), select( kd.lessThan( 1.5 ), vec2( mix( 2.6, 3.4, h1( sd.add( .1 ) ) ), 3.3 ), vec2( mix( 1.5, 3.2, h1( sd.add( .1 ) ) ), 3.7 ) ) ).toVar(); cell.assign(cell);
+		const cc = vec2( u, y ).div( cell ).toVar(); cc.assign(cc);
+		const g = fract( cc ).toVar(); g.assign(g);
+		const e = fwidth( cc ).mul( .6 ).add( .004 ).toVar(); e.assign(e);
+		const far = smoothstep( .35, .95, max( fwidth( cc.x ), fwidth( cc.y ) ) ).toVar(); far.assign(far);
+		const w = float( 0. ).toVar(); w.assign(w);
+		const av = float( .2 ).toVar(); av.assign(av);
+		const st = h1( sd.add( .37 ) ).toVar(); st.assign(st);
 
 		If( kd.lessThan( .5 ), () => {
 
-			const nar = step( .5, st ).toVar();
-			const v_mod = step( .62, h1( sd.add( .9 ) ) ).toVar();
+			const nar = step( .5, st ).toVar(); nar.assign(nar);
+			const v_mod = step( .62, h1( sd.add( .9 ) ) ).toVar(); v_mod.assign(v_mod);
 			w.assign( bx( g, select( v_mod.greaterThan( .5 ), vec4( .1, .9, .16, .88 ), select( nar.greaterThan( .5 ), vec4( .36, .64, .26, .74 ), vec4( .24, .76, .28, .72 ) ) ), e ) );
 			av.assign( select( v_mod.greaterThan( .5 ), .5, select( nar.greaterThan( .5 ), .14, .22 ) ) );
 			w.mulAssign( step( select( v_mod.greaterThan( .5 ), .0, .22 ), h2( floor( cc ).add( sd.mul( 31. ) ) ) ) );
-			const stn = step( fract( u.div( add( 9., mul( 8., h1( sd.add( .3 ) ) ) ) ).add( h1( sd.add( .6 ) ) ) ), .34 ).mul( step( .35, h1( sd.add( .45 ) ) ) ).toVar();
-			const sc = mix( vec3( .60, .52, .42 ), vec3( .74, .68, .58 ), h1( sd.add( .7 ) ) ).toVar();
-			const crs = step( .86, fract( y.mul( 1.6 ) ) ).add( step( .9, fract( u.mul( .9 ).add( floor( y.mul( 1.6 ) ).mul( .5 ) ) ) ).mul( .6 ) ).toVar();
+			const stn = step( fract( u.div( add( 9., mul( 8., h1( sd.add( .3 ) ) ) ) ).add( h1( sd.add( .6 ) ) ) ), .34 ).mul( step( .35, h1( sd.add( .45 ) ) ) ).toVar(); stn.assign(stn);
+			const sc = mix( vec3( .60, .52, .42 ), vec3( .74, .68, .58 ), h1( sd.add( .7 ) ) ).toVar(); sc.assign(sc);
+			const crs = step( .86, fract( y.mul( 1.6 ) ) ).add( step( .9, fract( u.mul( .9 ).add( floor( y.mul( 1.6 ) ).mul( .5 ) ) ) ).mul( .6 ) ).toVar(); crs.assign(crs);
 			base.assign( mix( base, sc.mul( sub( 1., mul( .12, crs ).mul( sub( 1., far ) ) ) ).mul( add( .92, mul( .1, h2( floor( vec2( u.mul( .9 ).add( floor( y.mul( 1.6 ) ).mul( .5 ) ), y.mul( 1.6 ) ) ) ) ) ) ), stn ) );
 			nQ.assign( vec3( u.mul( .9 ), y.mul( .8 ), stn ) );
 
 		} ).ElseIf( kd.lessThan( 1.5 ), () => {
 
-			const bal = step( .55, h1( floor( cc.x ).mul( .37 ).add( sd.mul( 3. ) ) ) ).toVar();
+			const bal = step( .55, h1( floor( cc.x ).mul( .37 ).add( sd.mul( 3. ) ) ) ).toVar(); bal.assign(bal);
 			w.assign( bx( g, mix( vec4( .26, .74, .3, .76 ), vec4( .1, .9, .33, .92 ), bal ), e ) );
 			av.assign( .34 );
 			base.mulAssign( sub( 1., mul( .22, bal ).mul( sub( 1., far ) ).mul( step( .33, g.y ) ) ) );
@@ -752,30 +753,30 @@ const colorMain = Fn( ( [] ) => {
 
 		} ).ElseIf( kd.lessThan( 3.5 ), () => {
 
-			const bw = float( 4.2 ).toVar();
-			const ty = max( 3., H.sub( 2.1 ) ).toVar();
-			const q = vec2( fract( u.div( bw ) ), y.div( ty ) ).toVar();
-			const qw = vec2( fwidth( u.div( bw ) ), fwidth( y.div( ty ) ) ).mul( .6 ).add( .004 ).toVar();
-			const cs = vec2( bw, ty ).toVar();
-			const fr3 = sub( 1., smoothstep( .12, .45, fwidth( u.div( bw ) ) ) ).toVar();
+			const bw = float( 4.2 ).toVar(); bw.assign(bw);
+			const ty = max( 3., H.sub( 2.1 ) ).toVar(); ty.assign(ty);
+			const q = vec2( fract( u.div( bw ) ), y.div( ty ) ).toVar(); q.assign(q);
+			const qw = vec2( fwidth( u.div( bw ) ), fwidth( y.div( ty ) ) ).mul( .6 ).add( .004 ).toVar(); qw.assign(qw);
+			const cs = vec2( bw, ty ).toVar(); cs.assign(cs);
+			const fr3 = sub( 1., smoothstep( .12, .45, fwidth( u.div( bw ) ) ) ).toVar(); fr3.assign(fr3);
 			base.assign( mix( vec3( .72, .66, .55 ), vec3( .62, .50, .35 ), vD.w ) );
 			base.assign( mix( base, vec3( .80, .78, .73 ), step( .7, h1( sd.add( .2 ) ) ) ) );
-			const bc = step( .4, h1( floor( u.div( bw ) ).mul( .7 ).add( sd ) ) ).toVar();
-			const o1 = opn( q, vec4( .20, .80, .06, .90 ), qw, 1., cs ).toVar();
-			const o2 = opn( q, vec4( .27, .73, .10, .84 ), qw, 1., cs ).toVar();
+			const bc = step( .4, h1( floor( u.div( bw ) ).mul( .7 ).add( sd ) ) ).toVar(); bc.assign(bc);
+			const o1 = opn( q, vec4( .20, .80, .06, .90 ), qw, 1., cs ).toVar(); o1.assign(o1);
+			const o2 = opn( q, vec4( .27, .73, .10, .84 ), qw, 1., cs ).toVar(); o2.assign(o2);
 			w.assign( o2 );
 			av.assign( .22 );
 			base.assign( mix( base, base.mul( 1.18 ).add( .03 ), o1.sub( o2 ).mul( fr3 ) ) );
-			const ed = smoothstep( .0, .05, abs( q.x.sub( .5 ) ).sub( .40 ) ).toVar();
+			const ed = smoothstep( .0, .05, abs( q.x.sub( .5 ) ).sub( .40 ) ).toVar(); ed.assign(ed);
 			base.mulAssign( sub( 1., mul( .14, ed ).mul( fr3 ) ) );
-			const lt2 = abs( fract( vec2( u, y ).div( vec2( .42, .42 ) ) ).sub( .5 ) ).toVar();
-			const lat = step( .36, max( lt2.x, lt2.y ) ).mul( sub( 1., smoothstep( .2, .6, fwidth( u.div( .42 ) ) ) ) ).toVar();
+			const lt2 = abs( fract( vec2( u, y ).div( vec2( .42, .42 ) ) ).sub( .5 ) ).toVar(); lt2.assign(lt2);
+			const lat = step( .36, max( lt2.x, lt2.y ) ).mul( sub( 1., smoothstep( .2, .6, fwidth( u.div( .42 ) ) ) ) ).toVar(); lat.assign(lat);
 			w.mulAssign( sub( 1., lat.mul( .8 ) ) );
 			base.assign( mix( base, mix( vec3( .62, .50, .28 ), vec3( .55, .55, .52 ), step( .5, vD.w ) ), o2.mul( lat ) ) );
-			const bd = step( H.sub( 1.75 ), y ).mul( step( y, H.sub( .75 ) ) ).toVar();
-			const zg = vec2( abs( fract( u.div( .9 ) ).sub( .5 ) ).mul( 2. ), y.sub( H ).add( 1.75 ) ).toVar();
-			const zz = step( zg.x, zg.y ).toVar();
-			const bcl = select( vD.w.lessThan( .25 ), vec3( .10, .36, .38 ), select( vD.w.lessThan( .5 ), vec3( .55, .42, .16 ), select( vD.w.lessThan( .75 ), vec3( .45, .36, .26 ), vec3( .10, .26, .44 ) ) ) ).toVar();
+			const bd = step( H.sub( 1.75 ), y ).mul( step( y, H.sub( .75 ) ) ).toVar(); bd.assign(bd);
+			const zg = vec2( abs( fract( u.div( .9 ) ).sub( .5 ) ).mul( 2. ), y.sub( H ).add( 1.75 ) ).toVar(); zg.assign(zg);
+			const zz = step( zg.x, zg.y ).toVar(); zz.assign(zz);
+			const bcl = select( vD.w.lessThan( .25 ), vec3( .10, .36, .38 ), select( vD.w.lessThan( .5 ), vec3( .55, .42, .16 ), select( vD.w.lessThan( .75 ), vec3( .45, .36, .26 ), vec3( .10, .26, .44 ) ) ) ).toVar(); bcl.assign(bcl);
 			base.assign( mix( base, mix( base.mul( .86 ), bcl, zz.mul( .8 ) ), bd.mul( sub( 1., smoothstep( .2, .7, fwidth( u.div( .9 ) ) ) ) ) ) );
 			base.mulAssign( sub( 1., mul( .2, step( y, .7 ) ).mul( sub( 1., far ) ) ) );
 
@@ -799,34 +800,34 @@ const colorMain = Fn( ( [] ) => {
 
 		} ).ElseIf( kd.lessThan( 7.5 ), () => {
 
-			const fr = step( .06, vD.z ).toVar();
-			const bw = float( 5.6 ).toVar();
-			const bay = floor( u.div( bw ) ).toVar();
-			const qx = fract( u.div( bw ) ).toVar();
-			const q1 = sub( 1., smoothstep( .15, .5, fwidth( u.div( bw ) ) ) ).toVar();
+			const fr = step( .06, vD.z ).toVar(); fr.assign(fr);
+			const bw = float( 5.6 ).toVar(); bw.assign(bw);
+			const bay = floor( u.div( bw ) ).toVar(); bay.assign(bay);
+			const qx = fract( u.div( bw ) ).toVar(); qx.assign(qx);
+			const q1 = sub( 1., smoothstep( .15, .5, fwidth( u.div( bw ) ) ) ).toVar(); q1.assign(q1);
 			w.assign( 0. );
 			av.assign( 0. );
 			base.assign( mix( vec3( .80, .78, .73 ), vec3( .73, .69, .61 ), h1( sd.add( .2 ) ) ).mul( sub( 1., mul( .06, step( .5, fract( y.mul( .5 ) ) ) ).mul( q1 ) ) ) );
-			const dr = fr.mul( step( y, 3.9 ) ).mul( step( .07, qx ) ).mul( step( qx, .93 ) ).mul( q1 ).toVar();
-			const gl = step( sub( 1., mix( .25, .75, h1( sd.add( .4 ) ) ) ), h1( bay.mul( .37 ).add( sd.mul( 5. ) ) ) ).toVar();
-			const rib = sub( 1., mul( .16, step( .5, fract( y.mul( 5. ) ) ) ).mul( sub( 1., smoothstep( .2, .6, fwidth( y.mul( 5. ) ) ) ) ) ).toVar();
+			const dr = fr.mul( step( y, 3.9 ) ).mul( step( .07, qx ) ).mul( step( qx, .93 ) ).mul( q1 ).toVar(); dr.assign(dr);
+			const gl = step( sub( 1., mix( .25, .75, h1( sd.add( .4 ) ) ) ), h1( bay.mul( .37 ).add( sd.mul( 5. ) ) ) ).toVar(); gl.assign(gl);
+			const rib = sub( 1., mul( .16, step( .5, fract( y.mul( 5. ) ) ) ).mul( sub( 1., smoothstep( .2, .6, fwidth( y.mul( 5. ) ) ) ) ) ).toVar(); rib.assign(rib);
 			base.assign( mix( base, mix( vec3( .60, .62, .63 ).mul( rib ), vec3( .10, .13, .15 ), gl ), dr ) );
 			w.assign( dr.mul( gl ).mul( step( .25, y ) ) );
 			av.assign( .55 );
-			const fb = fr.mul( step( 4.1, y ) ).mul( step( y, 5.1 ) ).toVar();
+			const fb = fr.mul( step( 4.1, y ) ).mul( step( y, 5.1 ) ).toVar(); fb.assign(fb);
 			base.assign( mix( base, mix( vec3( .28, .30, .32 ), vec3( .66, .63, .57 ), step( .5, h1( sd.add( .9 ) ) ) ), fb.mul( q1 ) ) );
 			base.mulAssign( sub( 1., mul( .18, step( y, .35 ) ) ) );
 
 		} ).ElseIf( kd.greaterThan( 7.5 ).and( kd.lessThan( 8.5 ) ), () => {
 
-			const ms = select( vD.w.mul( 255. ).greaterThan( 239.5 ), floor( vD.w.mul( 255. ).add( .5 ) ).sub( 240. ), floor( h1( sd.add( 2.3 ) ).mul( 4. ) ) ).toVar();
-			const band = step( H.sub( 4.2 ), y ).mul( step( y, H.sub( 1.6 ) ) ).toVar();
-			const gl0 = step( y, 5.5 ).toVar();
+			const ms = select( vD.w.mul( 255. ).greaterThan( 239.5 ), floor( vD.w.mul( 255. ).add( .5 ) ).sub( 240. ), floor( h1( sd.add( 2.3 ) ).mul( 4. ) ) ).toVar(); ms.assign(ms);
+			const band = step( H.sub( 4.2 ), y ).mul( step( y, H.sub( 1.6 ) ) ).toVar(); band.assign(band);
+			const gl0 = step( y, 5.5 ).toVar(); gl0.assign(gl0);
 
 			If( ms.lessThan( .5 ), () => {
 
 				base.assign( mix( vec3( .80, .74, .62 ), vec3( .74, .67, .55 ), h1( sd ) ) );
-				const sl = bx( vec2( fract( u.div( 7. ) ), y.div( H ) ), vec4( .42, .58, .12, .86 ), vec2( fwidth( u.div( 7. ) ), fwidth( y.div( H ) ) ).mul( .6 ).add( .004 ) ).toVar();
+				const sl = bx( vec2( fract( u.div( 7. ) ), y.div( H ) ), vec4( .42, .58, .12, .86 ), vec2( fwidth( u.div( 7. ) ), fwidth( y.div( H ) ) ).mul( .6 ).add( .004 ) ).toVar(); sl.assign(sl);
 				w.assign( max( gl0.mul( bx( vec2( fract( u.div( 6. ) ), y.div( 5.5 ) ), vec4( .04, .96, .05, .9 ), vec2( fwidth( u.div( 6. ) ), fwidth( y.div( 5.5 ) ) ).mul( .6 ).add( .004 ) ) ), sl.mul( sub( 1., gl0 ) ) ) );
 				av.assign( select( gl0.greaterThan( .5 ), .85, .12 ) );
 				base.assign( mix( base, vec3( .62, .16, .12 ), band.mul( sub( 1., far.mul( .5 ) ) ) ) );
@@ -834,7 +835,7 @@ const colorMain = Fn( ( [] ) => {
 			} ).ElseIf( ms.lessThan( 1.5 ), () => {
 
 				base.assign( vec3( .93, .93, .91 ) );
-				const fin = step( fract( u.div( 1.9 ) ), .22 ).toVar();
+				const fin = step( fract( u.div( 1.9 ) ), .22 ).toVar(); fin.assign(fin);
 				base.mulAssign( sub( 1., mul( .13, fin ).mul( sub( 1., far ) ).mul( step( 5.5, y ) ) ) );
 				w.assign( gl0.mul( bx( vec2( fract( u.div( 6. ) ), y.div( 5.5 ) ), vec4( .04, .96, .05, .9 ), vec2( fwidth( u.div( 6. ) ), fwidth( y.div( 5.5 ) ) ).mul( .6 ).add( .004 ) ) ).add( step( H.sub( 7. ), y ).mul( step( y, H.sub( 2. ) ) ).mul( sub( 1., fin ) ).mul( .9 ) ) );
 				av.assign( select( gl0.greaterThan( .5 ), .85, .35 ) );
@@ -843,7 +844,7 @@ const colorMain = Fn( ( [] ) => {
 			} ).ElseIf( ms.lessThan( 2.5 ), () => {
 
 				base.assign( vec3( .17, .17, .18 ) );
-				const gb = step( fract( y.div( 4.5 ) ), .06 ).add( step( fract( u.div( 12. ) ), .025 ) ).toVar();
+				const gb = step( fract( y.div( 4.5 ) ), .06 ).add( step( fract( u.div( 12. ) ), .025 ) ).toVar(); gb.assign(gb);
 				base.assign( mix( base, vec3( .78, .62, .30 ), min( 1., gb ).mul( sub( 1., far ) ) ) );
 				w.assign( bx( vec2( fract( u.div( 3. ) ), fract( y.div( 4.5 ) ) ), vec4( .08, .92, .12, .9 ), vec2( fwidth( u.div( 3. ) ), fwidth( y.div( 4.5 ) ) ).mul( .6 ).add( .004 ) ).mul( step( .5, h2( floor( vec2( u.div( 3. ), y.div( 4.5 ) ) ).add( sd ) ) ) ) );
 				av.assign( .45 );
@@ -853,29 +854,29 @@ const colorMain = Fn( ( [] ) => {
 			} ).Else( () => {
 
 				base.assign( mix( vec3( .86, .79, .65 ), vec3( .80, .72, .58 ), h1( sd ) ) );
-				const ac = vec2( fract( u.div( 5. ) ).sub( .5 ), y ).toVar();
-				const arch = step( abs( ac.x ), .32 ).mul( step( y, add( 4.2, sqrt( max( 0., sub( .1024, ac.x.mul( ac.x ) ) ) ).mul( 3. ) ) ) ).mul( step( .3, y ) ).toVar();
-				const arch2 = step( abs( ac.x ), .26 ).mul( step( 5.6, y ) ).mul( step( y, add( 8.8, sqrt( max( 0., sub( .0676, ac.x.mul( ac.x ) ) ) ).mul( 2. ) ) ) ).mul( step( 9., H ) ).toVar();
+				const ac = vec2( fract( u.div( 5. ) ).sub( .5 ), y ).toVar(); ac.assign(ac);
+				const arch = step( abs( ac.x ), .32 ).mul( step( y, add( 4.2, sqrt( max( 0., sub( .1024, ac.x.mul( ac.x ) ) ) ).mul( 3. ) ) ) ).mul( step( .3, y ) ).toVar(); arch.assign(arch);
+				const arch2 = step( abs( ac.x ), .26 ).mul( step( 5.6, y ) ).mul( step( y, add( 8.8, sqrt( max( 0., sub( .0676, ac.x.mul( ac.x ) ) ) ).mul( 2. ) ) ) ).mul( step( 9., H ) ).toVar(); arch2.assign(arch2);
 				w.assign( max( arch, arch2 ) );
 				av.assign( .6 );
 				base.assign( mix( base, vec3( .12, .38, .55 ), band.mul( .5 ).mul( sub( 1., far.mul( .5 ) ) ) ) );
 
 			} );
 
-			const pj = sub( 1., smoothstep( .1, .5, fwidth( u ).div( 2.4 ) ) ).toVar();
-			const pq = vec2( fract( u.div( 2.4 ) ), fract( y.div( 1.6 ) ) ).toVar();
+			const pj = sub( 1., smoothstep( .1, .5, fwidth( u ).div( 2.4 ) ) ).toVar(); pj.assign(pj);
+			const pq = vec2( fract( u.div( 2.4 ) ), fract( y.div( 1.6 ) ) ).toVar(); pq.assign(pq);
 			base.mulAssign( sub( 1., mul( .16, max( step( pq.x, .025 ), step( pq.y, .035 ) ) ).mul( pj ).mul( step( 3.9, y ) ) ) );
-			const sg = vec2( fract( u.div( 3. ) ), y.div( 3.9 ) ).toVar();
-			const shp = bx( sg, vec4( .03, .97, .05, .93 ), vec2( fwidth( u.div( 3. ) ), fwidth( y.div( 3.9 ) ) ).mul( .6 ).add( .004 ) ).mul( step( 6., H ) ).toVar();
+			const sg = vec2( fract( u.div( 3. ) ), y.div( 3.9 ) ).toVar(); sg.assign(sg);
+			const shp = bx( sg, vec4( .03, .97, .05, .93 ), vec2( fwidth( u.div( 3. ) ), fwidth( y.div( 3.9 ) ) ).mul( .6 ).add( .004 ) ).mul( step( 6., H ) ).toVar(); shp.assign(shp);
 			base.assign( mix( base, vec3( .12, .125, .13 ), step( y, 3.9 ).mul( step( 6., H ) ).mul( sub( 1., shp ) ).mul( .8 ) ) );
 			w.assign( max( w.mul( step( 4.8, y ) ), shp ) );
 			av.assign( max( av.mul( .6 ), .2 ) );
-			const bi2 = floor( u.div( 15. ).add( h1( sd ).mul( 3. ) ) ).toVar();
-			const b2 = h1( bi2.mul( 1.7 ).add( sd.mul( 9. ) ) ).toVar();
-			const bq = vec2( fract( u.div( 15. ).add( h1( sd ).mul( 3. ) ) ), y.sub( 4.15 ).div( 1.35 ) ).toVar();
-			const brd = step( .12, bq.x ).mul( step( bq.x, add( .12, mul( .5, b2 ) ).add( .2 ) ) ).mul( step( 0., bq.y ) ).mul( step( bq.y, 1. ) ).mul( step( .25, b2 ) ).mul( step( 6., H ) ).mul( sub( 1., far.mul( .7 ) ) ).toVar();
-			const bc = select( b2.lessThan( .4 ), vec3( .62, .07, .07 ), select( b2.lessThan( .55 ), vec3( .04, .22, .48 ), select( b2.lessThan( .7 ), vec3( .05, .34, .20 ), select( b2.lessThan( .85 ), vec3( .10, .10, .11 ), vec3( .74, .46, .06 ) ) ) ) ).toVar();
-			const ltt = step( .28, bq.y ).mul( step( bq.y, .72 ) ).mul( step( .3, h2( vec2( floor( u.mul( 2.6 ) ), bi2 ) ) ) ).mul( step( .16, bq.x ) ).mul( sub( 1., smoothstep( .15, .5, fwidth( u.mul( 2.6 ) ) ) ) ).toVar();
+			const bi2 = floor( u.div( 15. ).add( h1( sd ).mul( 3. ) ) ).toVar(); bi2.assign(bi2);
+			const b2 = h1( bi2.mul( 1.7 ).add( sd.mul( 9. ) ) ).toVar(); b2.assign(b2);
+			const bq = vec2( fract( u.div( 15. ).add( h1( sd ).mul( 3. ) ) ), y.sub( 4.15 ).div( 1.35 ) ).toVar(); bq.assign(bq);
+			const brd = step( .12, bq.x ).mul( step( bq.x, add( .12, mul( .5, b2 ) ).add( .2 ) ) ).mul( step( 0., bq.y ) ).mul( step( bq.y, 1. ) ).mul( step( .25, b2 ) ).mul( step( 6., H ) ).mul( sub( 1., far.mul( .7 ) ) ).toVar(); brd.assign(brd);
+			const bc = select( b2.lessThan( .4 ), vec3( .62, .07, .07 ), select( b2.lessThan( .55 ), vec3( .04, .22, .48 ), select( b2.lessThan( .7 ), vec3( .05, .34, .20 ), select( b2.lessThan( .85 ), vec3( .10, .10, .11 ), vec3( .74, .46, .06 ) ) ) ) ).toVar(); bc.assign(bc);
+			const ltt = step( .28, bq.y ).mul( step( bq.y, .72 ) ).mul( step( .3, h2( vec2( floor( u.mul( 2.6 ) ), bi2 ) ) ) ).mul( step( .16, bq.x ) ).mul( sub( 1., smoothstep( .15, .5, fwidth( u.mul( 2.6 ) ) ) ) ).toVar(); ltt.assign(ltt);
 			base.assign( mix( base, mix( bc, vec3( .92 ), ltt ), brd ) );
 			sgn.assign( max( sgn, brd.mul( .8 ) ) );
 			w.mulAssign( sub( 1., brd ) );
@@ -884,7 +885,7 @@ const colorMain = Fn( ( [] ) => {
 
 			w.assign( bx( vec2( g.x, fract( y.div( 3.6 ) ) ), vec4( - 9., 9., .38, .86 ), vec2( e.x, fwidth( y.div( 3.6 ) ).mul( .6 ).add( .004 ) ) ) );
 			av.assign( .48 );
-			const acc = step( fract( u.div( 24. ) ), .08 ).toVar();
+			const acc = step( fract( u.div( 24. ) ), .08 ).toVar(); acc.assign(acc);
 			base.assign( mix( base, mix( vec3( .16, .50, .62 ), vec3( .20, .56, .40 ), step( .5, h1( sd.add( .4 ) ) ) ), acc.mul( sub( 1., far ) ) ) );
 
 		} ).ElseIf( kd.greaterThan( 9.5 ).and( kd.lessThan( 10.5 ) ), () => {
@@ -911,7 +912,7 @@ const colorMain = Fn( ( [] ) => {
 
 		} ).ElseIf( kd.greaterThan( 13.5 ).and( kd.lessThan( 14.5 ) ), () => {
 
-			const cl = vec2( fract( u.div( 3.2 ) ), y.div( max( 3., H.sub( 3. ) ) ) ).toVar();
+			const cl = vec2( fract( u.div( 3.2 ) ), y.div( max( 3., H.sub( 3. ) ) ) ).toVar(); cl.assign(cl);
 			w.assign( bx( cl, vec4( .34, .66, .08, .86 ), vec2( fwidth( u.div( 3.2 ) ), fwidth( cl.y ) ).mul( .6 ).add( .004 ) ) );
 			av.assign( .22 );
 			base.mulAssign( sub( 1., mul( .18, step( H.sub( 2.6 ), y ) ).mul( step( y, H.sub( 1.6 ) ) ).mul( sub( 1., far ) ) ) );
@@ -925,15 +926,15 @@ const colorMain = Fn( ( [] ) => {
 
 		If( kd.lessThan( 1.5 ), () => {
 
-			const g2 = g.toVar();
-			const fr = bx( g2, vec4( .20, .80, .22, .80 ), e ).mul( sub( 1., w ) ).mul( step( .5, sub( 1., far ) ) ).toVar();
-			const sill = bx( g2, vec4( .18, .82, .16, .22 ), e ).mul( sub( 1., far ) ).toVar();
+			const g2 = g.toVar(); g2.assign(g2);
+			const fr = bx( g2, vec4( .20, .80, .22, .80 ), e ).mul( sub( 1., w ) ).mul( step( .5, sub( 1., far ) ) ).toVar(); fr.assign(fr);
+			const sill = bx( g2, vec4( .18, .82, .16, .22 ), e ).mul( sub( 1., far ) ).toVar(); sill.assign(sill);
 			base.assign( mix( base, vec3( .94, .93, .90 ), fr.mul( .85 ).mul( step( .1, av ) ) ) );
 			base.assign( mix( base, base.mul( .72 ), sill.mul( step( .1, av ) ) ) );
 
 		} );
 
-		const corn = step( H.sub( .55 ), y ).mul( step( y, H.add( .01 ) ) ).toVar();
+		const corn = step( H.sub( .55 ), y ).mul( step( y, H.add( .01 ) ) ).toVar(); corn.assign(corn);
 		base.assign( mix( base, min( vec3( 1. ), base.mul( 1.16 ).add( .04 ) ), corn.mul( sub( 1., far.mul( .6 ) ) ) ) );
 		base.mulAssign( sub( 1., mul( .16, step( y, .55 ) ).mul( sub( 1., far ) ) ) );
 		wn.assign( mix( w, av, far ).mul( step( y, H.sub( 1.5 ) ) ).mul( step( .4, y ) ) );
@@ -942,21 +943,21 @@ const colorMain = Fn( ( [] ) => {
 		gS.assign( cell );
 		gF.assign( far );
 		gI.assign( step( kd, 2.5 ).add( step( 9.5, kd ).mul( step( kd, 12.5 ) ) ) );
-		const shd = mix( 1., .45, sub( 1., far ).mul( smoothstep( .6, .95, g.y ) ).mul( w ) ).toVar();
+		const shd = mix( 1., .45, sub( 1., far ).mul( smoothstep( .6, .95, g.y ) ).mul( w ) ).toVar(); shd.assign(shd);
 		base.mulAssign( sub( 1., mul( .07, smoothstep( .94, 1., fract( y.div( cell.y ) ) ) ).mul( sub( 1., far ) ) ) );
 		base.mulAssign( add( .93, mul( .1, h2( floor( vec2( u.mul( 1.4 ), y.mul( 2.2 ) ) ) ) ).mul( sub( 1., smoothstep( .2, .7, fwidth( u.mul( 1.4 ) ) ) ) ) ) );
 		base.mulAssign( mix( .76, 1., smoothstep( 0., 4.5, y ) ) );
 
 		If( true, () => {
 
-			const dS = sub( 1., smoothstep( .15, .6, fwidth( u.mul( 1.3 ) ) ) ).toVar();
-			const stk = smoothstep( .5, .92, dn( vec2( u.mul( 1.3 ).add( sd.mul( 17. ) ), y.mul( .045 ).add( sd ) ) ) ).mul( smoothstep( 0., H.mul( .9 ), y.add( H.mul( .15 ) ) ) ).toVar();
+			const dS = sub( 1., smoothstep( .15, .6, fwidth( u.mul( 1.3 ) ) ) ).toVar(); dS.assign(dS);
+			const stk = smoothstep( .5, .92, dn( vec2( u.mul( 1.3 ).add( sd.mul( 17. ) ), y.mul( .045 ).add( sd ) ) ) ).mul( smoothstep( 0., H.mul( .9 ), y.add( H.mul( .15 ) ) ) ).toVar(); stk.assign(stk);
 			base.assign( mix( base, base.mul( vec3( .80, .78, .74 ) ), stk.mul( .7 ).mul( dS ) ) );
 			base.assign( mix( base, base.mul( vec3( 1.06, .94, .78 ) ), sub( 1., smoothstep( 0., 1.5, y ) ).mul( .7 ) ) );
 
 		} );
 
-		const gl = select( kd.greaterThan( 1.5 ).and( kd.lessThan( 2.5 ) ).or( kd.greaterThan( 11.5 ).and( kd.lessThan( 12.5 ) ) ), mix( vec3( .025, .075, .12 ), vec3( .05, .13, .16 ), h1( sd.add( .8 ) ) ), vec3( .045, .06, .075 ) ).toVar();
+		const gl = select( kd.greaterThan( 1.5 ).and( kd.lessThan( 2.5 ) ).or( kd.greaterThan( 11.5 ).and( kd.lessThan( 12.5 ) ) ), mix( vec3( .025, .075, .12 ), vec3( .05, .13, .16 ), h1( sd.add( .8 ) ) ), vec3( .045, .06, .075 ) ).toVar(); gl.assign(gl);
 		base.assign( mix( base, gl.mul( shd ), wn ) );
 		gm.assign( select( kd.greaterThan( 1.5 ).and( kd.lessThan( 2.5 ) ).or( kd.greaterThan( 11.5 ).and( kd.lessThan( 12.5 ) ) ), 1., .35 ) );
 
@@ -964,13 +965,13 @@ const colorMain = Fn( ( [] ) => {
 
 		If( true, () => {
 
-			const rq = vU.xy.toVar();
-			const rr = sub( 1., smoothstep( .1, .5, fwidth( rq.x ) ) ).toVar();
+			const rq = vU.xy.toVar(); rq.assign(rq);
+			const rr = sub( 1., smoothstep( .1, .5, fwidth( rq.x ) ) ).toVar(); rr.assign(rr);
 			base.assign( mix( vec3( .36, .33, .29 ), vec3( .54, .51, .46 ), h1( vD.x.add( .13 ) ) ) );
-			const ip = floor( rq.mul( .45 ) ).toVar();
-			const fp = fract( rq.mul( .45 ) ).toVar();
+			const ip = floor( rq.mul( .45 ) ).toVar(); ip.assign(ip);
+			const fp = fract( rq.mul( .45 ) ).toVar(); fp.assign(fp);
 			fp.assign( fp.mul( fp ).mul( sub( 3., mul( 2., fp ) ) ) );
-			const nz = mix( mix( h2( ip ), h2( ip.add( vec2( 1., 0. ) ) ), fp.x ), mix( h2( ip.add( vec2( 0., 1. ) ) ), h2( ip.add( vec2( 1., 1. ) ) ), fp.x ), fp.y ).toVar();
+			const nz = mix( mix( h2( ip ), h2( ip.add( vec2( 1., 0. ) ) ), fp.x ), mix( h2( ip.add( vec2( 0., 1. ) ) ), h2( ip.add( vec2( 1., 1. ) ) ), fp.x ), fp.y ).toVar(); nz.assign(nz);
 			base.mulAssign( add( .8, mul( .34, nz ) ) );
 			base.mulAssign( sub( 1., mul( .16, rr ).mul( max( step( .965, fract( rq.x.mul( .9 ) ) ), step( .985, fract( rq.y.mul( .3 ) ) ) ) ) ) );
 
@@ -982,14 +983,14 @@ const colorMain = Fn( ( [] ) => {
 
 		} );
 
-		const rf = sub( 1., smoothstep( .3, 1., fwidth( vU.x ).mul( .9 ) ) ).toVar();
-		const rc = vU.xy.div( 7.5 ).toVar();
-		const ri = floor( rc ).toVar();
-		const rg = fract( rc ).sub( .5 ).sub( vec2( h2( ri ).sub( .5 ), h2( ri.add( 3. ) ).sub( .5 ) ).mul( .3 ) ).toVar();
-		const on = step( .55, h2( ri.add( vD.x.mul( 9. ) ) ) ).mul( step( 3.5, kd.add( mul( 1.5, step( 1.5, kd ) ) ) ) ).toVar();
-		const rs = vec2( add( .12, mul( .1, h2( ri.add( 7. ) ) ) ), add( .09, mul( .07, h2( ri.add( 5. ) ) ) ) ).toVar();
-		const bxu = step( abs( rg.x ), rs.x ).mul( step( abs( rg.y ), rs.y ) ).toVar();
-		const bxs = step( abs( rg.x.sub( .07 ) ), rs.x ).mul( step( abs( rg.y.add( .06 ) ), rs.y ) ).toVar();
+		const rf = sub( 1., smoothstep( .3, 1., fwidth( vU.x ).mul( .9 ) ) ).toVar(); rf.assign(rf);
+		const rc = vU.xy.div( 7.5 ).toVar(); rc.assign(rc);
+		const ri = floor( rc ).toVar(); ri.assign(ri);
+		const rg = fract( rc ).sub( .5 ).sub( vec2( h2( ri ).sub( .5 ), h2( ri.add( 3. ) ).sub( .5 ) ).mul( .3 ) ).toVar(); rg.assign(rg);
+		const on = step( .55, h2( ri.add( vD.x.mul( 9. ) ) ) ).mul( step( 3.5, kd.add( mul( 1.5, step( 1.5, kd ) ) ) ) ).toVar(); on.assign(on);
+		const rs = vec2( add( .12, mul( .1, h2( ri.add( 7. ) ) ) ), add( .09, mul( .07, h2( ri.add( 5. ) ) ) ) ).toVar(); rs.assign(rs);
+		const bxu = step( abs( rg.x ), rs.x ).mul( step( abs( rg.y ), rs.y ) ).toVar(); bxu.assign(bxu);
+		const bxs = step( abs( rg.x.sub( .07 ) ), rs.x ).mul( step( abs( rg.y.add( .06 ) ), rs.y ) ).toVar(); bxs.assign(bxs);
 		base.assign( mix( base, base.mul( .5 ), on.mul( bxs ).mul( rf ) ) );
 		base.assign( mix( base, vec3( .62, .63, .62 ), on.mul( bxu ).mul( rf ) ) );
 
@@ -1001,11 +1002,11 @@ const colorMain = Fn( ( [] ) => {
 
 		If( uImgB.w.greaterThan( 0. ), () => {
 
-			const q = vWp.sub( uImgB.xy ).div( uImgB.z ).toVar();
+			const q = vWp.sub( uImgB.xy ).div( uImgB.z ).toVar(); q.assign(q);
 
 			If( q.x.greaterThan( 0. ).and( q.y.greaterThan( 0. ) ).and( q.x.lessThan( 1. ) ).and( q.y.lessThan( 1. ) ), () => {
 
-				const ic = uImg.sample( vec2( q.x, sub( 1., q.y ) ) ).toVar();
+				const ic = uImg.sample( vec2( q.x, sub( 1., q.y ) ) ).toVar(); ic.assign(ic);
 				base.assign( mix( base, ic.rgb.mul( 1.04 ), ic.a.mul( uImgB.w ).mul( .95 ) ) );
 
 			} );
@@ -1023,13 +1024,14 @@ const colorMain = Fn( ( [] ) => {
 } );
 
 const normalMain = Fn( ( [ nIn ] ) => {
+	nQ.assign(nQ);gC.assign(gC);gS.assign(gS);gF.assign(gF);gI.assign(gI);sgn.assign(sgn);w.assign(w);wn.assign(wn);lt.assign(lt);gm.assign(gm);
 
-	const normal = nIn.toVar();
+	const normal = nIn.toVar(); normal.assign(normal);
 
 	If( uNm.greaterThan( 0. ).and( vD.z.lessThan( .75 ) ), () => {
 
-		const q = select( vD.z.lessThan( .25 ), select( nQ.xy.equal( vec2( 0. ) ), vU.xy, nQ.xy ), vU.xy ).toVar();
-		const m = uNw.sample( q.mul( .5 ) ).xy.sub( .5 ).mul( 1.1 ).add( uNw.sample( mat2( .8, - .6, .6, .8 ).mul( q ).mul( .17 ).add( .3 ) ).xy.sub( .5 ).mul( .9 ) ).add( uNp.sample( q.mul( .067 ).add( .37 ) ).xy.sub( .5 ).mul( .34 ) ).toVar();
+		const q = select( vD.z.lessThan( .25 ), select( nQ.xy.equal( vec2( 0. ) ), vU.xy, nQ.xy ), vU.xy ).toVar(); q.assign(q);
+		const m = uNw.sample( q.mul( .5 ) ).xy.sub( .5 ).mul( 1.1 ).add( uNw.sample( mat2( .8, - .6, .6, .8 ).mul( q ).mul( .17 ).add( .3 ) ).xy.sub( .5 ).mul( .9 ) ).add( uNp.sample( q.mul( .067 ).add( .37 ) ).xy.sub( .5 ).mul( .34 ) ).toVar(); m.assign(m);
 
 		If( vD.z.lessThan( .25 ).and( nQ.z.greaterThan( 0. ) ), () => {
 
@@ -1046,14 +1048,15 @@ const normalMain = Fn( ( [ nIn ] ) => {
 } );
 
 const roughMain = Fn( ( [] ) => {
+	nQ.assign(nQ);gC.assign(gC);gS.assign(gS);gF.assign(gF);gI.assign(gI);sgn.assign(sgn);w.assign(w);wn.assign(wn);lt.assign(lt);gm.assign(gm);
 
-	const rgh = float( .93 ).toVar();
+	const rgh = float( .93 ).toVar(); rgh.assign(rgh);
 
 	If( fxR.greaterThan( 0. ).and( vD.z.lessThan( .75 ) ), () => {
 
-		const q = select( vD.z.lessThan( .25 ).and( nQ.xy.notEqual( vec2( 0. ) ) ), nQ.xy, vU.xy ).toVar();
-		const a = uNp.sample( q.mul( .13 ) ).a.toVar();
-		const b = uNs.sample( nQ.xy ).a.toVar();
+		const q = select( vD.z.lessThan( .25 ).and( nQ.xy.notEqual( vec2( 0. ) ) ), nQ.xy, vU.xy ).toVar(); q.assign(q);
+		const a = uNp.sample( q.mul( .13 ) ).a.toVar(); a.assign(a);
+		const b = uNs.sample( nQ.xy ).a.toVar(); b.assign(b);
 		rgh.assign( mix( .93, mix( .66, 1., a ), .9 ) );
 
 		If( vD.z.lessThan( .25 ).and( nQ.z.greaterThan( 0. ) ), () => {
@@ -1069,50 +1072,52 @@ const roughMain = Fn( ( [] ) => {
 } );
 
 const metalMain = Fn( ( [] ) => {
+	nQ.assign(nQ);gC.assign(gC);gS.assign(gS);gF.assign(gF);gI.assign(gI);sgn.assign(sgn);w.assign(w);wn.assign(wn);lt.assign(lt);gm.assign(gm);
 
 	return mix( 0., .75, wn.mul( gm ) );
 
 } );
 
 const emissiveMain = Fn( ( [ dif, normal ] ) => {
+	nQ.assign(nQ);gC.assign(gC);gS.assign(gS);gF.assign(gF);gI.assign(gI);sgn.assign(sgn);w.assign(w);wn.assign(wn);lt.assign(lt);gm.assign(gm);
 
-	const em = vec3( 0. ).toVar();
-	const kd = floor( vD.y.mul( 16. ).add( .5 ) ).toVar();
-	const part = vD.z.toVar();
-	const rm = float( 1. ).toVar();
+	const em = vec3( 0. ).toVar(); em.assign(em);
+	const kd = floor( vD.y.mul( 16. ).add( .5 ) ).toVar(); kd.assign(kd);
+	const part = vD.z.toVar(); part.assign(part);
+	const rm = float( 1. ).toVar(); rm.assign(rm);
 
 	If( vD.z.lessThan( .25 ).and( wn.greaterThan( .02 ) ), () => {
 
-		const vv = normalize( vViewPosition ).toVar();
-		const nn = normalize( normal ).toVar();
-		const tt = normalize( vec3( nn.z.negate(), 0., nn.x ).add( 1e-5 ) ).toVar();
-		const nv = max( dot( vv, nn ), 0. ).toVar();
+		const vv = normalize( vViewPosition ).toVar(); vv.assign(vv);
+		const nn = normalize( normal ).toVar(); nn.assign(nn);
+		const tt = normalize( vec3( nn.z.negate(), 0., nn.x ).add( 1e-5 ) ).toVar(); tt.assign(tt);
+		const nv = max( dot( vv, nn ), 0. ).toVar(); nv.assign(nv);
 
 		If( uNight.lessThan( .5 ), () => {
 
-			const pc = floor( gC ).toVar();
-			const n2 = normalize( nn.add( tt.mul( h2( pc.add( vD.x ) ).sub( .5 ) ).add( vec3( 0., h2( pc.add( vD.x ).add( 7. ) ).sub( .5 ), 0. ) ).mul( .07 ).mul( sub( 1., gF ) ) ) ).toVar();
-			const rr = reflect( vv.negate(), n2 ).toVar();
-			const az = atan( rr.z, rr.x ).mul( 9. ).toVar();
-			const sk = add( .05, mul( .2, h1( floor( az ) ) ).mul( step( .35, h1( floor( az ).add( 9. ) ) ) ) ).toVar();
-			const sc = mix( uSkH.mul( .92 ), uSkT.mul( .8 ), smoothstep( 0., .55, rr.y ) ).toVar();
+			const pc = floor( gC ).toVar(); pc.assign(pc);
+			const n2 = normalize( nn.add( tt.mul( h2( pc.add( vD.x ) ).sub( .5 ) ).add( vec3( 0., h2( pc.add( vD.x ).add( 7. ) ).sub( .5 ), 0. ) ).mul( .07 ).mul( sub( 1., gF ) ) ) ).toVar(); n2.assign(n2);
+			const rr = reflect( vv.negate(), n2 ).toVar(); rr.assign(rr);
+			const az = atan( rr.z, rr.x ).mul( 9. ).toVar(); az.assign(az);
+			const sk = add( .05, mul( .2, h1( floor( az ) ) ).mul( step( .35, h1( floor( az ).add( 9. ) ) ) ) ).toVar(); sk.assign(sk);
+			const sc = mix( uSkH.mul( .92 ), uSkT.mul( .8 ), smoothstep( 0., .55, rr.y ) ).toVar(); sc.assign(sc);
 			sc.assign( mix( mix( vec3( .12, .13, .13 ), uSkH.mul( .6 ), .12 ), sc, smoothstep( sk.sub( .02 ), sk.add( .02 ), rr.y ) ) );
-			const fr = mix( .13, .5, step( .9, gm ) ).add( mul( .6, pow( sub( 1., nv ), 3.5 ) ) ).toVar();
+			const fr = mix( .13, .5, step( .9, gm ) ).add( mul( .6, pow( sub( 1., nv ), 3.5 ) ) ).toVar(); fr.assign(fr);
 			em.addAssign( sc.mul( vec3( .86, .96, 1.08 ) ).mul( wn ).mul( fr ).mul( .75 ).mul( sub( 1., uNight ) ) );
 
 		} ).ElseIf( gI.greaterThan( .5 ).and( gF.lessThan( .98 ) ), () => {
 
-			const g0 = fract( gC ).toVar();
-			const rd = vec3( dot( vv, tt ).negate(), vv.y.negate(), max( nv, .02 ) ).toVar();
-			const rp = vec3( g0.mul( gS ), 0. ).toVar();
-			const sz = vec3( gS, 4.2 ).toVar();
-			const tx = select( rd.x.greaterThan( 0. ), sz.x.sub( rp.x ), rp.x.negate() ).div( select( abs( rd.x ).lessThan( 1e-4 ), 1e-4, rd.x ) ).toVar();
-			const ty = select( rd.y.greaterThan( 0. ), sz.y.sub( rp.y ), rp.y.negate() ).div( select( abs( rd.y ).lessThan( 1e-4 ), 1e-4, rd.y ) ).toVar();
-			const tz = sz.z.div( rd.z ).toVar();
-			const tm = min( tx, min( ty, tz ) ).toVar();
-			const hp = rp.add( rd.mul( tm ) ).toVar();
-			const hh = h2( floor( gC ).add( vD.x.mul( 3. ) ) ).toVar();
-			const c = property( 'float' ).toVar();
+			const g0 = fract( gC ).toVar(); g0.assign(g0);
+			const rd = vec3( dot( vv, tt ).negate(), vv.y.negate(), max( nv, .02 ) ).toVar(); rd.assign(rd);
+			const rp = vec3( g0.mul( gS ), 0. ).toVar(); rp.assign(rp);
+			const sz = vec3( gS, 4.2 ).toVar(); sz.assign(sz);
+			const tx = select( rd.x.greaterThan( 0. ), sz.x.sub( rp.x ), rp.x.negate() ).div( select( abs( rd.x ).lessThan( 1e-4 ), 1e-4, rd.x ) ).toVar(); tx.assign(tx);
+			const ty = select( rd.y.greaterThan( 0. ), sz.y.sub( rp.y ), rp.y.negate() ).div( select( abs( rd.y ).lessThan( 1e-4 ), 1e-4, rd.y ) ).toVar(); ty.assign(ty);
+			const tz = sz.z.div( rd.z ).toVar(); tz.assign(tz);
+			const tm = min( tx, min( ty, tz ) ).toVar(); tm.assign(tm);
+			const hp = rp.add( rd.mul( tm ) ).toVar(); hp.assign(hp);
+			const hh = h2( floor( gC ).add( vD.x.mul( 3. ) ) ).toVar(); hh.assign(hh);
+			const c = property( 'float' ).toVar(); c.assign(c);
 
 			If( tm.equal( tz ), () => {
 
@@ -1130,7 +1135,7 @@ const emissiveMain = Fn( ( [ dif, normal ] ) => {
 			} );
 
 			c.mulAssign( exp( hp.z.negate().mul( .1 ) ) );
-			const cur = step( .62, hh ).toVar();
+			const cur = step( .62, hh ).toVar(); cur.assign(cur);
 			c.assign( mix( c, add( .72, mul( .14, sin( g0.x.mul( 46. ) ) ) ), cur.mul( step( g0.x, add( .15, mul( .8, fract( hh.mul( 7. ) ) ) ) ) ) ) );
 			rm.assign( mix( c.mul( 1.25 ), 1., gF ) );
 

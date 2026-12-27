@@ -1,0 +1,1 @@
+attribute float aa;varying float a;void main(){a=aa;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}

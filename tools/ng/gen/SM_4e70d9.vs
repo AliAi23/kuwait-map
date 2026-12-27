@@ -1,0 +1,1 @@
+attribute float sd;varying vec2 u;varying float fd;void main(){u=uv;vec4 p=viewMatrix*modelMatrix*instanceMatrix*vec4(1.75*sd,17.3,0.,1.);float d=length(p.xyz);vec3 f=normalize(p.xyz),r=normalize(cross(f,vec3(0.,1.,0.))),q=cross(r,f);float s=4.2+min(d*.006,2.2);p.xyz+=(r*position.x+q*position.y)*s;gl_Position=projectionMatrix*p;fd=1.-smoothstep(120.,520.,d)*.78;}

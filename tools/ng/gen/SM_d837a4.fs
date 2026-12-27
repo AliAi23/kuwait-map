@@ -1,0 +1,12 @@
+varying vec2 vk;uniform sampler2D rfT;uniform mat4 rfM;uniform float rfK,fxCa,fxAc;uniform float t,nt,lo,fd;uniform vec2 of;uniform vec3 sun,tp,hz;varying vec3 vw;varying vec3 vv;
+float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+vec2 wv(vec2 p,vec2 d,float L,float a,float s,float px){float k=6.2832/L,f=1.-smoothstep(.18,.5,px/L);return d*a*cos(dot(p,d)*k+t*s)*f;}
+vec3 seaN(vec2 p,float px){vec2 q=p+vec2(vn(p*.05),vn(p*.05+9.))*9.,g=wv(q,vec2(.8,.6),31.,.030,.9,px)+wv(q,vec2(-.35,.94),17.,.034,1.3,px)+wv(q,vec2(.97,-.24),9.3,.040,1.8,px)+wv(q,vec2(.2,-.98),4.7,.045,2.5,px)+wv(q,vec2(-.77,-.64),2.3,.045,3.6,px)+wv(q,vec2(.55,.83),1.2,.04,5.,px);return normalize(vec3(-g.x,1.,-g.y));}
+vec3 acI(vec3 y){y=pow(clamp(y,0.,.98),vec3(2.2));vec3 q=2.51-2.43*y,b=.59*y-.03;return(b+sqrt(b*b+.56*q*y))/(2.*q);}vec3 acO(vec3 x){return pow(clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.),vec3(.4545));}
+vec3 fogs(vec3 c,float d){return mix(c,hz,1.-exp(-pow(d/fd,1.6)));}
+float caus(vec2 p,float t){p=mod(p*6.2832,6.2832)-250.;vec2 i=p;float c=1.;for(int n=0;n<4;n++){float s=t*(1.-3.5/float(n+1));i=p+vec2(cos(s-i.x)+sin(s+i.y),sin(s-i.y)+cos(s+i.x));c+=1./length(vec2(p.x/(sin(i.x+s)/.005),p.y/(cos(i.y+s)/.005)));}c=1.17-pow(c/4.,1.4);return clamp(pow(abs(c),8.),0.,1.);}
+void main(){float d=length(vv);vec2 p=vw.xz+of;float px=max(fwidth(p.x),fwidth(p.y)),x=vk.x*34.;
+ vec3 sh=mix(mix(vec3(.55,.74,.66),vec3(.10,.50,.55),smoothstep(0.,.55,vk.x)),vec3(.03,.09,.12),nt);float a=(1.-vk.x)*(1.-vk.x)*.8;
+ if(fxCa>0.&&nt<.5){vec2 w=p+vec2(vn(p*.21+t*.08),vn(p*.19-t*.07))*1.6;float k=caus(w/7.3,t*.55)*.75+caus(w.yx/4.1+.37,t*.7)*.45,fd2=(1.-smoothstep(.12,.7,px))*smoothstep(1.,.35,vk.x)*fxCa*clamp(sun.y*2.4,0.,1.);sh+=mix(vec3(.55,.62,.46),vec3(.30,.52,.46),smoothstep(0.,.6,vk.x))*k*fd2;a=max(a,min(.92,k*fd2*.8));}
+ float n=vn(p*.35)*.6+vn(p*1.3)*.4,w1=3.+2.2*sin(t*.55+vn(p*.03)*7.),w2=w1+6.5;float f=smoothstep(1.1,0.,abs(x-w1)-n*.9)*smoothstep(.25,.6,n+.12)+smoothstep(.8,0.,abs(x-w2)-n*.5)*smoothstep(.4,.7,n)*.6+smoothstep(1.4,.2,x)*.5;f*=1.-smoothstep(1.2,5.,px);
+ vec3 c=mix(sh,mix(vec3(.96,.98,.98),vec3(.24,.29,.34),nt),clamp(f,0.,1.));gl_FragColor=vec4(fogs(c,d),max(a,clamp(f,0.,1.)*.85)*smoothstep(1.,.85,vk.x));}

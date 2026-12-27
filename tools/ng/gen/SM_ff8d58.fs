@@ -1,0 +1,1 @@
+varying float a;void main(){gl_FragColor=vec4(.05,.045,.05,a*a*.5);}

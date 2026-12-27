@@ -1,0 +1,1 @@
+varying vec3 vw;varying float vd;void main(){vec4 w=modelMatrix*vec4(position,1.);vw=w.xyz;vec4 v=viewMatrix*w;vd=-v.z;gl_Position=projectionMatrix*v;}

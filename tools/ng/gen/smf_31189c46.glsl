@@ -1,0 +1,2 @@
+varying vec2 vU;uniform sampler2D t;uniform float th;vec4 smMain(){vec4 fragOut=vec4(0.);vec3 c=texture2D(t,vU).rgb;float l=max(c.r,max(c.g,c.b));fragOut=vec4(c*smoothstep(th,th+.12,l),1.);
+return fragOut;}

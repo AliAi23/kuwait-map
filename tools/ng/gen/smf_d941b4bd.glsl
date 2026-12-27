@@ -1,0 +1,2 @@
+varying vec2 vU;uniform sampler2D t;uniform vec2 d;vec4 smMain(){vec4 fragOut=vec4(0.);vec3 s=texture2D(t,vU).rgb*.227;s+=(texture2D(t,vU+d*1.385).rgb+texture2D(t,vU-d*1.385).rgb)*.316;s+=(texture2D(t,vU+d*3.231).rgb+texture2D(t,vU-d*3.231).rgb)*.070;fragOut=vec4(s,1.);
+return fragOut;}

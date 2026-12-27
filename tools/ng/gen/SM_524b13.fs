@@ -1,0 +1,1 @@
+varying vec2 u;uniform sampler2D t;void main(){float a=texture2D(t,u).a;gl_FragColor=vec4(vec3(1.,.78,.46)*(a*a*.9+pow(a,6.)),1.);}

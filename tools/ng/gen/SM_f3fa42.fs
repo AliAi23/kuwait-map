@@ -1,0 +1,1 @@
+varying vec2 vU;uniform sampler2D t;uniform float th;void main(){vec3 c=texture2D(t,vU).rgb;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(th,th+.12,l),1.);}
