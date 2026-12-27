@@ -981,7 +981,7 @@ S.homeFront=p=>{HFp=p;{const hp=p?[mx(p.x),my(p.y)]:null;if(JSON.stringify(hp)!=
  bx(cw+.5,.36,.1,cu,2.86,Z1-.25,white);bx(cw+.5,.36,.1,cu,3.15,Z0+.25,white);bx(.1,.36,cd+.5,U0-.25,2.98,cz,white);bx(.1,.36,cd+.5,U1+.25,2.98,cz,white);
  for(let u=U0;u<=U1+.01;u+=cw/12)bx(.06,.06,cd,u,3.02,cz,steel);for(const z of[Z0,(Z0+Z1)/2,Z1])bx(cw,.07,.07,cu,2.7,z,steel);
  // the white Patrol and the white Evoque, nose in towards the wall, in the two bays on the right as you face the house from the street
- try{for(const[id,u]of[['cross',(U0+U(2.3))/2],['big',(U(2.3)+U(8.1))/2]]){const sp=Cars.LIST.find(c=>c.id===id)||Cars.LIST[0],cg=Cars.build(sp,'#f3f3f1',(m,k)=>patch(m,{k}));cg.position.set(u,0,-3.6);cg.rotation.y=-Math.PI/2;g.add(cg)}}catch(e){}
+ try{for(const[id,u]of[['cross',(U0+U(2.3))/2],['patrol',(U(2.3)+U(8.1))/2]]){const sp=Cars.LIST.find(c=>c.id===id)||Cars.LIST[0],cg=Cars.build(sp,'#f3f3f1',(m,k)=>patch(m,{k}));cg.position.set(u,0,-3.6);cg.rotation.y=-Math.PI/2;g.add(cg)}}catch(e){}
  // one big shady tree inside the wall at the garage end of the yard (you asked for the one at the back corner to go), the same real-looking tree as the streets (a thin forked trunk and a loose crown of fine leaves), drawn larger
  {const K=S._hk||(S._hk=conoKit({seed:23,cy:4.5,rx:2.3,ry:2.4,fork:1.4,nc:120,cs:1.2,minR:.03,r0:.19})),WM=furnI?furnI.tree.material:std(0x8a7a66,.95);
   for(const[u,z,s]of(PL?[[pu0+4.1,3.9,1.02]]:[[-9,4,1.2],[0,6,1.4],[9,5,1.3],[15,7,1.1]])){const k=s*1.55,w=new T.Mesh(K.wood,WM),l=new T.Mesh(K.leaf,cardMat());for(const m of[w,l]){m.position.set(u,0,z);m.scale.setScalar(k);m.rotation.y=u*1.7;m.castShadow=true;m.receiveShadow=m===w;g.add(m)}}}

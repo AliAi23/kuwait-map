@@ -1,10 +1,10 @@
 {
- "v": "10.0.23",
+ "v": "10.0.24",
  "minApk": 60,
  "files": {
-  "cars.js": "ebd6a887b1b3710fe6a8cba3b4c566720204d92b458fdb59392ae26473f11250",
+  "cars.js": "a3ce07f4187e510aa4b5a15f703fbc4eeeb45b22a2303de85b04af31d197d810",
   "app.js": "fd2dbb8c948c8fd67257629993beb721bf4c5af866a3e378ebae6683b6365113",
-  "city.js": "4c34d0728d2d0e2484b1c4bd5019dd688b30c20583fce8562edff35d008f9189",
+  "city.js": "bc4908c4496047cfead6a17cd424a7416332b5526f986433dd6ebabb0faf5e5e",
   "index.html": "2ed89842a84a32b9594661ea76ffd5481f7ad780549f943b50598395f6ffeeff",
   "native.js": "fe08f24961d90022b0548df576e64c3fb0d580771410c1aff8443a1936c2c8b6",
   "data.js": "e3d05adf6c79f02a68f66eec97fb170be26179192fde52abfe8484321e5be525",
@@ -109,7 +109,8 @@
   "data/car-sedan.glb": "b85763e4cfa7ac7f1fb6aa20ae75cb725350fd0352117dd73227376652e1045f",
   "data/car-van.glb": "cad972295e0502acc2d4f549975303208043eb7b99b1991b8798ecac1e691fc6",
   "data/cars-lite.glb": "62389971aa93b88da7bef198dbcc4f4f3e6080bbdb5d77f00714f9e93260ab8b",
-  "data/spots.json": "80217769fd2e14d8d6d143bbf96911adba54391e0516ef6060420d09a2b9bb5c"
+  "data/spots.json": "80217769fd2e14d8d6d143bbf96911adba54391e0516ef6060420d09a2b9bb5c",
+  "data/car-patrol.glb": "426c21ab146c8ed210653e392c31f23155678549a15c33cb60c13ce636f0210e"
  },
  "apk": {
   "code": 60,

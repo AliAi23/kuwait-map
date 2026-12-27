@@ -3,8 +3,9 @@
    data/car-<id>.glb is the full car, data/cars-lite.glb holds the light copies used for traffic and parked cars. Front is +x, up is +y, metres. */
 window.Cars=(()=>{const T=window.THREE;if(!T)return{LIST:[],COL:[],OLD:{}};T.ColorManagement.enabled=true;
 const J='جيبات',S='سيارات صالون',O='أنواع ثانية';
-/* f: front lamps (height, side), t: back lamps (height, side) */
+/* f: front lamps (height, side), t: back lamps (height, side). The Nissan Patrol is the 2025 model at its real size (5.33 x 2.04 x 1.95 m), shaped from the big SUV body with its own back: the full-width red light over a black band, tall corner lamps, glass roof panel, body-colour mirrors and two bumper guards; it borrows the big SUV's light copy */
 const LIST=[
+{id:'patrol',n:'نيسان باترول',k:J,c:'#f2f3f1',L:5.33,W:2.04,H:1.95,hood:1.21,bot:.36,f:[1.08,.81],t:[1.21,.90],lite:'big'},
 {id:'big',n:'جيب كبير',k:J,c:'#f2f3f1',L:5.20,W:2.10,H:2.04,hood:1.24,bot:.36,f:[1.10,.86],t:[1.24,.95]},
 {id:'mid',n:'جيب وسط',k:J,c:'#15181b',L:4.90,W:2.05,H:2.12,hood:1.28,bot:.38,f:[1.13,.82],t:[1.30,.90]},
 {id:'desert',n:'جيب بر',k:J,c:'#cdb58a',L:4.80,W:2.16,H:2.26,hood:1.34,bot:.48,f:[1.12,.82],t:[1.24,.98]},
@@ -16,7 +17,7 @@ const LIST=[
 {id:'pickup',n:'ونيت',k:O,c:'#f2f3f1',L:5.50,W:2.10,H:1.93,hood:1.24,bot:.43,f:[1.04,.86],t:[1.16,.98]},
 {id:'van',n:'فان عائلي',k:O,c:'#8d9499',L:5.15,W:1.99,H:1.85,hood:1.06,bot:.26,f:[.84,.80],t:[1.10,.90]}];
 LIST.forEach(s=>{s.hf=s.hood;s.roof=[0,s.H]});
-const OLD={sport:'cross',calm:'lux',patrol:'big',lc:'mid',prado:'desert',yukon:'big',tahoe:'big',lx:'lux',x5:'cross',g:'desert'};
+const OLD={sport:'cross',calm:'lux',lc:'mid',prado:'desert',yukon:'big',tahoe:'big',lx:'lux',x5:'cross',g:'desert'};
 const COL=['#f2f3f1','#15181b','#8d9499','#1d4f91','#7c1620','#cdb58a','#2d4a3c'];
 const spec=id=>LIST.find(x=>x.id===(OLD[id]||id))||LIST[0];
 const api={LIST,COL,OLD,changed:null};const tell=()=>{try{api.changed&&api.changed()}catch(e){}};
@@ -49,7 +50,7 @@ const own=(m,...tx)=>{m.addEventListener('dispose',()=>tx.forEach(t=>t.dispose()
 const lites={};let liteTex=null,liteP=null;const LM=[];
 const liteLoad=()=>liteP||(liteP=(async()=>{const{geo,tex}=await parse(await read('data/cars-lite.glb'),[1]);liteTex=tex;tex[0].anisotropy=2;for(const k in geo){const g=lites[k]||(lites[k]=new T.BufferGeometry()),q=geo[k];for(const a in q.attributes)g.setAttribute(a,q.attributes[a]);g.setIndex(q.index);g.boundingSphere=q.boundingSphere}LM.forEach(f=>f());tell()})().catch(e=>{console.warn('cars-lite',e);liteP=null;setTimeout(liteLoad,8000)}));
 /* the light copies face +z, as the traffic expects */
-const lo=(id,far)=>{const k=spec(id).id+(far?1:0);if(!lites[k])lites[k]=new T.BufferGeometry();if(!lites[k].attributes.position){const g=lites[k];g.setAttribute('position',new T.Float32BufferAttribute(9,3));g.setAttribute('normal',new T.Float32BufferAttribute(9,3));g.setAttribute('uv',new T.Float32BufferAttribute(6,2));g.boundingSphere=new T.Sphere(new T.Vector3(),1)}liteLoad();return lites[k]};
+const lo=(id,far)=>{const k=(spec(id).lite||spec(id).id)+(far?1:0);if(!lites[k])lites[k]=new T.BufferGeometry();if(!lites[k].attributes.position){const g=lites[k];g.setAttribute('position',new T.Float32BufferAttribute(9,3));g.setAttribute('normal',new T.Float32BufferAttribute(9,3));g.setAttribute('uv',new T.Float32BufferAttribute(6,2));g.boundingSphere=new T.Sphere(new T.Vector3(),1)}liteLoad();return lites[k]};
 let white=null;const blank=()=>{if(!white){white=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);white.needsUpdate=true}return white};
 const loMat=(wrap,turn=true)=>{const m=new T.MeshStandardMaterial({map:blank(),roughness:.30,metalness:.30});wrap&&wrap(m,'car-lite');chain(m,s=>{let v=s.vertexShader;
   if(turn)v=v.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nobjectNormal=vec3(-objectNormal.z,objectNormal.y,objectNormal.x);').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=vec3(-transformed.z,transformed.y,transformed.x);');s.vertexShader=v;
