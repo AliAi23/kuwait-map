@@ -31,7 +31,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 :root.night #sb,:root.night #side button,:root.night #sheet,:root.night #chips button{border-color:#ffffff14}
 .pri{background:linear-gradient(135deg,#14bcc6,#00707a);box-shadow:0 8px 20px #00747c4d;letter-spacing:.2px}
 :root.night .pri{background:linear-gradient(135deg,#4fe4ea,#139ea7);color:#03262a}
-#nav{background:linear-gradient(135deg,#007780ee,#003f45ee)!important;border:1px solid #ffffff2e;backdrop-filter:blur(14px)}
+#nav{background:linear-gradient(135deg,#007780ee,#003f45ee)!important;border:1px solid #ffffff2e;backdrop-filter:blur(14px)} #simT{display:inline-block;margin-top:4px;padding:1px 10px;border-radius:9px;background:#ffb020;color:#2b1b00;font-size:13px;font-weight:700}#simT[hidden]{display:none}html.car #simT{font-size:16px}
 #side button:active,#chips button:active,.pri:active,.sec:active{transform:scale(.96)}
 #side button,#chips button,.pri,.sec{transition:transform .12s ease}
 #sheet{box-shadow:0 -6px 30px #06202a2e}
@@ -93,7 +93,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 html.srch #sheet.clear h2{display:none}html.srch #sheet.clear{z-index:5;top:var(--sht)!important;bottom:auto!important;max-height:none!important}#sheet.clear{background:transparent!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}#sheet.clear button{pointer-events:auto}#sheet.clear h2,#sheet.clear .quick button{color:#fff;text-shadow:0 1px 3px #000,0 0 10px #000c}#sheet.clear .quick i{background:#0d1a20d9;box-shadow:0 2px 10px #0008}
 @media(min-width:700px){#top,#sheet{inset-inline:12px auto;width:370px}#top{top:12px}#sheet{bottom:12px;border-radius:22px;max-height:calc(100% - 190px)}#side{bottom:34px}#say{inset-inline:396px 72px;bottom:24px}.maplibregl-ctrl-bottom-right{right:388px!important;bottom:0!important}.drive.ctl #spd{inset-inline-start:394px}}
 </style>
-<div id="lanes" hidden></div><div id="nav" hidden><svg class="i" viewBox="0 0 24 24"><path id="nA" d=""/></svg><div class="g"><b id="nD" class="nw"></b><span id="nT"></span></div></div>
+<div id="lanes" hidden></div><div id="nav" hidden><svg class="i" viewBox="0 0 24 24"><path id="nA" d=""/></svg><div class="g"><b id="nD" class="nw"></b><span id="nT"></span><small id="simT" hidden>محاكاة</small></div></div>
 <div id="al" role="status" hidden><svg class="i" viewBox="0 0 24 24"><path d="M3 7h12v9H3zM15 10l6-3v9l-6-3"/></svg><span id="aT"></span></div>
 <div id="spd" hidden><div><b id="kmh">0</b><small>كم/س</small></div><div id="lim"></div></div>
 <div id="say" aria-live="polite" hidden></div><div id="ceta" hidden></div><div id="fuel" role="status" hidden><svg class="i" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M7 8h6M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg><span id="fT"></span></div><div id="rainv" hidden></div><div id="fogv" hidden></div>
