@@ -1,10 +1,10 @@
 {
- "v": "next-6",
+ "v": "next-7",
  "minApk": 60,
  "files": {
   "cars.js": "870a57add830759bf10509282ddc76298e988b2fbb629a60ae64ac8efe3b4b3a",
   "app.js": "0004c72161f9372727d1c5f0bac3fd1e2ee413bcdc7130573c6493bd0fbf3292",
-  "city.js": "c5f39c79593f2534ffcaff48a48bf0f3bd956834bd71df4ca6c6e8fbe280d639",
+  "city.js": "686466bf73be9c5742a11986c86c8b5134534498306b59cab62ee1b9580f4abd",
   "index.html": "95bd65f6581503c2ba7ff6bd79f7153d4ed202ebf55ba80dfb0451db51be99da",
   "native.js": "fe08f24961d90022b0548df576e64c3fb0d580771410c1aff8443a1936c2c8b6",
   "data.js": "e3d05adf6c79f02a68f66eec97fb170be26179192fde52abfe8484321e5be525",
@@ -114,7 +114,7 @@
   "data/tex-agg.jpg": "e0dd18ba65b9ac11c21bab52b7fead5a0574902b0ec374ba33775e716136125d",
   "data/tex-plaster.jpg": "8520bf9f6480b16590208abd825bf29f15005b8060b082aa24e92c9017203c8f",
   "data/tex-sand.jpg": "943a9da446802137fe27192c9ce1aa2f500eb9d2c4992889dbe040541fdb45fe",
-  "ng-facade.js": "2e1b4aa3c694e6b6c592250b187c0eb693a39f6e30e22a057becc012136e69c4",
+  "ng-facade.js": "86db199e6195ff3a07997a01599fb45bacf9d1d85fa5af03c62805bbe1633b0e",
   "ng-surf.js": "4803b6aa16bd3484aad1e7f8c180496bf423d91cd5dbe15e1bfbdac4d6475947",
   "lib/three.webgpu.min.js": "6fb298ff52c9e31130eb69ce2f2114b8ee8e9c6b0783487a404fd60b0b6b5c74"
  },
