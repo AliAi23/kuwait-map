@@ -116,7 +116,12 @@ html.hud #nav,html.hud #spd,html.hud #ceta,html.hud #clk,html.hud #rvB{display:n
 #hB svg{width:max(18px,calc(var(--u)*3));height:max(18px,calc(var(--u)*3));fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #hB button[aria-pressed="true"]{background:rgba(31,120,230,.85)}
 html.hud #dm{z-index:8}
-html.hud #kwmeter{top:calc(var(--ct,0px) + var(--u)*8)!important;left:auto!important;right:calc(var(--cr,0px) + 18px)!important;opacity:.75}
+/* the speed meter (test only) sits under the limit sign, clear of the clock */
+html.hud #kwmeter{top:calc(var(--ct,0px) + 40vh)!important;bottom:auto!important;right:auto!important;left:calc(var(--cl,0px) + 14px)!important;opacity:.7;transform:scale(.85);transform-origin:left top}
+/* lane arrows: in the drive screen they go top centre, clear of the turn text and the simulation buttons on the left */
+html.hud #lanes{top:calc(var(--ct,0px) + 12px);left:auto;right:calc(var(--cr,0px) + 190px);transform:none}
+/* the trip card's top row: the arrival time on the left, minutes and km on the right, never run together */
+#hTrip{min-width:270px}#hTrip .r1 b{padding-right:12px}#hTrip .r1{flex-wrap:nowrap;column-gap:10px}
 /* the car screen: the buttons show once the car app passes taps on (a newer car app); until then only the cards */
 html.car:not(.ctap) #hB,html.car:not(.ctap) #hEnd,html.car:not(.ctap) #hTrip .r3,html.car:not(.ctap) #hMd .ct{display:none!important}
 html.car:not(.ctap) #hTrip{height:auto;padding-bottom:calc(var(--u)*1.7)}
