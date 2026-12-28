@@ -70,7 +70,9 @@ for x in d:
         elif nm=='emissivemap_fragment':g+=f'vec3 emissiveMain(vec3 eIn,vec4 diffuseColor,vec3 normal){{vec3 totalEmissiveRadiance=eIn;\n{v}\nreturn totalEmissiveRadiance;}}\n'
         else:g+=f'/* UNHANDLED {nm}:\n{v}\n*/\n'
     g+='/* VERTEX\n'+'\n'.join(f'{kk}: {v}' for kk,v in vert.items())+'\n*/\n'
-    FIX=[('for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){','for(int x=-1;x<=1;x++){for(int y=-1;y<=1;y++){for(int z=-1;z<=1;z++){'),('d=min(d,length(o+r-f));}','d=min(d,length(o+r-f));}}}'),('edg),w*=','edg);w*=')]
+    FIX=[('for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){','for(int x=-1;x<=1;x++){for(int y=-1;y<=1;y++){for(int z=-1;z<=1;z++){'),('d=min(d,length(o+r-f));}','d=min(d,length(o+r-f));}}}'),('edg),w*=','edg);w*='),
+        # the car paint: per-car colour comes in as vIC (the new materials multiply it in again afterwards, hence the division)
+        ('float lpm=0.;float llu=0.;','varying vec3 vIC;float lpm=0.;float llu=0.;'),('{vec3 pc=vec3(1.);','{vec3 pc=vIC;'),('diffuseColor=vec4(diffuseColor.rgb+pc*diffuseColor.a*1.6,1.);','diffuseColor=vec4((diffuseColor.rgb+pc*diffuseColor.a*1.6)/max(pc,vec3(.002)),1.);')]
     for a,b in FIX:g=g.replace(a,b)
     pr=x.get('props',{})
     def ifd(mm):return mm.group(2) if {'USE_COLOR':pr.get('vc'),'USE_MAP':pr.get('map')}.get(mm.group(1)) else ''

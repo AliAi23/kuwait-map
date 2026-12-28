@@ -6,13 +6,13 @@ varying float vFd;uniform float uNight,uFogD,fxVl;uniform vec3 uFogC,uSunD;
 
 
 
-float lpm=0.;float llu=0.;
+varying vec3 vIC;float lpm=0.;float llu=0.;
 
 /*map_fragment*/
 vec4 colorMain_map_fragment(vec4 dcIn){vec4 diffuseColor=dcIn;
-{vec3 pc=vec3(1.);
+{vec3 pc=vIC;
 
-lpm=diffuseColor.a;llu=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor=vec4(diffuseColor.rgb+pc*diffuseColor.a*1.6,1.);}
+lpm=diffuseColor.a;llu=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor=vec4((diffuseColor.rgb+pc*diffuseColor.a*1.6)/max(pc,vec3(.002)),1.);}
 return diffuseColor;}
 float roughMain(float rIn){float roughnessFactor=rIn;
 if(uLp>0.){float gl=(1.-smoothstep(.02,.08,lpm))*(1.-smoothstep(.10,.22,llu));float pm=smoothstep(.02,.12,lpm);roughnessFactor=mix(mix(.72,.07,gl),.30,pm);}
