@@ -9,7 +9,7 @@ varying vec4 vRd;varying vec2 vRk;varying vec2 vLp;uniform sampler2D uNb,uNg;vec
 uniform float uPom;
 /* parallax occlusion: the joints between paving blocks are really sunk, so up close and low down a block's edge hides part of the joint behind it */
 float pjH(vec2 q){q.x+=.5*mod(floor(q.y),2.);vec2 f=fract(q);float e=min(min(f.x,1.-f.x)*.42,min(f.y,1.-f.y)*.21);return 1.-smoothstep(.004,.014,e);}
-vec2 pomQ(vec2 q,vec3 N){vec3 P=-vViewPosition,q0=dFdx(P),q1=dFdy(P);vec2 a=dFdx(q),b=dFdy(q);vec3 p=cross(q1,N),r=cross(N,q0);float det=dot(q0,p);if(abs(det)<1e-12)return q;
+vec2 pomQ(vec2 q,vec3 N){vec3 P=-vViewPosition,q0=dFdx(P),q1=dFdy(P);vec2 a=dFdx(q),b=dFdy(q);vec3 p=cross(q1,N),r=cross(N,q0);float det=dot(q0,p);det=abs(det)<1e-12?1e-12:det;
  vec3 Tq=(p*a.x+r*b.x)/det,Bq=(p*a.y+r*b.y)/det,V=normalize(vViewPosition);float vn=max(dot(V,N),.12);vec2 dir=-vec2(dot(Tq,V),dot(Bq,V))/vn*.018;
  float l=0.;vec2 cq=q;for(int i=0;i<10;i++){if(l>=pjH(cq))break;l+=.1;cq=q+dir*l;}return cq;}
 uniform float uNm,fxR;

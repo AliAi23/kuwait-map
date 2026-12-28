@@ -71,6 +71,8 @@ for x in d:
         else:g+=f'/* UNHANDLED {nm}:\n{v}\n*/\n'
     g+='/* VERTEX\n'+'\n'.join(f'{kk}: {v}' for kk,v in vert.items())+'\n*/\n'
     FIX=[('for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){','for(int x=-1;x<=1;x++){for(int y=-1;y<=1;y++){for(int z=-1;z<=1;z++){'),('d=min(d,length(o+r-f));}','d=min(d,length(o+r-f));}}}'),('edg),w*=','edg);w*='),
+        # the pavement depth helper: no early return (the new shading code cannot leave a function from inside a branch)
+        ('float det=dot(q0,p);if(abs(det)<1e-12)return q;','float det=dot(q0,p);det=abs(det)<1e-12?1e-12:det;'),
         # the car paint: per-car colour comes in as vIC (the new materials multiply it in again afterwards, hence the division)
         ('float lpm=0.;float llu=0.;','varying vec3 vIC;float lpm=0.;float llu=0.;'),('{vec3 pc=vec3(1.);','{vec3 pc=vIC;'),('diffuseColor=vec4(diffuseColor.rgb+pc*diffuseColor.a*1.6,1.);','diffuseColor=vec4((diffuseColor.rgb+pc*diffuseColor.a*1.6)/max(pc,vec3(.002)),1.);')]
     for a,b in FIX:g=g.replace(a,b)
