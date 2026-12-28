@@ -1,11 +1,11 @@
 {
- "v": "next-12",
+ "v": "next-13",
  "minApk": 60,
  "files": {
   "cars.js": "817035a6f2db6c82ce4523f3587051c587e6cea7c5155e4be1ab2ca4c69247cc",
-  "app.js": "fc472186f6a1f84b30f87e19ecb5b1d5cd090a9bb0d8d9a0c81f09b35ec07954",
-  "city.js": "06e4eeeb1b7d84b704b8f8b12fee12c54f0afe7a1f7e3b82e297f436829880c6",
-  "index.html": "7cdac5e9337132442d67833788a8fa4c7d0264e5afb860b6f987cd842539982e",
+  "app.js": "d3b53850cbfdd0c69bf2c0cf64770106f6bcd0e561c1dcc3fc970af9900ddb28",
+  "city.js": "838376f0eaa3311dc0fd82e3ea097edde9dfe163c05309fa4f0c525f7813768e",
+  "index.html": "f58c88119a3ed12c88472040aa61e8d68e89ca7cda2c9ac6b89055e95be494da",
   "native.js": "fe08f24961d90022b0548df576e64c3fb0d580771410c1aff8443a1936c2c8b6",
   "data.js": "e3d05adf6c79f02a68f66eec97fb170be26179192fde52abfe8484321e5be525",
   "voice.js": "44285b68d7aa6f9bc89a3c7699532a2617220172d015eda9a4f83eb1cc78b988",
