@@ -822,10 +822,11 @@ const colorMain = Fn( ( [] ) => {
 			base.assign( mix( base, mix( vec3( .28, .30, .32 ), vec3( .66, .63, .57 ), step( .5, h1( sd.add( .9 ) ) ) ), fb.mul( q1 ) ) );
 			const sbd = step( .3, h1( bay.mul( .71 ).add( sd.mul( 3. ) ) ) ).mul( fb ).mul( q1 ).toVar(); sbd.assign(sbd);
 			const sci = h1( bay.mul( 1.9 ).add( sd.mul( 7. ) ) ).toVar(); sci.assign(sci);
-			const sco = select( sci.lessThan( .2 ), vec3( .75, .06, .06 ), select( sci.lessThan( .38 ), vec3( .04, .30, .70 ), select( sci.lessThan( .52 ), vec3( .03, .50, .30 ), select( sci.lessThan( .66 ), vec3( .95, .66, .08 ), select( sci.lessThan( .8 ), vec3( .93, .93, .90 ), vec3( .50, .10, .52 ) ) ) ) ) ).toVar(); sco.assign(sco);
-			const ltr = step( .3, y.sub( 4.1 ) ).mul( step( y.sub( 4.1 ), .72 ) ).mul( step( .14, qx ) ).mul( step( qx, .86 ) ).mul( step( .42, h2( vec2( floor( u.mul( 2.8 ) ), bay.add( sd ) ) ) ) ).toVar(); ltr.assign(ltr);
-			base.assign( mix( base, mix( sco, select( sci.greaterThan( .66 ).and( sci.lessThan( .8 ) ), vec3( .08, .10, .14 ), vec3( .97, .96, .92 ) ), ltr ), sbd ) );
-			sgn.assign( max( sgn, sbd.mul( .9 ) ) );
+			const sco = select( sci.lessThan( .2 ), vec3( .75, .06, .06 ), select( sci.lessThan( .38 ), vec3( .04, .30, .70 ), select( sci.lessThan( .52 ), vec3( .03, .50, .30 ), select( sci.lessThan( .66 ), vec3( .85, .52, .05 ), select( sci.lessThan( .8 ), vec3( .02, .42, .46 ), vec3( .50, .10, .52 ) ) ) ) ) ).toVar(); sco.assign(sco);
+			const lx = fract( u.mul( 3.2 ) ).toVar(); lx.assign(lx);
+			const ltr = step( .36, y.sub( 4.1 ) ).mul( step( y.sub( 4.1 ), .64 ) ).mul( step( .28, qx ) ).mul( step( qx, .72 ) ).mul( step( .5, h2( vec2( floor( u.mul( 3.2 ) ), bay.add( sd ) ) ) ) ).mul( step( .22, lx ) ).mul( step( lx, .7 ) ).toVar(); ltr.assign(ltr);
+			base.assign( mix( base, mix( sco, vec3( .97, .96, .92 ), ltr ), sbd ) );
+			sgn.assign( max( sgn, sbd.mul( add( .32, mul( .3, ltr ) ) ) ) );
 			base.mulAssign( sub( 1., mul( .18, step( y, .35 ) ) ) );
 
 		} ).ElseIf( kd.greaterThan( 7.5 ).and( kd.lessThan( 8.5 ) ), () => {
@@ -1164,7 +1165,7 @@ const emissiveMain = Fn( ( [ dif, normal ] ) => {
 
 	em.addAssign( mix( vec3( 1., .66, .34 ), vec3( .82, .88, 1. ), step( .72, h1( vD.x.add( .5 ) ) ) ).mul( wn ).mul( lt ).mul( uNight ).mul( mix( 1.15, .62, gm ) ).mul( rm ).add( vec3( .05, .07, .1 ).mul( wn ).mul( gm ).mul( uNight ) ) );
 	em.addAssign( dif.mul( vec3( 1., .72, .42 ) ).mul( uNight ).mul( .10 ).mul( smoothstep( 9., 0., vU.y ) ).mul( step( vD.z, .25 ) ) );
-	em.addAssign( vec3( 1., .82, .58 ).mul( shg ).mul( uNight ).mul( 1.25 ).mul( step( vD.z, .25 ) ) );
+	em.addAssign( vec3( 1., .78, .5 ).mul( shg ).mul( uNight ).mul( .7 ).mul( step( vD.z, .25 ) ) );
 
 	return em;
 
