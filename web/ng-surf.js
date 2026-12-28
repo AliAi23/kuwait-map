@@ -1058,9 +1058,10 @@ const nK = float( 0. ).toVar('nK');
 const uPom = X.uPom;
 
 const pjH = Fn( ( [ q ] ) => {
+	const q_v = q.toVar(); q_v.assign(q_v);
 
-	q.x.addAssign( mul( .5, mod( floor( q.y ), 2. ) ) );
-	const f = fract( q ).toVar(); f.assign(f);
+	q_v.x.addAssign( mul( .5, mod( floor( q_v.y ), 2. ) ) );
+	const f = fract( q_v ).toVar(); f.assign(f);
 	const e = min( min( f.x, sub( 1., f.x ) ).mul( .42 ), min( f.y, sub( 1., f.y ) ).mul( .21 ) ).toVar(); e.assign(e);
 
 	return sub( 1., smoothstep( .004, .014, e ) );

@@ -37,6 +37,8 @@ js = js.replace(/export const (\w+) = \/\*@__PURE__\*\/ Fn\( (?:\( \[([^\]]*)\] 
   body = body.replace(/^(\t+)const (\w+) = (.*);$/gm, (mm, t, v, e) => /^property\(/.test(e) ? `${t}const ${v} = ${e}.toVar();` : `${t}const ${v} = ${e}.toVar(); ${v}.assign(${v});`);
   // shared values start at the top of every entry function
   if (/^(colorMain|normalMain|roughMain|metalMain|emissiveMain|smMain)/.test(n) && shared.length) body = '\n\t' + shared.map(x => `${x}.assign(${x});`).join('') + body;
+  // GLSL passes values in by copy and lets a function change its copy; WebGPU's shading language does not: copy such inputs first
+  { const ps = args.split(',').map(x => x.trim()).filter(Boolean); for (const p of ps) { if (new RegExp('\\b' + p + '(\\.[xyzw]+)?\\.(assign|addAssign|subAssign|mulAssign|divAssign)\\(').test(body)) { body = body.replace(new RegExp('\\b' + p + '\\b', 'g'), p + '_v'); args = args.replace(new RegExp('\\b' + p + '\\b'), p); body = `\n\tconst ${p}_v = ${p}.toVar(); ${p}_v.assign(${p}_v);` + body; } } }
   fns.push(n);
   return `const ${n} = Fn( ( [${args}] ) => {${body}\n}${usesShared ? '' : ', ' + lay} );`;
 });
