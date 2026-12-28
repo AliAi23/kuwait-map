@@ -1,11 +1,11 @@
 {
- "v": "next-9",
+ "v": "next-10",
  "minApk": 60,
  "files": {
   "cars.js": "817035a6f2db6c82ce4523f3587051c587e6cea7c5155e4be1ab2ca4c69247cc",
-  "app.js": "0004c72161f9372727d1c5f0bac3fd1e2ee413bcdc7130573c6493bd0fbf3292",
-  "city.js": "09929b2501eb36b8fb923151106f5c8d85ed6b67a8fd020775d3f525068aaea0",
-  "index.html": "95bd65f6581503c2ba7ff6bd79f7153d4ed202ebf55ba80dfb0451db51be99da",
+  "app.js": "f8bf93aaa512b9df68b16bca8f77991b825764ad98de632b60aaa26a43a298c3",
+  "city.js": "704b0eea5810e453da92b9ba8c9883c911086d1677038f1951f8105a52e0805a",
+  "index.html": "d8b17b00c7ed30b6adf3295d8b09332a8fbbd62e5e4d52a9c75f8ef46c02b322",
   "native.js": "fe08f24961d90022b0548df576e64c3fb0d580771410c1aff8443a1936c2c8b6",
   "data.js": "e3d05adf6c79f02a68f66eec97fb170be26179192fde52abfe8484321e5be525",
   "voice.js": "44285b68d7aa6f9bc89a3c7699532a2617220172d015eda9a4f83eb1cc78b988",
@@ -115,8 +115,9 @@
   "data/tex-plaster.jpg": "8520bf9f6480b16590208abd825bf29f15005b8060b082aa24e92c9017203c8f",
   "data/tex-sand.jpg": "943a9da446802137fe27192c9ce1aa2f500eb9d2c4992889dbe040541fdb45fe",
   "ng-facade.js": "86db199e6195ff3a07997a01599fb45bacf9d1d85fa5af03c62805bbe1633b0e",
-  "ng-surf.js": "4803b6aa16bd3484aad1e7f8c180496bf423d91cd5dbe15e1bfbdac4d6475947",
-  "lib/three.webgpu.min.js": "6fb298ff52c9e31130eb69ce2f2114b8ee8e9c6b0783487a404fd60b0b6b5c74"
+  "ng-surf.js": "377ba426e5f5e562caea3c022936e2e5e1ae0f2673f85a566df747066c206986",
+  "lib/three.webgpu.min.js": "6fb298ff52c9e31130eb69ce2f2114b8ee8e9c6b0783487a404fd60b0b6b5c74",
+  "hud.js": "e48f890079192a49a6fc73cf239de309ac26442361ea3eee62eba60cb992afee"
  },
  "apk": {
   "code": 60,
