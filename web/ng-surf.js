@@ -1718,7 +1718,8 @@ const smMain = Fn( ( [] ) => {
 			const j = N.xz.mul( div( .30, add( 1., d.mul( .012 ) ) ) ).toVar(); j.assign(j);
 			q.addAssign( vec2( j.x.negate().mul( .35 ).sub( j.y.mul( .2 ) ), abs( j.y ).negate().mul( .5 ).sub( abs( j.x ).mul( .25 ) ) ) );
 			const b = smoothstep( vec2( 0. ), vec2( .06 ), q ).mul( smoothstep( vec2( 0. ), vec2( .06 ), sub( 1., q ) ) ).toVar(); b.assign(b);
-			const r = rfT.sample( q ).mul( .5 ).add( rfT.sample( q.add( vec2( .004, - .012 ) ) ).mul( .25 ) ).add( rfT.sample( q.add( vec2( - .003, .010 ) ) ).mul( .25 ) ).toVar(); r.assign(r);
+			const qf = vec2( q.x, sub( 1., q.y ) ).toVar(); qf.assign(qf);
+			const r = rfT.sample( qf ).mul( .5 ).add( rfT.sample( qf.add( vec2( .004, .012 ) ) ).mul( .25 ) ).add( rfT.sample( qf.add( vec2( - .003, - .010 ) ) ).mul( .25 ) ).toVar(); r.assign(r);
 			rfA.assign( r.a.mul( b.x ).mul( b.y ).mul( rfK ) );
 
 			If( rfA.greaterThan( .002 ), () => {

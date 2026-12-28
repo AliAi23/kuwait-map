@@ -9,7 +9,7 @@ vec3 kwAces(vec3 c){c*=1.23;const mat3 i=mat3(.59719,.07600,.02840,.35458,.90834
 vec4 smMain(){vec4 fragOut=vec4(0.);float d=length(vv);vec3 V=vv/d;vec2 p=vw.xz+of;float px=max(fwidth(p.x),fwidth(p.y));vec3 N=seaN(p,px);float nv=max(dot(N,V),.03),F=.03+.97*pow(1.-nv,5.);F=min(F,.72);
  vec3 R=reflect(-V,N);R.y=abs(R.y);vec3 sky=mix(hz,tp,smoothstep(0.,.55,R.y));float rfA=0.;
  if(rfK>0.){vec4 rc=rfM*vec4(vw.x,-1.2,vw.z,1.);if(rc.w>0.){vec2 q=rc.xy/rc.w*.5+.5,j=N.xz*(.30/(1.+d*.012));q+=vec2(-j.x*.35-j.y*.2,-abs(j.y)*.5-abs(j.x)*.25);vec2 b=smoothstep(vec2(0.),vec2(.06),q)*smoothstep(vec2(0.),vec2(.06),1.-q);
-  vec4 r=texture2D(rfT,q)*.5+texture2D(rfT,q+vec2(.004,-.012))*.25+texture2D(rfT,q+vec2(-.003,.010))*.25;rfA=r.a*b.x*b.y*rfK;
+  vec2 qf=vec2(q.x,1.-q.y);vec4 r=texture2D(rfT,qf)*.5+texture2D(rfT,qf+vec2(.004,.012))*.25+texture2D(rfT,qf+vec2(-.003,-.010))*.25;rfA=r.a*b.x*b.y*rfK;
   if(rfA>.002){vec3 rl=linearToOutputTexel(vec4(kwAces(r.rgb/max(r.a,.01)),1.)).rgb;sky=mix(sky,rl,rfA);F=max(F,mix(F,.32+.6*F,rfA));}}}
  float pt=vn(p*.0045+t*.004)*.6+vn(p*.017)*.4;vec3 deep=mix(vec3(.035,.24,.33),vec3(.06,.36,.43),pt);deep=mix(deep,vec3(.012,.045,.075),nt);deep=mix(deep,deep*vec3(1.1,.86,.8),lo);
  vec3 c=mix(deep,sky,F);float sp=max(dot(R,sun),0.);{vec3 gc=mix(vec3(1.,.95,.85),vec3(1.,.72,.42),lo);float gn=1.-nt*.75;if(fxAc>0.)c=acO(acI(c)+gc*(pow(sp,520.)*2.4+pow(sp,70.)*.07+pow(sp,14.)*.008)*gn);else c+=gc*(pow(sp,420.)*1.5+pow(sp,60.)*.16)*gn;}
