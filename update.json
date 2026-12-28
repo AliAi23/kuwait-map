@@ -1,11 +1,11 @@
 {
- "v": "10.0.31",
+ "v": "next-1",
  "minApk": 60,
  "files": {
-  "cars.js": "0fcb4f51cd43847349197d3a83d73dedf59afcd0a7d007281d3753561431396a",
-  "app.js": "7f4b67a6d8ba58eec5d0bde1b95cc5775eaa470a79e5018002c86d46718d432f",
-  "city.js": "be15f3ed59d5313ce2ff78d89077d0688bf96e08dd1e25f27d4720c8c783b530",
-  "index.html": "3a0c60289e1c734cf56e957fb2c09a494b5667c67cb7a43c8ab68bce7a6a9f2d",
+  "cars.js": "94833ff66f5cdfffd25f3cd2c9762138751e308b3db8a95a102a063a9e3c0520",
+  "app.js": "4703373186d60f3f2bf0181de4ab2f400e14ca4de706524daf8c1b7c53f06760",
+  "city.js": "3b3354fdb18e3454bff8c712baf43f528f149173927bf2fdd9ebf86c9af2a144",
+  "index.html": "7e8df2d10b2699438698c3a5b27a68eb2f828c8eb72a4c07f0018cff3aefd10b",
   "native.js": "fe08f24961d90022b0548df576e64c3fb0d580771410c1aff8443a1936c2c8b6",
   "data.js": "e3d05adf6c79f02a68f66eec97fb170be26179192fde52abfe8484321e5be525",
   "voice.js": "44285b68d7aa6f9bc89a3c7699532a2617220172d015eda9a4f83eb1cc78b988",
@@ -93,7 +93,7 @@
   "lib/maplibre-gl.css": "ab1e70d59ec40465bae7e7030da2f3ccf28133fd502e62bd598eefbadfd7a732",
   "lib/arabic-700.woff2": "04c730b4292731ccedadd5bd80756124364ae4923895145d9cd7b1f28e443de1",
   "lib/arabic-400.woff2": "6010e7fd0dce5d527583951750728cbe3c895efbd16aa0f809ab8c824878c9d8",
-  "lib/three.min.js": "72c8a8302444fb39cb8e04be1f556b2fdca798e606a99b4b37c8cfe3e3ee3272",
+  "lib/three.min.js": "5ad7529b139afff56a049468001c9703747af4ade41373a564ada9b7bbf31f60",
   "lib/latin-700.woff2": "ae2d59f91ecf9f7ed279e4a1fc1a9da8170fb0ce5b9152917a8f759033f5777c",
   "lib/latin-500.woff2": "be6a3b2e37f3ad67aa822a55ce356d28c416331c97530a1ec076c2118240ca2d",
   "lib/latin-600.woff2": "63f4757271e403f7baec0862f284ffaa4560ea6096ba9fe8bc6e585ca656e724",
@@ -113,7 +113,10 @@
   "data/car-patrol.glb": "926dcdd1f23d75da231f13cd9a5872f8a5f98f602e6e40de4af0823bdc354dad",
   "data/tex-agg.jpg": "e0dd18ba65b9ac11c21bab52b7fead5a0574902b0ec374ba33775e716136125d",
   "data/tex-plaster.jpg": "8520bf9f6480b16590208abd825bf29f15005b8060b082aa24e92c9017203c8f",
-  "data/tex-sand.jpg": "943a9da446802137fe27192c9ce1aa2f500eb9d2c4992889dbe040541fdb45fe"
+  "data/tex-sand.jpg": "943a9da446802137fe27192c9ce1aa2f500eb9d2c4992889dbe040541fdb45fe",
+  "ng-facade.js": "56d255a66446f135d1939a92487e492973fd631c1952f89e6e91516f04dd09b9",
+  "ng-surf.js": "f566b906220ea866d2e0d31597e53de76fc7e20c06e31a10ca37505fe8a3a29a",
+  "lib/three.webgpu.min.js": "6fb298ff52c9e31130eb69ce2f2114b8ee8e9c6b0783487a404fd60b0b6b5c74"
  },
  "apk": {
   "code": 60,
