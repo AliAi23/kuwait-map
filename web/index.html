@@ -51,6 +51,16 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 #arrI i:nth-child(2){left:30%;animation-delay:.35s;opacity:.7}
 @keyframes arrBeam{0%{transform:translateX(-60%) rotate(14deg);opacity:0}30%{opacity:1}100%{transform:translateX(60%) rotate(14deg);opacity:.2}}
 @keyframes arrUp{0%{transform:translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+#parkV{position:fixed;inset:0;z-index:60;background:linear-gradient(#f6f7f9,#e4e7eb 70%,#dde1e6);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1d262c;transition:opacity .85s ease,transform .85s ease;padding:24px}
+#parkV .pt{margin:0;font-size:15px;color:#5d6970}
+#parkV h2{margin:4px 0 0;font-size:26px;font-weight:700;text-align:center}
+#parkV canvas{width:min(92vw,720px);height:min(46vh,380px);display:block;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 52%,#000 62%,transparent 100%)}
+#parkV .pc{display:flex;gap:10px;background:rgba(255,255,255,.72);border:1px solid rgba(20,30,40,.08);border-radius:18px;padding:12px 16px;box-shadow:0 6px 24px rgba(20,30,40,.08)}
+#parkV .pc span{display:flex;flex-direction:column;align-items:center;min-width:84px}
+#parkV .pc b{font-size:19px;font-weight:700;white-space:nowrap}
+#parkV .pc i{font-style:normal;font-size:12px;color:#6a767d;margin-top:2px}
+#parkV.out{opacity:0;transform:scale(1.06)}
+@media (orientation:landscape) and (max-height:560px){#parkV{flex-direction:row;flex-wrap:wrap;align-content:center;gap:4px 20px}#parkV .pt,#parkV h2{width:100%;text-align:center}#parkV canvas{width:min(56vw,620px);height:min(62vh,340px)}#parkV .pc{flex-direction:column}}
 </style>
 </head>
 <body>
