@@ -1650,7 +1650,7 @@ const colorMain_color_fragment = Fn( ( [ dcIn ] ) => {
 			const sL = floor( L.add( .5 ) ).mul( .0137 ).add( floor( k.add( .5 ) ).mul( 7. ) ).toVar(); sL.assign(sL);
 			const hp = hs( vec2( ci, sL ) ).toVar(); hp.assign(hp);
 
-			If( hp.greaterThan( .86 ).and( w.greaterThan( 3. ) ), () => {
+			If( hp.greaterThan( 2. ).and( w.greaterThan( 3. ) ), () => {
 
 				const a0 = cl.mul( add( .08, mul( .3, hs( vec2( ci.add( sL.mul( .53 ) ), 3.1 ) ) ) ) ).toVar(); a0.assign(a0);
 				const a1 = a0.add( cl.mul( add( .25, mul( .45, hs( vec2( ci.add( sL.mul( .53 ) ), 5.3 ) ) ) ) ) ).toVar(); a1.assign(a1);
