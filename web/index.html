@@ -43,6 +43,14 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 #simB button{background:#ffffff14!important;border:1px solid #ffffff26!important;color:#fff!important}
 #clk{position:absolute;z-index:7;background:rgba(14,18,22,.6);color:#fff;border:1px solid #ffffff1a;border-radius:12px;padding:3px 10px;font-size:14px;font-weight:600;letter-spacing:.2px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:none;direction:ltr}
 #clk[hidden]{display:none}
+#arrI{position:fixed;inset:0;z-index:40;background:radial-gradient(120% 80% at 50% 110%,#0d1a2a 0%,#05080d 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;pointer-events:none;opacity:1;transition:opacity .9s ease;overflow:hidden}
+#arrI.out{opacity:0}
+#arrI b{font-size:34px;font-weight:700;letter-spacing:.3px;text-shadow:0 0 24px #4aa3ff55;animation:arrUp 1.2s ease both}
+#arrI span{font-size:17px;opacity:.75;animation:arrUp 1.2s .15s ease both}
+#arrI i{position:absolute;width:70%;height:160%;top:-30%;background:linear-gradient(90deg,transparent,#3e8cff22 45%,#9cc8ff33 50%,#3e8cff22 55%,transparent);filter:blur(18px);animation:arrBeam 2.8s ease-in-out both}
+#arrI i:nth-child(2){left:30%;animation-delay:.35s;opacity:.7}
+@keyframes arrBeam{0%{transform:translateX(-60%) rotate(14deg);opacity:0}30%{opacity:1}100%{transform:translateX(60%) rotate(14deg);opacity:.2}}
+@keyframes arrUp{0%{transform:translateY(10px);opacity:0}100%{transform:none;opacity:1}}
 </style>
 </head>
 <body>
