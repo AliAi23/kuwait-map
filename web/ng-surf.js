@@ -2101,8 +2101,8 @@ const smMain = Fn( ( [] ) => {
 	const a = abs( vU.x ).toVar(); a.assign(a);
 	const band = sub( 1., smoothstep( .78, .98, a ) ).toVar(); band.assign(band);
 	const fo = sub( 1., smoothstep( 70., 240., d ) ).mul( smoothstep( 2.4, 5., d ) ).toVar(); fo.assign(fo);
-	const c = col.mul( .95 ).toVar(); c.assign(c);
-	fragOut.assign( vec4( c, band.mul( fo ).mul( .88 ) ) );
+	const c = col.toVar(); c.assign(c);
+	fragOut.assign( vec4( c, band.mul( fo ).mul( .93 ) ) );
 
 	return fragOut;
 

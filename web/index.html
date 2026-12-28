@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>خريطة الكويت 3D</title>
+<title>Kuwait Map 3D</title>
 <meta name="claude:search" content="Arabic 3D map and navigation app for all of Kuwait, built on real streets, building footprints and satellite imagery. Search places, blocks and streets, compare routes, fly over the route like a drone, then follow a simulated drive with spoken turns and a Kuwaiti companion that chats on the way. Looks and works like Google Maps or Waze.">
 <link rel="stylesheet" href="lib/font.css">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
@@ -64,55 +64,68 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 #rvB{display:none;position:absolute;z-index:4;inset-inline-end:12px;bottom:76px;height:40px;padding:0 14px;border-radius:20px;background:rgba(14,18,22,.66);color:#fff;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.drive:not(.ctl) #rvB{display:block}.car #rvB{display:none!important}
 </style>
 <style id="look3">
-/* the drive screen of your Tesla photos: numbers straight on the picture with no boxes, small dark see-through cards with small rounded corners at the bottom */
+/* the drive screen of your Tesla photos, sized against the screen height as measured from them: speed digits about 7% of the height, turn and street text 2.5%, the cards 15% tall; numbers straight on the picture, small dark see-through cards with small rounded corners */
 html.hud #nav,html.hud #spd,html.hud #ceta,html.hud #clk,html.hud #rvB{display:none!important}
 #hud[hidden]{display:none}
-#hud{position:absolute;inset:0;z-index:7;pointer-events:none;color:#fff;font-family:inherit;--hl:calc(var(--cl,0px) + 18px);--ht:calc(var(--ct,0px) + max(10px,env(safe-area-inset-top)));--hr:calc(var(--cr,0px) + 18px);--hb:calc(var(--cb,0px) + max(12px,env(safe-area-inset-bottom)))}
-#hud *{text-shadow:0 1px 3px #0009,0 0 12px #0006}
-#hL{position:absolute;left:var(--hl);top:var(--ht);display:flex;align-items:flex-start;gap:22px;direction:ltr}
-#hSp{display:flex;flex-direction:column;align-items:flex-start;line-height:.86}
-#hSp b{font-size:84px;font-weight:200;letter-spacing:-2px;font-variant-numeric:tabular-nums;font-family:"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif}
-#hSp small{font-size:15px;font-weight:700;letter-spacing:.5px;margin-top:8px;opacity:.95}
+#hud{position:absolute;inset:0;z-index:7;pointer-events:none;color:#fff;--u:1vh;--hl:calc(var(--cl,0px) + max(14px,calc(var(--u)*2)));--ht:calc(var(--ct,0px) + max(8px,env(safe-area-inset-top),calc(var(--u)*2.5)));--hr:calc(var(--cr,0px) + max(14px,calc(var(--u)*2)));--hb:calc(var(--cb,0px) + max(10px,env(safe-area-inset-bottom),calc(var(--u)*1.9)))}
+#hud *{text-shadow:0 1px 3px #0009,0 0 12px #0005}
+#hL{position:absolute;left:var(--hl);top:var(--ht);display:flex;align-items:flex-start;direction:ltr}
+#hSp{display:flex;flex-direction:column;align-items:flex-start;line-height:.8}
+#hSp b{font-size:max(46px,calc(var(--u)*10));font-weight:200;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-family:"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif}
+#hSp small{font-size:max(11px,calc(var(--u)*2));font-weight:700;margin-top:calc(var(--u)*1.4)}
 #hSp.over b{color:#ff9f9a}
-#hTn{display:flex;align-items:flex-start;gap:12px;margin-top:10px}
-#hA{width:46px;height:46px;flex:none;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #0009)}
-#hTn .tx{display:flex;flex-direction:column;gap:2px;direction:rtl;text-align:right;max-width:min(40vw,360px)}
-#hD{font-size:20px;font-weight:700}
-#hT{font-size:18px;font-weight:500;color:#c9cdd2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hTn{display:flex;align-items:flex-start;gap:calc(var(--u)*1.1);margin-inline-start:calc(var(--u)*5.5);margin-top:calc(var(--u)*1.3)}
+#hA{width:max(26px,calc(var(--u)*5.2));height:max(26px,calc(var(--u)*5.2));flex:none;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #0009)}
+#hTn .tx{display:flex;flex-direction:column;gap:calc(var(--u)*.3);direction:ltr;text-align:left;max-width:min(42vw,calc(var(--u)*46))}
+#hD{font-size:max(14px,calc(var(--u)*2.6));font-weight:700;line-height:1.05}
+#hT{font-size:max(13px,calc(var(--u)*2.5));font-weight:500;color:#c9cdd2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
 #hSim{display:flex;flex-direction:column;align-items:flex-start;pointer-events:auto}
-#hSim #simT{text-shadow:none;margin-top:6px;align-self:flex-start}
-#hLim{position:absolute;left:var(--hl);top:calc(var(--ht) + 118px);width:54px;padding:5px 0 4px;background:#f4f5f6;color:#111;border-radius:7px;border:1.5px solid #1112;display:flex;flex-direction:column;align-items:center;line-height:1;box-shadow:0 2px 8px #0005}
+#hSim #simT{text-shadow:none;margin-top:4px;align-self:flex-start}
+#hLim{position:absolute;left:var(--hl);top:calc(var(--ct,0px) + var(--u)*31);width:max(34px,calc(var(--u)*5.4));padding:calc(var(--u)*.6) 0 calc(var(--u)*.5);background:#f4f5f6;color:#111;border-radius:calc(var(--u)*.7);border:1.5px solid #1112;display:flex;flex-direction:column;align-items:center;line-height:1;box-shadow:0 2px 8px #0005}
 #hLim *{text-shadow:none}
-#hLim small{font-size:8.5px;font-weight:700;color:#5b6168;letter-spacing:.2px}
-#hLim b{font-size:25px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+#hLim small{font-size:max(6.5px,calc(var(--u)*.95));font-weight:700;color:#5b6168;text-align:center;line-height:1.05;letter-spacing:.02em}
+#hLim b{font-size:max(17px,calc(var(--u)*3.1));font-weight:600;margin-top:calc(var(--u)*.4);font-variant-numeric:tabular-nums}
 #hLim.est{background:#e8eaec;border:1.5px dashed #7d8b94}
-#hR{position:absolute;right:var(--hr);top:calc(var(--ht) + 4px);display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;direction:ltr}
-#hW{display:flex;align-items:center;gap:6px}#hW i{font-style:normal}
-#hW svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#hTrip{position:absolute;left:58%;bottom:var(--hb);width:min(400px,32vw);background:rgba(16,17,19,.72);border:1px solid #ffffff14;border-radius:8px;backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);box-shadow:0 8px 26px #0006;pointer-events:auto;overflow:hidden}
-#hTrip *{text-shadow:none}
-#hTrip .r1{display:flex;align-items:baseline;gap:14px;padding:12px 16px 2px;direction:rtl}
-#hTrip .r1 b{font-size:19px;font-weight:700;margin-inline-end:auto}
-#hTrip .r1 span{font-size:17px;font-weight:600;color:#e9ebee}
-#hTrip .r2{padding:2px 16px 11px;font-size:16px;color:#c5c9ce;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl}
-#hTrip .r3{border-top:1px solid #ffffff17;display:flex}
-#hEnd{flex:1;background:none;border:0;color:#fff;font-size:17px;font-weight:600;padding:12px 0;cursor:pointer}
-#hB{position:absolute;left:var(--hl);bottom:var(--hb);display:flex;gap:8px;pointer-events:auto;direction:ltr}
-#hB button{height:52px;min-width:52px;padding:0 16px;display:flex;align-items:center;gap:9px;background:rgba(16,17,19,.72);color:#fff;border:1px solid #ffffff14;border-radius:8px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:17px;font-weight:600;box-shadow:0 6px 18px #0005}
-#hB svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#hB button[aria-pressed="true"]{background:rgba(42,110,240,.85)}
-#hMap{padding:0 18px 0 14px}
+#hR{position:absolute;right:var(--hr);top:calc(var(--ht) + var(--u)*.6);display:flex;align-items:center;gap:calc(var(--u)*1.6);font-size:max(13px,calc(var(--u)*2.4));font-weight:600;direction:ltr}
+#hW{display:flex;align-items:center;gap:calc(var(--u)*.7)}#hW i{font-style:normal}
+#hW svg{width:max(16px,calc(var(--u)*2.6));height:max(16px,calc(var(--u)*2.6));fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hc{position:absolute;bottom:var(--hb);height:max(84px,calc(var(--u)*15.5));background:rgba(16,17,19,.72);border:1px solid #ffffff12;border-radius:calc(var(--u)*.8);backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);box-shadow:0 8px 26px #0006;pointer-events:auto;overflow:hidden;display:flex;flex-direction:column}
+.hc *{text-shadow:none}
+#hTrip{left:57.7%;width:22%}
+#hTrip .r1{display:flex;align-items:baseline;gap:calc(var(--u)*1.6);padding:calc(var(--u)*1.7) calc(var(--u)*1.8) 0;direction:ltr}
+#hTrip .r1 b{font-size:max(13px,calc(var(--u)*2.6));font-weight:700;margin-inline-end:auto;white-space:nowrap}
+#hTrip .r1 span{font-size:max(12px,calc(var(--u)*2.4));font-weight:600;color:#e9ebee;white-space:nowrap}
+#hTrip .r2{display:flex;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*.5) calc(var(--u)*1.8) 0;font-size:max(12px,calc(var(--u)*2.4));color:#c5c9ce;direction:ltr}
+#hP{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+#hF{display:flex;align-items:center;gap:4px;white-space:nowrap;color:#e9ebee}#hF svg{width:1.1em;height:1.1em;fill:none;stroke:#e9ebee;stroke-width:1.8}
+#hTrip .r3{margin-top:auto;border-top:1px solid #ffffff17;display:flex}
+#hEnd{flex:1;background:none;border:0;color:#fff;font-size:max(12px,calc(var(--u)*2.4));font-weight:600;padding:calc(var(--u)*1.3) 0;cursor:pointer}
+#hMd{left:21.8%;width:35%;flex-direction:column}
+#hMd[hidden]{display:none}
+#hMd .top{display:flex;flex:1;min-height:0}
+#hMd img{height:100%;aspect-ratio:1;object-fit:cover;flex:none;background:#222}
+#hMd .ti{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.4);padding:0 calc(var(--u)*1.8);min-width:0;direction:auto}
+#hMd .ti b{font-size:max(13px,calc(var(--u)*2.5));font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hMd .ti span{font-size:max(12px,calc(var(--u)*2.2));color:#c5c9ce;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hMd .pg{height:2px;background:#ffffff26;flex:none}#hMd .pg i{display:block;height:100%;width:0;background:#fff}
+#hMd .ct{display:flex;justify-content:space-around;align-items:center;flex:none;height:46%}
+#hMd .ct button{background:none;border:0;color:#fff;width:22%;height:100%;display:grid;place-items:center;cursor:pointer}
+#hMd .ct svg{width:max(16px,calc(var(--u)*3));height:max(16px,calc(var(--u)*3));fill:#fff}
+#hB{position:absolute;left:var(--hl);bottom:var(--hb);display:flex;gap:calc(var(--u)*.9);pointer-events:auto;direction:ltr}
+#hB button{height:max(40px,calc(var(--u)*7));min-width:max(40px,calc(var(--u)*7));padding:0 calc(var(--u)*1.8);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1);background:rgba(16,17,19,.72);color:#fff;border:1px solid #ffffff12;border-radius:calc(var(--u)*.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:max(13px,calc(var(--u)*2.3));font-weight:600;box-shadow:0 6px 18px #0005}
+#hB svg{width:max(18px,calc(var(--u)*3));height:max(18px,calc(var(--u)*3));fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#hB button[aria-pressed="true"]{background:rgba(31,120,230,.85)}
 html.hud #dm{z-index:8}
-/* the car screen: no buttons to press there, so the trip card stays and the buttons go */
-html.car #hB,html.car #hEnd,html.car #hTrip .r3{display:none!important}
-html.car #hTrip{left:auto;right:calc(var(--cr,0px) + 18px);width:min(380px,34vw)}
-html.car #hSp b{font-size:78px}
-/* tall screens (your phone, or a split screen): the same corners, a little smaller, the trip card across the bottom past the mic */
-@media (max-aspect-ratio:1/1){#hL{gap:14px}#hSp b{font-size:68px}#hA{width:38px;height:38px}#hD{font-size:18px}#hT{font-size:16px}#hTn .tx{max-width:calc(100vw - 200px)}#hLim{top:calc(var(--ht) + 102px)}#hR{top:calc(var(--ht) + 2px);font-size:15px}#hTn{margin-top:30px}
- #hTrip{left:76px;right:12px;width:auto;bottom:var(--hb)}#hB{bottom:calc(var(--hb) + 124px);left:12px}#hB button{height:46px;min-width:46px;font-size:15px}}
-html.hud #kwmeter{top:calc(var(--ct,0px) + 48px)!important;left:auto!important;right:calc(var(--cr,0px) + 18px)!important;opacity:.75}
+html.hud #kwmeter{top:calc(var(--ct,0px) + var(--u)*8)!important;left:auto!important;right:calc(var(--cr,0px) + 18px)!important;opacity:.75}
+/* the car screen: the buttons show once the car app passes taps on (a newer car app); until then only the cards */
+html.car:not(.ctap) #hB,html.car:not(.ctap) #hEnd,html.car:not(.ctap) #hTrip .r3,html.car:not(.ctap) #hMd .ct{display:none!important}
+html.car:not(.ctap) #hTrip{height:auto;padding-bottom:calc(var(--u)*1.7)}
+/* tall screens (your phone, or a split screen): the corners stay, the cards go across the bottom past the mic */
+@media (max-aspect-ratio:1/1){#hud{--u:.62vh}#hTn{margin-inline-start:calc(var(--u)*3.5)}#hTn .tx{max-width:calc(100vw - 190px)}#hR{font-size:14px}
+ #hTrip{left:12px;right:76px;width:auto}#hMd{left:12px;right:12px;width:auto;bottom:calc(var(--hb) + max(84px,calc(var(--u)*15.5)) + 10px)}#hB{bottom:calc(var(--hb) + max(84px,calc(var(--u)*15.5)) + 10px);left:12px}#hMd:not([hidden])~#hB{bottom:calc(var(--hb) + 2*max(84px,calc(var(--u)*15.5)) + 20px)}}
 html.hud.drive #dm{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 34px)}
 </style>
+
 
 </head>
 <body>
@@ -136,9 +149,9 @@ html.hud.drive #dm{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 34px)}
 .pk{background:#1668c9;color:#fff;font-weight:700;border-radius:8px;border:2px solid #fff;min-width:30px;height:30px;display:grid;place-items:center;padding:0 5px}
 .mepos i{display:block;width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 9px #1a73e833,0 1px 5px #0006}.maplibregl-ctrl-attrib{font-size:11px;direction:ltr}.maplibregl-ctrl-bottom-right{bottom:calc(var(--sh-h,0px) + 2px)!important;z-index:3}
 </style>
-<div id="map" aria-label="خريطة الكويت"></div><div id="haze" aria-hidden="true"></div><div id="dustv" hidden></div>
+<div id="map" aria-label="Kuwait Map"></div><div id="haze" aria-hidden="true"></div><div id="dustv" hidden></div>
 <div id="top">
- <div id="sb"><button id="menu" aria-label="الإعدادات"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث عن مكان أو قطعة أو شارع" aria-label="بحث"><button id="qx" aria-label="مسح" hidden><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="qs" aria-label="بحث"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></div>
+ <div id="sb"><button id="menu" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Search for a place, block or street" aria-label="Search"><button id="qx" aria-label="Clear" hidden><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="qs" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></div>
  <div id="chips"></div><div id="res" hidden></div>
 </div>
 <style>
@@ -171,23 +184,23 @@ html.hud.drive #dm{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 34px)}
 html.srch #sheet.clear h2{display:none}html.srch #sheet.clear{z-index:5;top:var(--sht)!important;bottom:auto!important;max-height:none!important}#sheet.clear{background:transparent!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}#sheet.clear button{pointer-events:auto}#sheet.clear h2,#sheet.clear .quick button{color:#fff;text-shadow:0 1px 3px #000,0 0 10px #000c}#sheet.clear .quick i{background:#0d1a20d9;box-shadow:0 2px 10px #0008}
 @media(min-width:700px){#top,#sheet{inset-inline:12px auto;width:370px}#top{top:12px}#sheet{bottom:12px;border-radius:22px;max-height:calc(100% - 190px)}#side{bottom:34px}#say{inset-inline:396px 72px;bottom:24px}.maplibregl-ctrl-bottom-right{right:388px!important;bottom:0!important}.drive.ctl #spd{inset-inline-start:394px}}
 </style>
-<div id="lanes" hidden></div><div id="nav" hidden><svg class="i" viewBox="0 0 24 24"><path id="nA" d=""/></svg><div class="g"><b id="nD" class="nw"></b><span id="nT"></span><small id="simT" hidden>محاكاة</small><div id="simB" hidden role="group" aria-label="سرعة المحاكاة"><button data-m="1">×1</button><button data-m="2">×2</button><button data-m="4">×4</button><button data-m="6">×6</button></div></div></div>
+<div id="lanes" hidden></div><div id="nav" hidden><svg class="i" viewBox="0 0 24 24"><path id="nA" d=""/></svg><div class="g"><b id="nD" class="nw"></b><span id="nT"></span><small id="simT" hidden>Simulation</small><div id="simB" hidden role="group" aria-label="Simulation speed"><button data-m="1">×1</button><button data-m="2">×2</button><button data-m="4">×4</button><button data-m="6">×6</button></div></div></div>
 <div id="al" role="status" hidden><svg class="i" viewBox="0 0 24 24"><path d="M3 7h12v9H3zM15 10l6-3v9l-6-3"/></svg><span id="aT"></span></div>
-<div id="spd" hidden><div><b id="kmh">0</b><small>كم/س</small></div><div id="lim"></div></div>
+<div id="spd" hidden><div><b id="kmh">0</b><small>km/h</small></div><div id="lim"></div></div>
 <div id="say" aria-live="polite" hidden></div><div id="ceta" hidden></div><div id="clk" hidden></div><div id="fuel" role="status" hidden><svg class="i" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M7 8h6M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg><span id="fT"></span></div><div id="rainv" hidden></div><div id="fogv" hidden></div>
 <div id="side">
- <button id="bMode" aria-label="شكل الخريطة"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 16.500l9 5 9-5"/></svg></button>
- <button id="bTilt" aria-label="ثلاثي الأبعاد" aria-pressed="true" style="font-weight:700">3D</button>
- <button id="bN" aria-label="الشمال"><svg class="i" id="cmp" viewBox="0 0 24 24"><path d="M12 3l4 9H8z" fill="#d3222a" stroke="#d3222a"/><path d="M12 21l4-9H8z"/></svg></button>
- <button id="bLoc" aria-label="وين أنا" hidden style="background:var(--go);color:var(--on)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.500"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3.500M12 18.500V22M2 12h3.500M18.500 12H22"/></svg></button>
+ <button id="bMode" aria-label="Map style"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 16.500l9 5 9-5"/></svg></button>
+ <button id="bTilt" aria-label="3D" aria-pressed="true" style="font-weight:700">3D</button>
+ <button id="bN" aria-label="North"><svg class="i" id="cmp" viewBox="0 0 24 24"><path d="M12 3l4 9H8z" fill="#d3222a" stroke="#d3222a"/><path d="M12 21l4-9H8z"/></svg></button>
+ <button id="bLoc" aria-label="Where am I" hidden style="background:var(--go);color:var(--on)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.500"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3.500M12 18.500V22M2 12h3.500M18.500 12H22"/></svg></button>
 </div>
 <main id="sheet"></main>
-<button id="dm" aria-label="سولف معاها"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M6 11a6 6 0 0 0 12 0M12 17v4"/></svg></button>
-<button id="peek">أزرار المشوار</button>
+<button id="dm" aria-label="Chat with her"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M6 11a6 6 0 0 0 12 0M12 17v4"/></svg></button>
+<button id="peek">Trip buttons</button>
 <div id="toast" role="status" hidden></div>
-<div id="load"><h1>خريطة الكويت</h1><div id="bar"><i></i></div><p id="loadT">نحمل الشوارع والمباني</p></div>
+<div id="load"><h1>Kuwait Map</h1><div id="bar"><i></i></div><p id="loadT">Loading streets and buildings</p></div>
 <script src="lib/three.webgpu.min.js"></script>
 <script src="lib/maplibre-gl.js"></script>
-<script src="config.js"></script><script src="native.js"></script><script src="cars.js"></script><script src="data.js"></script><script src="ng-facade.js"></script><script src="ng-surf.js"></script><script src="city.js"></script><script src="voice.js"></script><script src="app.js"></script><script src="hud.js"></script>
+<script src="config.js"></script><script src="native.js"></script><script src="cars.js"></script><script src="data.js"></script><script src="en.js"></script><script src="ng-facade.js"></script><script src="ng-surf.js"></script><script src="city.js"></script><script src="voice.js"></script><script src="app.js"></script><script src="hud.js"></script>
 </body>
 </html>
