@@ -51,7 +51,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 #arrI i:nth-child(2){left:30%;animation-delay:.35s;opacity:.7}
 @keyframes arrBeam{0%{transform:translateX(-60%) rotate(14deg);opacity:0}30%{opacity:1}100%{transform:translateX(60%) rotate(14deg);opacity:.2}}
 @keyframes arrUp{0%{transform:translateY(10px);opacity:0}100%{transform:none;opacity:1}}
-#parkV{position:fixed;inset:0;z-index:60;background:linear-gradient(#f6f7f9,#e4e7eb 70%,#dde1e6);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1d262c;transition:opacity .85s ease,transform .85s ease;padding:24px}
+#parkV{position:fixed;inset:0 0 -180px 0;z-index:60;background:linear-gradient(#f6f7f9,#e4e7eb 70%,#dde1e6);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1d262c;transition:opacity .85s ease,transform .85s ease;padding:24px 24px 204px}
 #parkV .pt{margin:0;font-size:15px;color:#5d6970}
 #parkV h2{margin:4px 0 0;font-size:26px;font-weight:700;text-align:center}
 #parkV canvas{width:min(92vw,720px);height:min(46vh,380px);display:block;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%)}
@@ -129,6 +129,7 @@ html.car:not(.ctap) #hB,html.car:not(.ctap) #hEnd,html.car:not(.ctap) #hTrip .r3
 html.car:not(.ctap) #hTrip{height:auto;padding-bottom:calc(var(--u)*1.7)}
 /* while driving the 3D pin marks the destination; the flat red pin stayed on top of everything, over the speed buttons */
 html.drive .maplibregl-marker.pin{display:none}
+html.drive .maplibregl-marker.minep,html.drive .maplibregl-marker.poi{display:none}
 /* daylight: a soft shade along the top and a thin shadow on the white text and buttons, so they read on a pale sky */
 html.hud.drive #hud:before{content:'';position:absolute;left:0;right:0;top:0;height:28vh;background:linear-gradient(#0000004d,#0000);pointer-events:none;z-index:-1}
 html.hud.drive #hSp,html.hud.drive #hTn,html.hud.drive #hR{text-shadow:0 1px 3px #000a,0 0 10px #0006}
