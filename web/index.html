@@ -93,7 +93,7 @@ html.hud #nav,html.hud #spd,html.hud #ceta,html.hud #clk,html.hud #rvB{display:n
 #hW svg{width:max(16px,calc(var(--u)*2.6));height:max(16px,calc(var(--u)*2.6));fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .hc{position:absolute;bottom:var(--hb);height:max(84px,calc(var(--u)*15.5));background:rgba(16,17,19,.72);border:1px solid #ffffff12;border-radius:calc(var(--u)*.8);backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);box-shadow:0 8px 26px #0006;pointer-events:auto;overflow:hidden;display:flex;flex-direction:column}
 .hc *{text-shadow:none}
-#hTrip{left:57.7%;width:22%}
+#hTrip{left:57.7%;width:22%}html.cnar #hTrip{left:var(--hl);right:var(--hr);width:auto}html.cnar #hMd{display:none!important}html.cnar #hB{bottom:calc(var(--hb) + max(84px,calc(var(--u)*15.5)) + 10px);left:auto;right:var(--hr);flex-direction:column;align-items:flex-end}html.car.cnar:not(.ctap) #hB{bottom:var(--hb)}
 #hTrip .r1{display:flex;align-items:baseline;gap:calc(var(--u)*1.6);padding:calc(var(--u)*1.7) calc(var(--u)*1.8) 0;direction:ltr}
 #hTrip .r1 b{font-size:max(13px,calc(var(--u)*2.6));font-weight:700;margin-inline-end:auto;white-space:nowrap}
 #hTrip .r1 span{font-size:max(12px,calc(var(--u)*2.4));font-weight:600;color:#e9ebee;white-space:nowrap}
