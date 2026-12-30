@@ -1,5 +1,5 @@
 {
- "v": "next-25",
+ "v": "next-26",
  "minApk": 60,
  "files": {
   "cars.js": "3b21189a3a2f32dd1c10d5b1ff67987101265bf5cf94a9b7a036bd5da80ceafa",
@@ -67,7 +67,7 @@
   "data/m18.json": "75259b3c4cef3523915e1483688ed42957a33c13bd2116b06807fea01cbd9b54",
   "data/model-olympia.glb": "5079de916561f9bba782813897183fdffd8a24b26d323c8276d3c94a2313f10f",
   "data/model-mosque.glb": "73f753e5f7ae4ae88dc4c16c2fc67113557ac7a9de42bcb15449f259c082e8af",
-  "data/m9.json": "3a1da8909b828e32be2ed52430271f14e319f9c451a7a5d83646b49f202e9861",
+  "data/m9.json": "8be438b0ccd559e3a5d311419e7769bc583f7594ae5d0e1d85a119893e7f39db",
   "data/m1.json": "61115c7d5dd7fe574c1a901c98b0be712aae5515d552c526d9814b9c86613f22",
   "data/m4.json": "e9f2a6284239b369c5ba856be6efdeaffa38d30817b5e7d64b9ac924102b28ca",
   "data/model-gate.glb": "db7158510f26064da219f305bdf5fd8cc7e980c7f791ea868e1f9b8bee9f5190",
