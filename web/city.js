@@ -850,10 +850,10 @@ const lm2=()=>{
   {const P=[],I=[];for(const[pl,w]of ST){for(let i=0;i<pl.length;i++){const a=pl[Math.max(0,i-1)],b=pl[Math.min(pl.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,nx=-dz/l*w/2,nz=dx/l*w/2,o=P.length/3;P.push(pl[i][0]+nx,.06,pl[i][1]+nz,pl[i][0]-nx,.06,pl[i][1]-nz);if(i)I.push(o-2,o,o-1,o-1,o,o+1)}}
    const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(P,3));q.setIndex(I);q.computeVertexNormals();const k=add(g,q,std(0x55585a,.9,0,{side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));k.castShadow=false}
   for(const R of WL)for(let i=0;i<R.length;i++){const a=R[i],b=R[(i+1)%R.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]),k=add(g,new T.BoxGeometry(L,1.8,.3),std(0xcdbb98,.9),(a[0]+b[0])/2,.9,(a[1]+b[1])/2);k.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0])}
-  /* the gravel yard, shaped as on the aerial photograph with soft edges; it lies over the small roads inside it */
+  /* the gravel yard, shaped as on the aerial photograph with soft edges; the two small roads inside it are drawn over it */
   {let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const p of YD){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1])}x0-=4;x1+=4;z0-=4;z1+=4;const W=x1-x0,H=z1-z0,S=8;
    const am=cv(Math.ceil(W*S/4)*4,Math.ceil(H*S/4)*4,(x,w,h)=>{x.fillStyle='#000';x.fillRect(0,0,w,h);x.filter='blur('+(2.2*S)+'px)';x.fillStyle='#fff';x.beginPath();YD.forEach((p,i)=>{const X=(p[0]-x0)*S,Y=(p[1]-z0)*S;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath();x.fill()});am.wrapS=am.wrapT=T.ClampToEdgeWrapping;am.repeat.set(1,1);am.colorSpace=T.NoColorSpace;
-   gravel.repeat.set(W/7,H/7);const k=add(g,new T.PlaneGeometry(W,H).rotateX(-Math.PI/2),std(0xffffff,.97,0,{map:gravel,alphaMap:am,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),(x0+x1)/2,.32,(z0+z1)/2);k.castShadow=false;k.renderOrder=2}
+   gravel.repeat.set(W/7,H/7);const k=add(g,new T.PlaneGeometry(W,H).rotateX(-Math.PI/2),std(0xffffff,.97,0,{map:gravel,alphaMap:am,transparent:true,depthWrite:false}),(x0+x1)/2,.012,(z0+z1)/2);k.castShadow=false;k.renderOrder=-7}
   /* the office */
   const oc=P(397,425);bx(13,3.2,29,std(0xffffff,.9,0,{map:brick}),oc,0);bx(13.6,1.05,29.6,white,oc,3.2);bx(13.2,.1,29.2,std(0xcfcac0,.9),oc,4.22);
   for(let i=0;i<6;i++){const zz=-12+i*4.8;if(i===3)continue;const c=O(oc,6.52,zz);bx(.06,1.3,1.7,frameW,c,1.05);const c2=O(oc,6.56,zz);bx(.05,1.1,1.5,dark,c2,1.15)}
