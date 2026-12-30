@@ -476,8 +476,11 @@ const colorMain = Fn( ( [] ) => {
 			If( fl.lessThan( .5 ).and( nf.greaterThan( 2.5 ) ).and( ins.lessThan( .5 ) ), () => {
 
 				bal.assign( 0. );
+				const hs = step( .45, h1( sd.add( .61 ) ) ).toVar(); hs.assign(hs);
+				hs.assign( mix( hs, 1., step( 6., part.mul( 255. ) ) ) );
+				hs.assign( mix( hs, 0., step( 25., part.mul( 255. ) ) ) );
 
-				If( h1( sd.add( .61 ) ).greaterThan( .45 ), () => {
+				If( hs.greaterThan( .5 ), () => {
 
 					shop.assign( 1. );
 					r.assign( vec4( .05, .95, .03, .7 ) );
