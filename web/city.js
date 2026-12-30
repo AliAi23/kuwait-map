@@ -881,8 +881,6 @@ const lm2=()=>{
    add(g,new T.CylinderGeometry(.9,.9,1.4,12),mt,m0[0],12.6,m0[1]);add(g,new T.SphereGeometry(.95,16,8,0,Math.PI*2,0,Math.PI/2),mt,m0[0],13.3,m0[1]);
    add(g,new T.CylinderGeometry(.05,.05,1,6),std(0x8a7a5a,.4,.8),m0[0],14.6,m0[1]);add(g,new T.TorusGeometry(.3,.06,6,16,Math.PI*1.3),std(0x8a7a5a,.4,.8),m0[0],15.3,m0[1]);
    for(const [y,h] of[[1,1.6],[5,1.2],[8.8,1.2]]){const c=O(m0,1.02,0);bx(.05,h,.5,red,c,y)}}
-  /* the two round oil tanks across the main road: pale walls, dark roofs */
-  for(const [lng,la] of[[47.723181,29.873186],[47.723318,29.872909]]){const x=(mx(lng)-g.mx)/M0,z=(my(la)-g.my)/M0;add(g,new T.CylinderGeometry(9.6,9.6,11,40),std(0xd8d5cc,.6,.15),x,5.5,z);add(g,new T.CylinderGeometry(9.7,9.7,.4,40),std(0x34373a,.7,.2),x,11.2,z);add(g,new T.CylinderGeometry(10.2,10.2,1.1,40,1,true),std(0xbdbab2,.8,.1,{side:T.DoubleSide}),x,.55,z)}
   /* light mast */
   {const c=P(468,503);post(g,[c[0],0,c[1]],[c[0],22,c[1]],.35,.35,steel);bx(2.4,.5,.9,grey,c,22)}
   /* chain-link fence on concrete blocks along the road side, the enclosure in between closes the line */
