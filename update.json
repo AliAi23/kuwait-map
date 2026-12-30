@@ -1,5 +1,5 @@
 {
- "v": "next-39",
+ "v": "next-40",
  "minApk": 60,
  "files": {
   "cars.js": "3b21189a3a2f32dd1c10d5b1ff67987101265bf5cf94a9b7a036bd5da80ceafa",
@@ -7,7 +7,7 @@
   "city.js": "0ffb4a3f0b8a697419c3f946a2e0a3184f9f496daaab4f12b4b00864e625af35",
   "index.html": "f5b932d9d2f887d70b0692765c892f5d3154ca59efafee0d3823c4b2337a0547",
   "native.js": "fe08f24961d90022b0548df576e64c3fb0d580771410c1aff8443a1936c2c8b6",
-  "data.js": "0df58c51cf21142f717f4f6119ae6ccc46fe9afbdb666c6f50ebfc9d077f0718",
+  "data.js": "95ed6c6a4beb074c60a3a783955a9ad4609e7e647095e91dec80ed0f7ac61b3f",
   "voice.js": "44285b68d7aa6f9bc89a3c7699532a2617220172d015eda9a4f83eb1cc78b988",
   "config.js": "fb9cfb7edca518b10e8763c3a7964130753c0f4385c43d7806e7564b24be37bd",
   "data/m28.json": "2922cc0dbc036597e658d8bd6f549c162a287e83ac05dbb3729bd5554637ab7a",
@@ -67,7 +67,7 @@
   "data/m18.json": "75259b3c4cef3523915e1483688ed42957a33c13bd2116b06807fea01cbd9b54",
   "data/model-olympia.glb": "5079de916561f9bba782813897183fdffd8a24b26d323c8276d3c94a2313f10f",
   "data/model-mosque.glb": "73f753e5f7ae4ae88dc4c16c2fc67113557ac7a9de42bcb15449f259c082e8af",
-  "data/m9.json": "80934511b86c721dbc2b0c20ff52f97ff2719272e1421e096bcf948cc6590e20",
+  "data/m9.json": "0cd56bb45622ca86365b1d9d5feec32086e37c5d9875b28db510dd913ec54aa8",
   "data/m1.json": "61115c7d5dd7fe574c1a901c98b0be712aae5515d552c526d9814b9c86613f22",
   "data/m4.json": "d1ec8c05e7eee8f85476ec2ae285b7d04ec7ae988d50d45d6cea3d43d004fd9c",
   "data/model-gate.glb": "db7158510f26064da219f305bdf5fd8cc7e980c7f791ea868e1f9b8bee9f5190",
