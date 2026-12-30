@@ -665,7 +665,7 @@ const colorMain = Fn( ( [] ) => {
 			If( shop.greaterThan( 1.5 ), () => {
 
 				w.assign( 0. );
-				base.assign( mix( base, vec3( .055, .052, .05 ).add( base.mul( .10 ).mul( in2 ) ), m0 ) );
+				base.assign( mix( base, vec3( .055, .052, .05 ).add( base.mul( .10 ).mul( in2 ) ), m0.mul( sub( 1., far.mul( .8 ) ) ) ) );
 				shg.assign( max( shg, m0.mul( in2 ) ) );
 
 			} );
@@ -685,7 +685,7 @@ const colorMain = Fn( ( [] ) => {
 				const sc = h1( bid.mul( 1.7 ).add( sd.mul( 9. ) ) ).toVar(); sc.assign(sc);
 				const sco = select( sc.lessThan( .17 ), vec3( .62, .07, .07 ), select( sc.lessThan( .34 ), vec3( .05, .25, .50 ), select( sc.lessThan( .5 ), vec3( .05, .38, .24 ), select( sc.lessThan( .67 ), vec3( .86, .62, .10 ), select( sc.lessThan( .84 ), vec3( .90, .89, .86 ), vec3( .13, .12, .12 ) ) ) ) ) ).toVar(); sco.assign(sco);
 				const tx = step( .82, g.y ).mul( step( g.y, .9 ) ).mul( step( .2, fract( u.div( 3. ).add( h1( sd ).mul( 3. ) ) ) ) ).mul( step( fract( u.div( 3. ).add( h1( sd ).mul( 3. ) ) ), .8 ) ).mul( step( .38, h2( floor( vec2( u.mul( 9. ), 0. ) ).add( sd ) ) ) ).toVar(); tx.assign(tx);
-				base.assign( mix( base, mix( sco, select( sc.greaterThan( .5 ).and( sc.lessThan( .84 ) ), vec3( .1 ), vec3( .95 ) ), tx.mul( edg ) ), sg ) );
+				base.assign( mix( base, mix( sco, select( sc.greaterThan( .5 ).and( sc.lessThan( .84 ) ), vec3( .1 ), vec3( .95 ) ), tx.mul( edg ) ), sg.mul( sub( 1., far.mul( .8 ) ) ) ) );
 				sgn.assign( sg );
 
 			} );
@@ -879,7 +879,7 @@ const colorMain = Fn( ( [] ) => {
 			base.mulAssign( sub( 1., mul( .16, max( step( pq.x, .025 ), step( pq.y, .035 ) ) ).mul( pj ).mul( step( 3.9, y ) ) ) );
 			const sg = vec2( fract( u.div( 3. ) ), y.div( 3.9 ) ).toVar(); sg.assign(sg);
 			const shp = bx( sg, vec4( .03, .97, .05, .93 ), vec2( fwidth( u.div( 3. ) ), fwidth( y.div( 3.9 ) ) ).mul( .6 ).add( .004 ) ).mul( step( 6., H ) ).toVar(); shp.assign(shp);
-			base.assign( mix( base, vec3( .12, .125, .13 ), step( y, 3.9 ).mul( step( 6., H ) ).mul( sub( 1., shp ) ).mul( .8 ) ) );
+			base.assign( mix( base, vec3( .12, .125, .13 ), step( y, 3.9 ).mul( step( 6., H ) ).mul( sub( 1., shp ) ).mul( .8 ).mul( sub( 1., far.mul( .75 ) ) ) ) );
 			w.assign( max( w.mul( step( 4.8, y ) ), shp ) );
 			av.assign( max( av.mul( .6 ), .2 ) );
 			const bi2 = floor( u.div( 15. ).add( h1( sd ).mul( 3. ) ) ).toVar(); bi2.assign(bi2);
