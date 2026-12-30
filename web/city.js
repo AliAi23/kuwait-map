@@ -844,8 +844,8 @@ const lm2=()=>{
   const ochre=cv(128,128,(x,w,h)=>{x.fillStyle='#d9a95c';x.fillRect(0,0,w,h);for(let i=0;i<900;i++){const v=Math.random()*24-12;x.fillStyle=`rgba(${190+v},${140+v},${70+v},.35)`;x.fillRect(Math.random()*w,Math.random()*h,2,2)}},3,2);
   const gravel=cv(256,256,(x,w,h)=>{x.fillStyle='#8a857b';x.fillRect(0,0,w,h);for(let i=0;i<9000;i++){const v=Math.random()*60-30;x.fillStyle=`rgb(${136+v},${131+v},${121+v})`;x.fillRect(Math.random()*w,Math.random()*h,1.5,1.5)}},14,16);
   const white=std(0xf2f1ec,.75),cream=std(0xe9e3d3,.8),dark=std(0x22272c,.3,.2),frameW=std(0xf6f6f2,.6),red=std(0x7d2a26,.6),roofR=std(0x9a3a30,.55,.3),grey=std(0xa7a9a6,.7,.2),conc=std(0xb9b5ab,.9),form=std(0xe2b52a,.7),wood=std(0xa8824f,.85),steel=std(0xd9d9d4,.5,.5);
-  /* gravel yard east of the office, under the cars and around the mosque */
-  {const c=P(452,452),q=new T.PlaneGeometry(64,86).rotateX(-Math.PI/2),k=add(g,q,std(0xffffff,.97,0,{map:gravel,depthWrite:false}),c[0],.012,c[1]);k.rotation.y=A;k.castShadow=false;k.renderOrder=-7}
+  /* gravel yard east of the office, under the cars and around the mosque; it lies over the two small roads inside the yard, which are gravel there too */
+  {const c=P(452,452),q=new T.PlaneGeometry(64,86).rotateX(-Math.PI/2),k=add(g,q,std(0xffffff,.97,0,{map:gravel,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),c[0],.32,c[1]);k.rotation.y=A;k.castShadow=false}
   /* the office */
   const oc=P(397,425);bx(13,3.2,29,std(0xffffff,.9,0,{map:brick}),oc,0);bx(13.6,1.05,29.6,white,oc,3.2);bx(13.2,.1,29.2,std(0xcfcac0,.9),oc,4.22);
   for(let i=0;i<6;i++){const zz=-12+i*4.8;if(i===3)continue;const c=O(oc,6.52,zz);bx(.06,1.3,1.7,frameW,c,1.05);const c2=O(oc,6.56,zz);bx(.05,1.1,1.5,dark,c2,1.15)}
@@ -881,6 +881,8 @@ const lm2=()=>{
    add(g,new T.CylinderGeometry(.9,.9,1.4,12),mt,m0[0],12.6,m0[1]);add(g,new T.SphereGeometry(.95,16,8,0,Math.PI*2,0,Math.PI/2),mt,m0[0],13.3,m0[1]);
    add(g,new T.CylinderGeometry(.05,.05,1,6),std(0x8a7a5a,.4,.8),m0[0],14.6,m0[1]);add(g,new T.TorusGeometry(.3,.06,6,16,Math.PI*1.3),std(0x8a7a5a,.4,.8),m0[0],15.3,m0[1]);
    for(const [y,h] of[[1,1.6],[5,1.2],[8.8,1.2]]){const c=O(m0,1.02,0);bx(.05,h,.5,red,c,y)}}
+  /* the two round oil tanks across the main road: pale walls, dark roofs */
+  for(const [lng,la] of[[47.723181,29.873186],[47.723318,29.872909]]){const x=(mx(lng)-g.mx)/M0,z=(my(la)-g.my)/M0;add(g,new T.CylinderGeometry(9.6,9.6,11,40),std(0xd8d5cc,.6,.15),x,5.5,z);add(g,new T.CylinderGeometry(9.7,9.7,.4,40),std(0x34373a,.7,.2),x,11.2,z);add(g,new T.CylinderGeometry(10.2,10.2,1.1,40,1,true),std(0xbdbab2,.8,.1,{side:T.DoubleSide}),x,.55,z)}
   /* light mast */
   {const c=P(468,503);post(g,[c[0],0,c[1]],[c[0],22,c[1]],.35,.35,steel);bx(2.4,.5,.9,grey,c,22)}
   /* chain-link fence on concrete blocks along the road side, the enclosure in between closes the line */
