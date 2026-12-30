@@ -1014,7 +1014,7 @@ const colorMain = Fn( ( [] ) => {
 
 		} );
 
-		If( uImgB.w.greaterThan( 0. ), () => {
+		If( uImgB.w.greaterThan( 0. ).and( abs( kd.sub( 4. ) ).greaterThan( .5 ) ), () => {
 
 			const q = vWp.sub( uImgB.xy ).div( uImgB.z ).toVar(); q.assign(q);
 
