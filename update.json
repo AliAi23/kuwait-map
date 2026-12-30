@@ -1,10 +1,10 @@
 {
- "v": "next-23",
+ "v": "next-24",
  "minApk": 60,
  "files": {
   "cars.js": "3b21189a3a2f32dd1c10d5b1ff67987101265bf5cf94a9b7a036bd5da80ceafa",
-  "app.js": "a8da7536c18cb1726c8b3db4da0100dbfb3b23cba0cf0938b399d5b518cb6b30",
-  "city.js": "66ad01af5f06af2d38f3bf19572eaeb7b53d6043e11279c1a79b69c72e81d14d",
+  "app.js": "4d413941fb72414bc7487cd4f123c918056678095e12af86bd78daeb7856503a",
+  "city.js": "62a3aa4bb9fb79cfbe13395b79760b3725bf1c5bd4a61d74d51750640676b312",
   "index.html": "f5b932d9d2f887d70b0692765c892f5d3154ca59efafee0d3823c4b2337a0547",
   "native.js": "fe08f24961d90022b0548df576e64c3fb0d580771410c1aff8443a1936c2c8b6",
   "data.js": "2a980bf81078f91ce301007fda3ccd96af653fffc800e7e4d57ef8645be9f3a6",
@@ -119,7 +119,8 @@
   "lib/three.webgpu.min.js": "6fb298ff52c9e31130eb69ce2f2114b8ee8e9c6b0783487a404fd60b0b6b5c74",
   "hud.js": "1601bad8ef01903229cfae76a684369983bb1a65bfad2304ab7a1bb3849aed6f",
   "en.js": "a9a03cbfec902becefc899e969e56dff19d7241a20658bb758bee84d5b3a3451",
-  "data/roads_en.json": "b8ebbfbcc82a58af5b585c64367ae6f4288a1bd8c007fd06155959e1ae376071"
+  "data/roads_en.json": "b8ebbfbcc82a58af5b585c64367ae6f4288a1bd8c007fd06155959e1ae376071",
+  "data/sandlots.json": "6155e1cdb2149b2962e5df459452f3b5a0734611669787353f6e3d0fd746de10"
  },
  "apk": {
   "code": 60,
