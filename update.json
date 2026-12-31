@@ -1,5 +1,5 @@
 {
- "v": "next-49",
+ "v": "next-50",
  "minApk": 60,
  "files": {
   "cars.js": "3b21189a3a2f32dd1c10d5b1ff67987101265bf5cf94a9b7a036bd5da80ceafa",
@@ -15,7 +15,7 @@
   "data/model-jaber.glb": "a45656979cad57783a15aa861b608a554854a12a87288fe850aa3138e3485ba0",
   "data/m23.json": "ba0c87b04fa388f2e298583f9e2fa0cf5ebbd4947e7025ced043e0f74f8f96d3",
   "data/model-fanar.glb": "d9dff43364c9502b9a815afebb283727aea903a246a71ba14308b47ae40501fe",
-  "data/m8.json": "3c0744b42609d81fe14ada6a886fc709971e6e444773358ab2ba5760ebd8d3be",
+  "data/m8.json": "0f3eb77779db30836e240710a9b794779b7446b36ef69b560e62bf06e980f3ab",
   "data/m42.json": "29442853e0d0250baed0b40185957cc655eff08c03f1acb2c44f9c2b8e8c3f0d",
   "data/m13.json": "16994d18e1463adb55a56882b57df75873fed535e1e52149f6613f7bf9b12f84",
   "data/m25.json": "39386b72a46227d528dfe956afb01c75e1e00260fe27ac4dc47ab177b46173cb",
@@ -67,7 +67,7 @@
   "data/m18.json": "75259b3c4cef3523915e1483688ed42957a33c13bd2116b06807fea01cbd9b54",
   "data/model-olympia.glb": "5079de916561f9bba782813897183fdffd8a24b26d323c8276d3c94a2313f10f",
   "data/model-mosque.glb": "73f753e5f7ae4ae88dc4c16c2fc67113557ac7a9de42bcb15449f259c082e8af",
-  "data/m9.json": "1388065e6d262a465c1d63dda0b252b9037a30c1fe538c60c8c0394362248168",
+  "data/m9.json": "4e1d285f73fa20be973f2e1b011d1f7b2b5776a4340aea1fb9777047d389ae0f",
   "data/m1.json": "61115c7d5dd7fe574c1a901c98b0be712aae5515d552c526d9814b9c86613f22",
   "data/m4.json": "d1ec8c05e7eee8f85476ec2ae285b7d04ec7ae988d50d45d6cea3d43d004fd9c",
   "data/model-gate.glb": "db7158510f26064da219f305bdf5fd8cc7e980c7f791ea868e1f9b8bee9f5190",
