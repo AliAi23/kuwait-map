@@ -1,10 +1,10 @@
 {
- "v": "next-56",
+ "v": "next-57",
  "minApk": 60,
  "files": {
   "cars.js": "3b21189a3a2f32dd1c10d5b1ff67987101265bf5cf94a9b7a036bd5da80ceafa",
   "app.js": "45a601cbc4eaa84f2998f268448c4baaaba0a94941429e21937a2ecace1f64c1",
-  "city.js": "1915c42e09956fa544a283ab93eb4afb16ced2b570bb6751638509b50f2efff2",
+  "city.js": "9abb6435fff4101323fa05e51e8c4e3e910dcf879758480b549b72cf031ac0ef",
   "index.html": "163b102dcbfbd0db9e3883acf4e23ea9e88f6d1d37eeb643d8c2baaa0e87a825",
   "native.js": "fe08f24961d90022b0548df576e64c3fb0d580771410c1aff8443a1936c2c8b6",
   "data.js": "c7801b205096f535233a7b17d875977eea104784b025adf44ec9a6478fb9439d",
