@@ -13,7 +13,7 @@ vec3 pal(float k,float s){int i=int(s*7.99);
  if(k>1.5&&k<2.5){if(i<2)return vec3(.50,.55,.58);if(i<4)return vec3(.62,.60,.55);if(i<6)return vec3(.40,.42,.43);return vec3(.70,.69,.66);}
  if(i==0)return vec3(.68,.60,.48);if(i==1)return vec3(.60,.49,.36);if(i==2)return vec3(.74,.72,.68);if(i==3)return vec3(.52,.48,.43);if(i==4)return vec3(.66,.56,.42);if(i==5)return vec3(.48,.37,.28);if(i==6)return vec3(.76,.71,.62);return vec3(.57,.54,.51);}
 vec3 colorMain(){
-if(uCut.w>0.&&vFd<uCut.w){float q=length((fragCoord-uCut.xy)/vec2(1.,1.5))/uCut.z;if(q<1.&&fract(dot(floor(fragCoord),vec2(.75487766,.56984029)))>smoothstep(.55,1.,q)+.12)discard;}float kd=floor(vD.y*16.+.5),sd=vD.x,part=vD.z;vec3 base=pal(kd,vD.w);float u=vU.x,y=vU.y,H=vU.z;
+if(uCut.w>0.&&uCut.z>0.){float nr=vFd/max(uCut.w,1.);if(nr<.4||(nr<.56&&fract(dot(floor(fragCoord),vec2(.75487766,.56984029)))>smoothstep(.4,.56,nr)))discard;}if(uCut.w>0.&&vFd<uCut.w){float q=length((fragCoord-uCut.xy)/vec2(1.,1.5))/abs(uCut.z);if(q<1.&&fract(dot(floor(fragCoord),vec2(.75487766,.56984029)))>smoothstep(.55,1.,q)+.12)discard;}float kd=floor(vD.y*16.+.5),sd=vD.x,part=vD.z;vec3 base=pal(kd,vD.w);float u=vU.x,y=vU.y,H=vU.z;
  if(part<.25&&(kd<2.5||(kd>8.5&&kd<12.5)||kd>14.5)){
   float ins=step(8.5,kd)*step(kd,11.5),isH=max(1.-step(.5,kd),step(14.5,kd)),isT=max(step(1.5,kd)*step(kd,2.5),step(11.5,kd)*step(kd,12.5)),isA=1.-isH-isT,bw=isH>.5?3.5:isA>.5?3.1:1.7,fhn=isH>.5?3.9:isA>.5?(ins>.5?3.9:3.3):3.9,par=kd>14.5?.02:1.;
   float nf=max(1.,floor((H-par)/fhn+.5)),fh=(H-par)/nf;vec2 cs=vec2(bw,fh),cc=vec2(u,y/fh),g=fract(cc),fw=fwidth(cc),e=fw*.6+.003;float col=floor(cc.x),fl=floor(cc.y+.001),far=smoothstep(.3,.95,max(fw.x,fw.y));
