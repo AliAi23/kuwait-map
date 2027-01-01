@@ -705,11 +705,15 @@ const landmarks=()=>{let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
  /* The Scientific Center, Ras Salmiya (CambridgeSeven, 2000): a two-storey building of about 17,000 m2 clad in precast panels in sand buff and light
     terracotta, laid in diagonal ribbed bands 0.76 m apart, with white fabric tent canopies (meant to recall tents and dhow sails) over its ends and
     middle court (pci.org). Drawn on the map's own outline, which it replaces; where the canopies stand on the roof is judged, not from a plan */
- /* Sadu House, Gulf Road, Sharq (1936, built for Youssef Al Marzouk; a floor added in 1938; four open courtyards, alsadu.org.kw): drawn on the map's own
-    outline, which it replaces. The street walls follow photos of the front (Ms Moore Travels): cream plaster over a grey stone base, a row of tall
+ /* Sadu House, Gulf Road, Sharq (1936, built for Youssef Al Marzouk; a floor added in 1938; four open courtyards, alsadu.org.kw), and Bayt Al Badr
+    beside it (1840s, mud and coral stone, walls about 4 m high). The map's own outline, which this replaces, holds both: an aerial picture shows a
+    white-roofed, L-shaped house round a sandy courtyard with a palm and a planted courtyard behind, and a beige block of small courtyards on the Gulf
+    Road corner. The map's own Sadu House pin stands on the beige block, so that is Sadu House, with the small open courtyards the aerial shows; the
+    lower white part next to the old dhow and the National Museum is Bayt Al Badr, with the wing behind both. The split and the courtyards are measured
+    on that aerial. Bayt Al Badr and the rear wing are kept plain, as no outside photo of them was found. The street walls follow photos of the front (Ms Moore Travels): cream plaster over a grey stone base, a row of tall
     pointed-arch windows with dark green iron grilles, a white pierced balustrade along the roof with plain chimney boxes standing above it, and the
     entrance on Gulf Road: two round columns under a pointed arch with a curved balcony above. Sizes are measured against a person
-    in the photo (wall 7.6 m, balustrade to 8.7 m, chimney boxes to 9.9 m, windows 2.15 m apart). Where the four courtyards lie inside is judged, not from a plan */
+    in the photo (wall 7.6 m, balustrade to 8.7 m, chimney boxes to 9.9 m, windows 2.15 m apart). */
  {const g=mark(47.9672,29.37435);g.rid='sadu';const O=[[48.3,1.3],[8.8,21.6],[3,16.4],[-9.7,27.6],[-34.7,4.2],[-31.3,1.1],[-42.7,-11.4],[9.5,-56.9],[49.8,-4.7]];
   const H=7.6,BW=2.15,ppm=448/H;
   const arch=(x,cx,w,yb,yt,ys)=>{x.beginPath();x.moveTo(cx-w/2,yb);x.lineTo(cx-w/2,ys);x.quadraticCurveTo(cx-w/2,yt+(ys-yt)*.35,cx,yt);x.quadraticCurveTo(cx+w/2,yt+(ys-yt)*.35,cx+w/2,ys);x.lineTo(cx+w/2,yb);x.closePath()};
@@ -725,38 +729,46 @@ const landmarks=()=>{let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
   const wal=(P,h,m,bay,y0=0,vr=1)=>{const pos=[],uv=[];let u=0;for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length],l=Math.hypot(B[0]-A[0],B[1]-A[1]);if(l<.01)continue;for(const[q,y,uu]of[[A,0,u],[B,0,u+l],[B,h,u+l],[A,0,u],[B,h,u+l],[A,h,u]]){pos.push(q[0],y0+y,q[1]);uv.push(uu/bay,y/h*vr)}u+=l}
    const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(pos,3));G.setAttribute('uv',new T.Float32BufferAttribute(uv,2));G.computeVertexNormals();const k=add(g,G,m);return k};
   const shp=(P,holes=[])=>{const s=new T.Shape(P.map(p=>new T.Vector2(p[0],-p[1])));for(const Hh of holes)s.holes.push(new T.Path(Hh.map(p=>new T.Vector2(p[0],-p[1]))));return new T.ShapeGeometry(s).rotateX(-Math.PI/2)};
-  /* the building's own axes: u along the sea front, v toward the land behind */
-  const ux=.6111,uz=.7916,vx=-.7916,vz=.6111,W=(u,v)=>[u*ux+v*vx,u*uz+v*vz],R=(u0,u1,v0,v1)=>[W(u0,v0),W(u1,v0),W(u1,v1),W(u0,v1)];
-  const C=[R(-28,-12,-32,-16),R(-2,14,-32,-16),R(-28,-12,-6,14),R(-2,10,-6,10)];
-  wal(O,H,wm,BW);for(const c of C)wal(c.slice().reverse(),H,wm,BW);
-  {const k=add(g,shp(O,C),rm,0,H,0);k.material.side=T.DoubleSide}
+  /* axes along the Gulf Road front (s, from its south-west corner) and inland from it (o), in metres */
+  const SO=(s,o)=>[-42.7+s*.7538+o*.6571,-11.4-s*.6571+o*.7538],R=(s0,s1,o0,o1)=>[SO(s0,o0),SO(s1,o0),SO(s1,o1),SO(s0,o1)],
+   SD=[[0,0],[28,0],[28,25],[67.7,25],[65.3,65.8],[60.3,69.4],[17.1,58.7],[16.2,51],[-.7,51.1],[-4.2,17],[.4,16.9]].map(p=>SO(p[0],p[1])),
+   BB=[[28,0],[69.2,0],[67.7,25],[28,25]].map(p=>SO(p[0],p[1]));
+  /* Sadu House is the corner block (BB); its open courtyards where the aerial shows dark openings in the roof */
+  const C=[R(31,36,11,18),R(40,46,5,11),R(47,53,13,19),R(52,58,3,8)];
+  wal(BB,H,wm,BW);for(const c of C)wal(c.slice().reverse(),H,wm,BW);
+  {const k=add(g,shp(BB,C),rm,0,H,0);k.material.side=T.DoubleSide}
+  /* Bayt Al Badr and the wing behind (SD less the corner block): plain, white, walls about 4 m high (worldarchitecture.org), the palm courtyard and
+     the planted courtyard open as in the aerial; no door or window drawn */
+  {const WP=[[0,0],[28,0],[28,25],[67.7,25],[65.3,65.8],[60.3,69.4],[17.1,58.7],[16.2,51],[-.7,51.1],[-4.2,17],[.4,16.9]].map(p=>SO(p[0],p[1])),CW=[R(6,22,9,27),R(46,56,28,37)];
+   const wb=std(0xeeebe3,.9,0);wal(WP,4,wb,10);for(const c of CW)wal(c.slice().reverse(),4,wb,10);add(g,shp(WP,CW),std(0xf1efe9,.95,0),0,4,0);wal(WP,.6,wb,10,4);
+   for(const c of CW)add(g,shp(c),std(0xd8ccb0,.95,0),0,.02,0);{const p=SO(18,25);add(g,new T.CylinderGeometry(.22,.3,7,8),std(0x7a6245,.9,0),p[0],3.5,p[1]);const f=add(g,new T.SphereGeometry(2.4,10,6),std(0x4f6b2e,.9,0),p[0],7.2,p[1]);f.scale.set(1,.5,1)}}
   for(const c of C)add(g,shp(c),std(0xd8ccb0,.95,0),0,.02,0);
   /* pavement all round the house (the street photos show grey paving right up to the walls) */
   {const RG=[[53.5,5.4],[7.9,28.8],[3.0,24.4],[-9.8,35.7],[-43.5,4.1],[-39.8,.7],[-51.3,-11.9],[10.4,-65.6],[56.3,-6.1]];const k=add(g,shp(RG,[O.slice().reverse()]),std(0xb3afa6,.95,0),0,.03,0);k.castShadow=false}
   /* the white balustrade round the roof edge and the courtyards, with its coping */
-  wal(O,1.1,bm,4.5,H);for(const c of C)wal(c,1.1,bm,4.5,H);
-  {for(let i=0;i<O.length;i++){const A=O[i],B=O[(i+1)%O.length],dx=B[0]-A[0],dz=B[1]-A[1],l=Math.hypot(dx,dz);const k=add(g,new T.BoxGeometry(l,.12,.35),wh,(A[0]+B[0])/2,H+1.12,(A[1]+B[1])/2);k.rotation.y=-Math.atan2(dz,dx);for(let s=1.9;s<l-.5;s+=1.9){const q=add(g,new T.BoxGeometry(.28,1.1,.32),wh,A[0]+dx*s/l,H+.55,A[1]+dz*s/l);q.rotation.y=-Math.atan2(dz,dx)}}}
+  wal(BB,1.1,bm,4.5,H);for(const c of C)wal(c,1.1,bm,4.5,H);
+  {for(let i=0;i<BB.length;i++){const A=BB[i],B=BB[(i+1)%BB.length],dx=B[0]-A[0],dz=B[1]-A[1],l=Math.hypot(dx,dz);const k=add(g,new T.BoxGeometry(l,.12,.35),wh,(A[0]+B[0])/2,H+1.12,(A[1]+B[1])/2);k.rotation.y=-Math.atan2(dz,dx);for(let s=1.9;s<l-.5;s+=1.9){const q=add(g,new T.BoxGeometry(.28,1.1,.32),wh,A[0]+dx*s/l,H+.55,A[1]+dz*s/l);q.rotation.y=-Math.atan2(dz,dx)}}}
   /* chimney boxes above the balustrade, as in the photos: pairs either side of the door and along the other walls */
-  const chim=(u,v)=>{const p=W(u,v),k=add(g,new T.BoxGeometry(2,2.3,1.2),pm,p[0],H+1.15,p[1]);k.rotation.y=-Math.atan2(uz,ux);const c=add(g,new T.BoxGeometry(2.2,.15,1.4),pm,p[0],H+2.35,p[1]);c.rotation.y=k.rotation.y};
-  for(const u of[-24,14])chim(u,-41.6);for(const v of[-5,15])chim(-34,v);for(const u of[-25,-5])chim(u,27);chim(27,-20);
-  /* the main entrance, on the Gulf Road side (Wikipedia's photo caption): a shallow projecting bay in the middle of the long wall facing the sea, round
+  const chim=(a,b)=>{const p=SO(a,b),k=add(g,new T.BoxGeometry(2,2.3,1.2),pm,p[0],H+1.15,p[1]);k.rotation.y=.7167;const c=add(g,new T.BoxGeometry(2.2,.15,1.4),pm,p[0],H+2.35,p[1]);c.rotation.y=.7167};
+  for(const[a,b]of[[55,.7],[65,.7],[28.7,17],[67.9,14],[40,24.3],[58,24.3]])chim(a,b);
+  /* the main entrance, on the Gulf Road side (Wikipedia's photo caption): a shallow projecting bay in the middle of the house's front, round
      columns, a pointed arch round a dark wooden door, steps, and the curved balcony above; chimney boxes stand in pairs either side of it */
   {const A=O[6],B=O[7],dl=Math.hypot(B[0]-A[0],B[1]-A[1]),dx=(B[0]-A[0])/dl,dz=(B[1]-A[1])/dl,M=[(A[0]+B[0])/2,(A[1]+B[1])/2],rot=-Math.atan2(dz,dx),
-    E=(s,o)=>[M[0]+s*dx-o*dz,M[1]+s*dz+o*dx],at=(s,o,y,geo,m)=>{const p=E(s,o),k=add(g,geo,m,p[0],y,p[1]);k.rotation.y=rot;return k};
-   for(const s of[-5.2,5.2,-17,17]){const k=at(s,.7,H+1.15,new T.BoxGeometry(2,2.3,1.2),pm);at(s,.7,H+2.35,new T.BoxGeometry(2.2,.15,1.4),pm)}
+    EO=40.6-dl/2,E=(s,o)=>[M[0]+(s+EO)*dx-o*dz,M[1]+(s+EO)*dz+o*dx],at=(s,o,y,geo,m)=>{const p=E(s,o),k=add(g,geo,m,p[0],y,p[1]);k.rotation.y=rot;return k};
+   for(const s of[-5.2,5.2]){const k=at(s,.7,H+1.15,new T.BoxGeometry(2,2.3,1.2),pm);at(s,.7,H+2.35,new T.BoxGeometry(2.2,.15,1.4),pm)}
    at(0,-.25,H/2,new T.BoxGeometry(4.6,H,.5),pm);for(const s of[-1.93,1.93])at(s,-.55,.85,new T.BoxGeometry(.74,1.7,.2),bs);
-   const dt=tex(128,256,(x,w,h)=>{x.fillStyle='#e9e3cb';x.fillRect(0,0,w,h);x.fillStyle='#d7cdb0';arch(x,w/2,w*.78,h,h*.05,h*.42);x.fill();x.fillStyle='#4a2a1c';arch(x,w/2,w*.44,h,h*.29,h*.42);x.fill();x.strokeStyle='#8a6a40';x.lineWidth=2;for(let a=0;a<6;a++){x.beginPath();x.moveTo(w/2,h*.44);x.lineTo(w/2+Math.cos(Math.PI+a*Math.PI/5)*w*.2,h*.44+Math.sin(Math.PI+a*Math.PI/5)*h*.12);x.stroke()}x.beginPath();x.moveTo(w*.28,h*.44);x.lineTo(w*.72,h*.44);x.stroke()});
+   const dt=tex(128,256,(x,w,h)=>{x.fillStyle='#e9e3cb';x.fillRect(0,0,w,h);x.fillStyle='#d7cdb0';arch(x,w/2,w*.78,h,h*.05,h*.42);x.fill();{const W2=w*.78/2,cx=w/2,yt=h*.05,ys=h*.42,q=(t,a,b,c)=>(1-t)*(1-t)*a+2*(1-t)*t*b+t*t*c;for(const sg of[-1,1])for(let k=1;k<9;k++){const t=k/9,px=q(t,cx+sg*W2,cx+sg*W2,cx),py=q(t,ys,yt+(ys-yt)*.35,yt);x.beginPath();x.arc(px,py,w*.035,0,Math.PI*2);x.fill()}for(const sg of[-1,1])for(let y=ys;y<h;y+=h*.07){x.beginPath();x.arc(cx+sg*W2,y,w*.03,0,Math.PI*2);x.fill()}x.beginPath();x.moveTo(cx-w*.03,yt+2);x.lineTo(cx,yt-h*.03);x.lineTo(cx+w*.03,yt+2);x.fill();x.strokeStyle='rgba(120,105,80,.55)';x.lineWidth=1.5;arch(x,cx,w*.78,h,yt,ys);x.stroke()}x.fillStyle='#4a2a1c';arch(x,w/2,w*.44,h,h*.29,h*.42);x.fill();x.strokeStyle='#8a6a40';x.lineWidth=2;for(let a=0;a<6;a++){x.beginPath();x.moveTo(w/2,h*.44);x.lineTo(w/2+Math.cos(Math.PI+a*Math.PI/5)*w*.2,h*.44+Math.sin(Math.PI+a*Math.PI/5)*h*.12);x.stroke()}x.beginPath();x.moveTo(w*.28,h*.44);x.lineTo(w*.72,h*.44);x.stroke()});
    const df=at(0,-.52,1+2.8,new T.PlaneGeometry(4.0,5.6),std(0xffffff,.8,0,{map:dt}));df.rotation.y=rot+Math.PI;
    for(const du of[-2.05,2.05]){at(du,-.9,1+1.8,new T.CylinderGeometry(.26,.26,3.6,16),wh);at(du,-.9,1+3.7,new T.BoxGeometry(.7,.2,.7),wh);at(du,-.9,.5,new T.BoxGeometry(.62,1,.62),wh)}
    const stn=std(0xeeeadf,.9,0);at(0,-.95,.5,new T.BoxGeometry(3.6,1,.86),stn);for(let i=0;i<4;i++)at(0,-1.38-(3.5-i)*.32,.1*(i+1),new T.BoxGeometry(3.4,.2*(i+1),.32),stn);
-   const b=at(0,-.5,H-.25,new T.CylinderGeometry(2.6,2.3,.45,24,1,false,Math.PI/2,Math.PI),pm);b.scale.set(1,1,.45);
-   const r2=at(0,-.5,H+.6,new T.CylinderGeometry(2.6,2.6,1.2,24,1,true,Math.PI/2,Math.PI),bm);r2.scale.set(1,1,.45)
+   const b=at(0,-.5,H-.3,new T.CylinderGeometry(2.6,2.45,.6,32,1,false,Math.PI/2,Math.PI),pm);b.scale.set(1,1,.62);const b2=at(0,-.5,H-.8,new T.CylinderGeometry(2.3,1.6,.4,32,1,false,Math.PI/2,Math.PI),pm);b2.scale.set(1,1,.55);
+   const r2=at(0,-.5,H+.6,new T.CylinderGeometry(2.6,2.6,1.2,32,1,true,Math.PI/2,Math.PI),bm);r2.scale.set(1,1,.62)
    /* the flag on its pole on the pavement left of the door, as in the photo */
    {const fp=E(7.5,-3.2);add(g,new T.CylinderGeometry(.06,.08,10,8),std(0xc8ccd0,.4,.8),fp[0],5,fp[1]);
     const ft=tex(120,60,(x,w,h)=>{x.fillStyle='#007a3d';x.fillRect(0,0,w,h/3);x.fillStyle='#fff';x.fillRect(0,h/3,w,h/3);x.fillStyle='#ce1126';x.fillRect(0,2*h/3,w,h/3);x.fillStyle='#000';x.beginPath();x.moveTo(0,0);x.lineTo(w*.25,h/3);x.lineTo(w*.25,2*h/3);x.lineTo(0,h);x.fill()});
     const fl=add(g,new T.PlaneGeometry(1.8,.9),std(0xffffff,.8,0,{map:ft,side:T.DoubleSide}),fp[0]+dx*.92,9.4,fp[1]+dz*.92);fl.rotation.y=rot;fl.castShadow=false}
    /* grass beds either side of the entrance, beyond the pavement along the wall */
-   for(const[s0,s1]of[[-31,-9],[9,31]]){const gz=[E(s0,-2.8),E(s1,-2.8),E(s1,-5.4),E(s0,-5.4)];add(g,shp(gz),std(0x5d7a3a,1,0),0,.05,0)}}
+   for(const[s0,s1]of[[-37.6,-15.6],[-11,-4],[9.5,26]]){const gz=[E(s0,-2.8),E(s1,-2.8),E(s1,-5.4),E(s0,-5.4)];add(g,shp(gz),std(0x5d7a3a,1,0),0,.05,0)}}
  }
  {const g=mark(48.089301,29.349691);g.rid='scicenter';const O=[[-14.8, 30.2], [-12.2, 28.9], [-5.7, 45.2], [65.9, 37.4], [62.5, 28.9], [67.4, 26.8], [60.9, 13.3], [65.4, 12.0], [56.2, -5.9], [74.2, -23.2], [81.0, -16.2], [93.2, -10.3], [99.0, -8.5], [105.5, -9.2], [109.6, -23.8], [121.3, -29.7], [115.6, -40.6], [122.4, -43.4], [121.9, -45.3], [114.1, -48.6], [111.5, -47.9], [109.6, -52.3], [111.5, -53.0], [115.4, -61.3], [114.3, -62.4], [109.9, -60.3], [110.9, -57.2], [107.8, -56.1], [106.0, -61.6], [99.0, -58.7], [94.0, -69.6], [68.2, -58.5], [70.0, -54.8], [62.0, -52.3], [63.8, -48.4], [56.8, -45.5], [59.6, -38.5], [41.1, -19.9], [33.3, -26.6], [-25.0, -2.5], [-19.3, 12.0], [-22.7, 13.3], [-23.2, 11.5], [-28.4, 13.6], [-25.5, 21.1], [-40.4, 25.0], [-48.2, 19.0], [-56.5, 15.9], [-135.9, 0.9], [-144.0, 0.4], [-154.4, 2.2], [-164.0, 6.3], [-170.6, 11.5], [-176.3, 17.7], [-180.2, 23.7], [-182.5, 30.4], [-183.8, 46.0], [-182.5, 54.3], [-178.6, 62.0], [-173.9, 68.5], [-167.4, 74.7], [-155.4, 81.2], [-146.6, 83.5], [-138.8, 83.5], [-52.1, 61.5], [-46.3, 58.4], [-39.6, 51.7], [-36.7, 46.0], [-35.1, 41.0], [-14.1, 32.7]];
   const bt=tex(256,256,(x,w,h)=>{for(let i=-20;i<40;i++){x.fillStyle=i%2?'#d6b98e':'#c9906c';x.beginPath();x.moveTo(i*12.8,0);x.lineTo(i*12.8+12.8,0);x.lineTo(i*12.8+12.8-h,h);x.lineTo(i*12.8-h,h);x.fill()}x.strokeStyle='rgba(90,60,40,.18)';x.lineWidth=1;for(let j=0;j<h;j+=4){x.beginPath();x.moveTo(0,j);x.lineTo(w,j);x.stroke()}});
