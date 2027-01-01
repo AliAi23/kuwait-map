@@ -740,7 +740,7 @@ const landmarks=()=>{let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
   /* Bayt Al Badr and the wing behind (SD less the corner block): plain, white, walls about 4 m high (worldarchitecture.org), the palm courtyard and
      the planted courtyard open as in the aerial; no door or window drawn */
   {const WP=[[0,0],[28,0],[28,25],[67.7,25],[65.3,65.8],[60.3,69.4],[17.1,58.7],[16.2,51],[-.7,51.1],[-4.2,17],[.4,16.9]].map(p=>SO(p[0],p[1])),CW=[R(6,22,9,27),R(46,56,28,37)];
-   const wb=std(0xeeebe3,.9,0);wal(WP,4,wb,10);for(const c of CW)wal(c.slice().reverse(),4,wb,10);add(g,shp(WP,CW),std(0xf1efe9,.95,0),0,4,0);wal(WP,.6,wb,10,4);
+   const wb=std(0xeeebe3,.9,0,{side:T.DoubleSide});wal(WP,4,wb,10);for(const c of CW)wal(c.slice().reverse(),4,wb,10);add(g,shp(WP,CW),std(0xf1efe9,.95,0),0,4,0);wal(WP,.6,wb,10,4);
    for(const c of CW)add(g,shp(c),std(0xd8ccb0,.95,0),0,.02,0);{const p=SO(18,25);add(g,new T.CylinderGeometry(.22,.3,7,8),std(0x7a6245,.9,0),p[0],3.5,p[1]);const f=add(g,new T.SphereGeometry(2.4,10,6),std(0x4f6b2e,.9,0),p[0],7.2,p[1]);f.scale.set(1,.5,1)}}
   for(const c of C)add(g,shp(c),std(0xd8ccb0,.95,0),0,.02,0);
   /* pavement all round the house (the street photos show grey paving right up to the walls) */
@@ -754,7 +754,7 @@ const landmarks=()=>{let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
   /* the main entrance, on the Gulf Road side (Wikipedia's photo caption): a shallow projecting bay in the middle of the house's front, round
      columns, a pointed arch round a dark wooden door, steps, and the curved balcony above; chimney boxes stand in pairs either side of it */
   {const A=O[6],B=O[7],dl=Math.hypot(B[0]-A[0],B[1]-A[1]),dx=(B[0]-A[0])/dl,dz=(B[1]-A[1])/dl,M=[(A[0]+B[0])/2,(A[1]+B[1])/2],rot=-Math.atan2(dz,dx),
-    EO=40.6-dl/2,E=(s,o)=>[M[0]+(s+EO)*dx-o*dz,M[1]+(s+EO)*dz+o*dx],at=(s,o,y,geo,m)=>{const p=E(s,o),k=add(g,geo,m,p[0],y,p[1]);k.rotation.y=rot;return k};
+    EO=38.75-dl/2,E=(s,o)=>[M[0]+(s+EO)*dx-o*dz,M[1]+(s+EO)*dz+o*dx],at=(s,o,y,geo,m)=>{const p=E(s,o),k=add(g,geo,m,p[0],y,p[1]);k.rotation.y=rot;return k};
    for(const s of[-5.2,5.2]){const k=at(s,.7,H+1.15,new T.BoxGeometry(2,2.3,1.2),pm);at(s,.7,H+2.35,new T.BoxGeometry(2.2,.15,1.4),pm)}
    at(0,-.25,H/2,new T.BoxGeometry(4.6,H,.5),pm);for(const s of[-1.93,1.93])at(s,-.55,.85,new T.BoxGeometry(.74,1.7,.2),bs);
    const dt=tex(128,256,(x,w,h)=>{x.fillStyle='#e9e3cb';x.fillRect(0,0,w,h);x.fillStyle='#d7cdb0';arch(x,w/2,w*.78,h,h*.05,h*.42);x.fill();{const W2=w*.78/2,cx=w/2,yt=h*.05,ys=h*.42,q=(t,a,b,c)=>(1-t)*(1-t)*a+2*(1-t)*t*b+t*t*c;for(const sg of[-1,1])for(let k=1;k<9;k++){const t=k/9,px=q(t,cx+sg*W2,cx+sg*W2,cx),py=q(t,ys,yt+(ys-yt)*.35,yt);x.beginPath();x.arc(px,py,w*.035,0,Math.PI*2);x.fill()}for(const sg of[-1,1])for(let y=ys;y<h;y+=h*.07){x.beginPath();x.arc(cx+sg*W2,y,w*.03,0,Math.PI*2);x.fill()}x.beginPath();x.moveTo(cx-w*.03,yt+2);x.lineTo(cx,yt-h*.03);x.lineTo(cx+w*.03,yt+2);x.fill();x.strokeStyle='rgba(120,105,80,.55)';x.lineWidth=1.5;arch(x,cx,w*.78,h,yt,ys);x.stroke()}x.fillStyle='#4a2a1c';arch(x,w/2,w*.44,h,h*.29,h*.42);x.fill();x.strokeStyle='#8a6a40';x.lineWidth=2;for(let a=0;a<6;a++){x.beginPath();x.moveTo(w/2,h*.44);x.lineTo(w/2+Math.cos(Math.PI+a*Math.PI/5)*w*.2,h*.44+Math.sin(Math.PI+a*Math.PI/5)*h*.12);x.stroke()}x.beginPath();x.moveTo(w*.28,h*.44);x.lineTo(w*.72,h*.44);x.stroke()});
