@@ -895,7 +895,7 @@ const landmarks=()=>{let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
   /* the pitches: a large artificial grass pitch, a small one, the blue court and the sand-coloured court beside it, flat on the ground */
   /* the ground, as the aerial shows it: asphalt car parks and drives over the whole centre, red brick paving on the walks, round the mosque and
      round the shades; the map's own roads still draw on top */
-  add(g,shp(GA),std(0x55575a,.95,0),0,.03,0);{const pv=std(0xb78b7e,.95,0);for(const Q of GP)add(g,shp(Q),pv,0,.035,0)}
+  add(g,shp(GA),std(0x46484a,.95,0),0,.03,0);{const pv=std(0xa2725e,.95,0);for(const Q of GP)add(g,shp(Q),pv,0,.035,0)}
   /* the pitches and courts with their white lines (their sizes measured, the lines' layout the usual one for each) */
   for(const[k,Q]of SP)add(g,shp(Q),std(k==='turf'?0x3f6f3a:k==='blue'?0x2d55a8:k==='surr'?0x8ea2ab:0xc39a83,.9,0),0,k==='surr'?.06:k==='court'?.06:k==='blue'?.07:.07,0);
   {const wl=std(0xf2f2ee,.8,0),P=[],seg=(a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<.01)return;const nx=-dz/l*.06,nz=dx/l*.06;for(const[x,z]of[[a[0]+nx,a[1]+nz],[b[0]+nx,b[1]+nz],[b[0]-nx,b[1]-nz],[a[0]+nx,a[1]+nz],[b[0]-nx,b[1]-nz],[a[0]-nx,a[1]-nz]])P.push(x,.085,z)};
@@ -917,6 +917,13 @@ const landmarks=()=>{let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
    for(let i=0;i<p.count;i++){const x=p.getX(i)-A[0],z=p.getZ(i)-A[1];uv.push((x*ux[0]+z*ux[1])/lu/lu,(x*vx[0]+z*vx[1])/lv/lv*4)}sh.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
    add(g,sh,cm,0,5.6,0);add(g,shp(Q),std(0xe9e7e1,.8,0,{side:T.DoubleSide}),0,4.75,0);wal(Q,.85,rb).position.y=4.75;
    for(const[x,z]of PPO)add(g,new T.BoxGeometry(.45,4.75,.45),std(0xe9e7e1,.7,0),x,2.375,z)}
+  /* the trees the aerial shows round the mosque, by the car parks and along the paving: each crown's width measured, its height judged; none
+     has its trunk on a road */
+  {const TR=[[-105.66,-126.54,3.13],[-103.06,-113.49,2.61],[-37.83,-138.28,3.65],[-28.7,-133.06,3.65],[-20.87,-127.84,3.13],[-15.65,-121.32,3.13],[-24.79,-116.1,2.61],[-23.48,-99.14,3.13],[-20.87,-92.62,2.61],[-110.88,-86.1,3.65],[-106.97,-76.97,3.13],[-101.75,-70.44,3.13],[5.22,-78.27,3.65],[10.44,-71.75,3.13],[32.61,-86.1,3.13],[80.1,-41.74,2.61],[26.09,-6.52,3.65],[97.32,76.44,4.17],[99.14,83.49,3.65],[95.23,123.41,2.61],[-132.28,39.14,3.13]],wd=std(0x6b5135,.9,0),lf=std(0x4a6a33,.9,0),tk=new T.CylinderGeometry(.16,.24,1,6).translate(0,.5,0),cr=new T.IcosahedronGeometry(1,1),
+    it=new T.InstancedMesh(tk,wd,TR.length),ic=new T.InstancedMesh(cr,lf,TR.length*2),o=new T.Object3D();let n=0;
+   TR.forEach(([x,z,r],i)=>{const h=Math.max(3.5,r*1.5);o.position.set(x,0,z);o.rotation.set(0,i*1.7,0);o.scale.set(1,h*.55,1);o.updateMatrix();it.setMatrixAt(i,o.matrix);
+    for(const[dx,dy,dz,s]of[[0,h*.72,0,1],[r*.35,h*.6,-r*.25,.7]]){o.position.set(x+dx,dy,z+dz);o.scale.set(r*s,r*.8*s,r*s);o.updateMatrix();ic.setMatrixAt(n++,o.matrix)}});
+   it.castShadow=ic.castShadow=true;ic.receiveShadow=true;g.add(it);g.add(ic)}
   /* the water tower beside the shops: a round tank on a tall shaft (the aerial shows its tank and shadow; 26 m judged) */
   {const wm=std(0xeeeeea,.6,0);add(g,new T.CylinderGeometry(1.5,1.8,20,12),wm,WT[0],10,WT[1]);add(g,lat([[1.5,0],[3.8,1.6],[4.3,3.6],[4.2,5.2],[3.2,6.2],[0,6.6]],24),wm,WT[0],19.6,WT[1])}
 }
